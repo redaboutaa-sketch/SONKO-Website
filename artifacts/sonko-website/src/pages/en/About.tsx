@@ -2,11 +2,12 @@ import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 import { SEO } from '@/components/seo/SEO';
 import { CtaBand } from '@/components/home/CtaBand';
+import warehouseImg from '@assets/sonko_images/warehouse.jpg';
 
 export default function AboutEN() {
   const locale = useLocale();
   const t = useTranslations(locale);
-  
+
   const customerTypes = [
     t.aboutCustomerType1,
     t.aboutCustomerType2,
@@ -14,7 +15,7 @@ export default function AboutEN() {
     t.aboutCustomerType4,
     t.aboutCustomerType5,
   ];
-  
+
   return (
     <>
       <SEO
@@ -22,16 +23,33 @@ export default function AboutEN() {
         description="SONKO is an international wholesaler in A-brand soft drinks, based in Amsterdam. We serve professional parties worldwide."
         locale={locale}
       />
-      
-      {/* Hero */}
-      <section className="bg-white py-20 lg:py-32">
+
+      {/* Hero — split with warehouse image */}
+      <section className="bg-white py-0 overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">{t.aboutHeroHeading}</h1>
+          <div className="grid lg:grid-cols-2 min-h-[420px]">
+            {/* Text */}
+            <div className="flex flex-col justify-center py-20 lg:py-32 pr-0 lg:pr-12">
+              <span className="text-xs font-bold text-primary tracking-wider mb-4 block">
+                ABOUT US
+              </span>
+              <h1 className="text-4xl lg:text-5xl font-bold leading-tight">
+                {t.aboutHeroHeading}
+              </h1>
+            </div>
+            {/* Image */}
+            <div className="relative hidden lg:block">
+              <img
+                src={warehouseImg}
+                alt="SONKO distribution centre — modern beverage logistics"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-foreground/10" />
+            </div>
           </div>
         </div>
       </section>
-      
+
       {/* Who we are */}
       <section className="bg-muted py-20">
         <div className="container mx-auto px-4">
@@ -46,7 +64,7 @@ export default function AboutEN() {
           </div>
         </div>
       </section>
-      
+
       {/* Customers */}
       <section className="bg-white py-20">
         <div className="container mx-auto px-4">
@@ -66,7 +84,7 @@ export default function AboutEN() {
           </div>
         </div>
       </section>
-      
+
       {/* Mission */}
       <section className="bg-muted py-20">
         <div className="container mx-auto px-4">
@@ -78,7 +96,7 @@ export default function AboutEN() {
           </div>
         </div>
       </section>
-      
+
       <CtaBand locale={locale} t={t} />
     </>
   );

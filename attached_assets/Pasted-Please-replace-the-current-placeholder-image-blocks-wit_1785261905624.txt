@@ -1,0 +1,187 @@
+Please replace the current placeholder image blocks with strong temporary default photography that fits the SONKO brand and website positioning.
+
+IMPORTANT CONTEXT
+
+SONKO is a B2B company specialized in international sourcing, trading and distribution of A-brand soft drinks and mineral waters.
+
+This is NOT a consumer beverage brand.
+This is NOT a retail supermarket website.
+This is NOT an e-commerce drinks shop.
+
+The imagery must support this positioning:
+- international trade
+- wholesale beverage supply
+- logistics
+- large volumes
+- reliability
+- modern operations
+- professional B2B service
+
+GOAL
+
+Use temporary/default visuals for now, while preserving a clear artistic direction and making it easy to later replace them with real client photography.
+
+The selected visuals must look intentional and premium — not generic random stock fillers.
+
+PHOTO STYLE DIRECTION
+
+Choose or suggest default images with the following themes:
+
+- semi-trailers loaded with beverages
+- pallets of cans and bottles
+- modern warehouses
+- shipping containers
+- loading docks
+- international logistics
+- large beverage stock volumes
+- freight/distribution operations
+- aerial logistics views when relevant
+
+The overall look should feel:
+- premium
+- clean
+- modern
+- European
+- B2B
+- international
+- operational
+- trustworthy
+
+VISUAL TONE
+
+Prefer:
+- neutral or slightly industrial lighting
+- clean warehouse aesthetics
+- organized pallets and stock
+- realistic logistics environments
+- professional freight scenes
+- subtle depth and contrast
+- compositions with room for typography when needed
+
+Avoid:
+- people drinking soft drinks
+- lifestyle scenes
+- family / restaurant / party settings
+- supermarket shopping carts
+- highly colorful consumer ad imagery
+- cluttered retail shelves
+- close-up “happy people with soda” imagery
+- visuals that make SONKO look B2C
+
+VERY IMPORTANT
+
+No scenes such as:
+“people drinking Coca-Cola around a table”
+or any similar consumer/lifestyle setup.
+
+That would make the brand feel too B2C.
+
+IMAGE USAGE BY SECTION
+
+Please assign imagery intentionally across the site.
+
+1. HERO SECTION
+Use a premium logistics/trading image.
+Best options:
+- a modern truck/trailer loaded with beverage pallets
+- a warehouse/distribution center with beverage stock
+- a container/freight composition linked to beverage supply
+
+The hero image must support the message:
+SONKO can source and deliver beverage volumes internationally.
+
+2. PRODUCTS / ASSORTMENT SECTION
+For the assortment cards, use images that visually support each category without looking like e-commerce tiles.
+
+Suggested directions:
+
+Cola & carbonated drinks:
+- palletized cans or bottles
+- shrink-wrapped beverage packs
+- warehouse beverage stock
+
+Energy drinks:
+- premium wholesale packaging / stacked cans
+- industrial beverage pallet visual
+
+Ice tea & mixers:
+- grouped wholesale packs / clean stock visuals
+
+Mineral water:
+- bottled water pallet / clean warehouse stock / export-ready packaging
+
+If exact category-specific photos are not available, use cohesive beverage logistics imagery that still differentiates each card visually.
+
+3. SERVICES SECTION
+Use visuals showing:
+- full truck loads
+- sea containers
+- pallet deliveries
+- loading operations
+- distribution logistics
+- cross-border freight movement
+
+4. ABOUT SONKO
+Use a more editorial / story-driven image:
+- modern warehouse interior
+- freight/loading environment
+- container yard
+- logistics coordination setting
+- cross-border transport visual
+
+5. WHY SONKO / BENEFITS
+Use supporting visuals that reinforce:
+- international network
+- logistics expertise
+- speed
+- reliability
+- wholesale scale
+
+These can be slightly more abstract or atmospheric, but still rooted in real B2B operations.
+
+6. HOW WE WORK
+Use process-supporting imagery:
+- request / sourcing / quotation / transport / delivery
+- warehouse handling
+- dispatch or shipment readiness
+- pallet staging
+- truck/container preparation
+
+7. CONTACT / RFQ
+Use a more restrained professional image:
+- logistics office atmosphere
+- loading bay
+- warehouse corridor
+- shipment area
+- premium industrial background
+
+IMAGE SYSTEM REQUIREMENTS
+
+- Keep the imagery consistent across the website
+- Use a coherent visual family
+- Avoid mixing styles too much
+- Prefer landscape images with room for cropping
+- Ensure the images work well in desktop and mobile layouts
+- Maintain clean card crops and strong readability
+
+If using temporary photos, choose ones that can later be swapped easily without redesigning the sections.
+
+Please also provide, for each temporary image placement:
+1. the visual subject recommended
+2. the ideal crop ratio
+3. the intended mood
+4. short guidance for future replacement by real client imagery
+
+COPYRIGHT / BRAND USAGE
+
+Do not rely on copyrighted beverage logos as the main visual asset.
+If products appear, keep the emphasis on wholesale packaging / stock context rather than branded advertising aesthetics.
+
+FINAL EXPECTATION
+
+I want the website to look already convincing and premium even with temporary visuals.
+
+The default photography must make SONKO feel like:
+a serious European B2B soft drinks sourcing and logistics partner.
+
+Please update the current placeholders accordingly.

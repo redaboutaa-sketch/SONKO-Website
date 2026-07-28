@@ -3,11 +3,12 @@ import { useTranslations } from '@/hooks/useTranslations';
 import { SEO } from '@/components/seo/SEO';
 import { ServiceCard } from '@/components/common/ServiceCard';
 import { CtaBand } from '@/components/home/CtaBand';
+import truckImg from '@assets/sonko_images/truck.jpg';
 
 export default function ServicesEN() {
   const locale = useLocale();
   const t = useTranslations(locale);
-  
+
   const services = [
     { number: '01', title: t.service1Title, text: t.service1Text },
     { number: '02', title: t.service2Title, text: t.service2Text },
@@ -16,7 +17,7 @@ export default function ServicesEN() {
     { number: '05', title: t.service5Title, text: t.service5Text },
     { number: '06', title: t.service6Title, text: t.service6Text },
   ];
-  
+
   return (
     <>
       <SEO
@@ -24,19 +25,29 @@ export default function ServicesEN() {
         description="SONKO offers a complete package of trading services for professional parties — from full truckloads to custom orders."
         locale={locale}
       />
-      
-      {/* Hero */}
-      <section className="bg-white py-20 lg:py-32">
-        <div className="container mx-auto px-4">
+
+      {/* Hero — full-width image banner */}
+      <section className="relative bg-foreground overflow-hidden">
+        <img
+          src={truckImg}
+          alt="SONKO international freight logistics — truck loaded with beverage pallets"
+          className="absolute inset-0 w-full h-full object-cover opacity-40"
+        />
+        <div className="relative container mx-auto px-4 py-24 lg:py-36">
           <div className="max-w-3xl">
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">{t.servicesHeroHeading}</h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <span className="text-xs font-bold text-primary tracking-wider mb-4 block">
+              OUR SERVICES
+            </span>
+            <h1 className="text-4xl lg:text-5xl font-bold mb-6 text-white">
+              {t.servicesHeroHeading}
+            </h1>
+            <p className="text-lg text-white/80 leading-relaxed">
               {t.servicesIntro}
             </p>
           </div>
         </div>
       </section>
-      
+
       {/* Services Grid */}
       <section className="bg-muted py-20">
         <div className="container mx-auto px-4">
@@ -52,7 +63,7 @@ export default function ServicesEN() {
           </div>
         </div>
       </section>
-      
+
       <CtaBand locale={locale} t={t} />
     </>
   );

@@ -1,7 +1,7 @@
 import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
 import type { Locale } from '@/i18n/translations';
-import warehouseImgSrc from '@assets/sonko_design/uploads/pasted-1785259719044-0.png';
+import warehouseImgSrc from '@assets/sonko_images/warehouse.jpg';
 
 interface MissionSectionProps {
   locale: Locale;

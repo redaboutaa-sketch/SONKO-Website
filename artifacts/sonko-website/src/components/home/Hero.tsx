@@ -2,7 +2,7 @@ import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/translations';
-import heroImgSrc from '@assets/sonko_design/uploads/pasted-1785259680386-0.png';
+import heroImgSrc from '@assets/sonko_images/hero.jpg';
 
 interface HeroProps {
   locale: Locale;
