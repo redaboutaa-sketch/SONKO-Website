@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 
@@ -7,55 +6,107 @@ export function CookieBanner() {
   const locale = useLocale();
   const t = useTranslations(locale);
   const [visible, setVisible] = useState(false);
-  
+
   useEffect(() => {
     const consent = localStorage.getItem('sonko-cookie-consent');
     if (!consent) {
       setVisible(true);
     }
   }, []);
-  
+
   const handleAccept = () => {
     localStorage.setItem('sonko-cookie-consent', 'all');
     setVisible(false);
   };
-  
-  const handleEssential = () => {
+
+  const handleDecline = () => {
     localStorage.setItem('sonko-cookie-consent', 'essential');
     setVisible(false);
   };
-  
+
   if (!visible) return null;
-  
+
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 animate-in slide-in-from-bottom">
-      <div className="container mx-auto max-w-4xl">
-        <div className="bg-white border border-border rounded-md shadow-lg p-6">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <p className="text-sm text-foreground flex-1">
-              {t.cookieText}
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-              <Button
-                onClick={handleAccept}
-                className="w-full sm:w-auto"
-                data-testid="button-cookie-accept"
-              >
-                {t.cookieAccept}
-              </Button>
-              <Button
-                onClick={handleEssential}
-                variant="outline"
-                className="w-full sm:w-auto"
-                data-testid="button-cookie-essential"
-              >
-                {t.cookieEssential}
-              </Button>
-            </div>
-          </div>
+    <>
+      <style>{`
+        .s-cookie-banner {
+          position: fixed;
+          left: 24px;
+          bottom: 24px;
+          z-index: 65;
+          max-width: 440px;
+          background: #fff;
+          border: 1px solid #E5E5E5;
+          border-radius: 8px;
+          padding: 24px;
+          box-shadow: 0 20px 48px rgba(17,17,17,.14);
+        }
+        @media (max-width: 720px) {
+          .s-cookie-banner {
+            left: 0;
+            right: 0;
+            bottom: 0;
+            max-width: none;
+            border-radius: 0;
+            border-left: none;
+            border-right: none;
+            border-bottom: none;
+          }
+        }
+        .s-cookie-accept {
+          padding: 13px 20px;
+          background: #DE131E;
+          color: #fff;
+          border: none;
+          border-radius: 4px;
+          font-weight: 500;
+          font-size: 14px;
+          cursor: pointer;
+          transition: background .15s ease;
+          font-family: inherit;
+        }
+        .s-cookie-accept:hover { background: #B60F18; }
+        .s-cookie-decline {
+          padding: 13px 20px;
+          border: 1px solid #E5E5E5;
+          background: #fff;
+          color: #111111;
+          border-radius: 4px;
+          font-weight: 500;
+          font-size: 14px;
+          cursor: pointer;
+          transition: border-color .15s ease;
+          font-family: inherit;
+        }
+        .s-cookie-decline:hover { border-color: #111111; }
+        .s-cookie-accept:focus-visible,
+        .s-cookie-decline:focus-visible {
+          outline: 2px solid #DE131E;
+          outline-offset: 2px;
+        }
+      `}</style>
+
+      <div className="s-cookie-banner" role="dialog" aria-label="Cookie consent">
+        <p style={{ fontSize: '14px', color: '#202124', marginBottom: '18px', lineHeight: '22.4px' }}>
+          {t.cookieText}
+        </p>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <button
+            className="s-cookie-accept"
+            onClick={handleAccept}
+            data-testid="button-cookie-accept"
+          >
+            {t.cookieAccept}
+          </button>
+          <button
+            className="s-cookie-decline"
+            onClick={handleDecline}
+            data-testid="button-cookie-essential"
+          >
+            {t.cookieEssential}
+          </button>
         </div>
       </div>
-    </div>
+    </>
   );
 }

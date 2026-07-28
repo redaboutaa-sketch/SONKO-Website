@@ -1,13 +1,17 @@
 import { Link, useLocation } from 'wouter';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
-import logoSrc from '@assets/sonko_design/uploads/logo-1785258076515.png';
 
 // Slug translation map (same as Header)
 const SLUG_NL_TO_EN: Record<string, string> = {
-  producten: 'products', diensten: 'services', 'over-sonko': 'about',
-  'waarom-sonko': 'why-sonko', werkwijze: 'how-we-work',
-  contact: 'contact', privacy: 'privacy', cookies: 'cookies',
+  producten: 'products',
+  diensten: 'services',
+  'over-sonko': 'about',
+  'waarom-sonko': 'why-sonko',
+  werkwijze: 'how-we-work',
+  contact: 'contact',
+  privacy: 'privacy',
+  cookies: 'cookies',
 };
 const SLUG_EN_TO_NL: Record<string, string> = Object.fromEntries(
   Object.entries(SLUG_NL_TO_EN).map(([nl, en]) => [en, nl])
@@ -19,6 +23,23 @@ function translatePath(path: string, from: 'nl' | 'en', to: 'nl' | 'en'): string
   return `/${to}/${map[slug] ?? slug}`;
 }
 
+const linkStyle: React.CSSProperties = {
+  display: 'block',
+  fontSize: '14px',
+  color: 'rgba(255,255,255,.7)',
+  textDecoration: 'none',
+  lineHeight: '22.4px',
+};
+
+const colLabelStyle: React.CSSProperties = {
+  fontSize: '12.8px',
+  fontWeight: 550,
+  letterSpacing: '1.4px',
+  color: 'rgba(255,255,255,.7)',
+  textTransform: 'uppercase',
+  marginBottom: '20px',
+};
+
 export function Footer() {
   const locale = useLocale();
   const t = useTranslations(locale);
@@ -26,121 +47,197 @@ export function Footer() {
   const slugAfterLocale = location.substring(3);
   const nlUrl = locale === 'nl' ? location : translatePath(slugAfterLocale, 'en', 'nl');
   const enUrl = locale === 'en' ? location : translatePath(slugAfterLocale, 'nl', 'en');
-  
+
   const navLinks = [
     { href: `/${locale}`, label: t.home },
     { href: `/${locale}/${locale === 'nl' ? 'producten' : 'products'}`, label: t.products },
     { href: `/${locale}/${locale === 'nl' ? 'diensten' : 'services'}`, label: t.services },
     { href: `/${locale}/${locale === 'nl' ? 'over-sonko' : 'about'}`, label: t.about },
+    { href: `/${locale}/${locale === 'nl' ? 'waarom-sonko' : 'why-sonko'}`, label: t.whySonko },
+    { href: `/${locale}/${locale === 'nl' ? 'werkwijze' : 'how-we-work'}`, label: t.howWeWork },
     { href: `/${locale}/contact`, label: t.contact },
   ];
-  
+
   const legalLinks = [
-    { href: `/${locale}/${locale === 'nl' ? 'privacy' : 'privacy'}`, label: t.footerPrivacy },
-    { href: `/${locale}/${locale === 'nl' ? 'cookies' : 'cookies'}`, label: t.footerCookies },
+    { href: `/${locale}/privacy`, label: t.footerPrivacy },
+    { href: `/${locale}/cookies`, label: t.footerCookies },
   ];
-  
+
   return (
-    <footer className="bg-[#1a1a1a] text-white">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* Brand */}
-          <div>
-            <div className="inline-block bg-white rounded-sm px-2 py-1 mb-4">
-              <img src={logoSrc} alt="SONKO" className="h-7 w-auto block" />
-            </div>
-            <p className="text-sm text-gray-400 mb-6">{t.footerTagline}</p>
-            
-            <div className="space-y-2 text-sm text-gray-400">
-              <p>Herengracht 449A</p>
-              <p>1017 BR Amsterdam</p>
-              <p>The Netherlands</p>
-            </div>
+    <footer style={{ background: '#111111', color: '#fff', padding: '80px 32px 40px' }}>
+      <style>{`
+        .s-footer-grid {
+          display: grid;
+          grid-template-columns: minmax(0,1.4fr) repeat(3,minmax(0,1fr));
+          gap: 48px;
+          max-width: 1400px;
+          margin: 0 auto;
+        }
+        .s-footer-link:hover { color: #fff !important; }
+        @media (max-width: 720px) {
+          .s-footer-grid {
+            grid-template-columns: 1fr;
+            padding: 0;
+          }
+          footer {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+          }
+        }
+      `}</style>
+
+      <div className="s-footer-grid">
+        {/* Column 1: Wordmark + contact */}
+        <div>
+          <div
+            style={{
+              display: 'inline-block',
+              border: '3px solid #DE131E',
+              borderRadius: '50%',
+              padding: '12px 34px',
+              fontWeight: 600,
+              fontSize: '26px',
+              letterSpacing: '.5px',
+              color: '#DE131E',
+              marginBottom: '20px',
+            }}
+          >
+            SONKO
           </div>
-          
-          {/* Navigation */}
-          <div>
-            <h3 className="font-semibold mb-4">{t.footerNavigation}</h3>
-            <ul className="space-y-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-gray-400 hover:text-white transition-colors"
-                    data-testid={`link-footer-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          
-          {/* Legal */}
-          <div>
-            <h3 className="font-semibold mb-4">{t.footerLegal}</h3>
-            <ul className="space-y-2">
-              {legalLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-gray-400 hover:text-white transition-colors"
-                    data-testid={`link-footer-${link.label.toLowerCase()}`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          
-          {/* Contact */}
-          <div>
-            <h3 className="font-semibold mb-4">{t.contact}</h3>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="tel:+31684132872"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                  data-testid="link-footer-phone"
-                >
-                  +31 6 84132872
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:ben@sonko.nl"
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
-                  data-testid="link-footer-email"
-                >
-                  ben@sonko.nl
-                </a>
-              </li>
-            </ul>
+          <p style={{ fontSize: '16px', color: 'rgba(255,255,255,.7)', maxWidth: '34ch', marginBottom: '24px', lineHeight: 1.6 }}>
+            {t.footerTagline}
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <a
+              href="tel:+31684132872"
+              className="s-footer-link"
+              style={linkStyle}
+              data-testid="link-footer-phone"
+            >
+              +31 6 84132872
+            </a>
+            <a
+              href="mailto:ben@sonko.nl"
+              className="s-footer-link"
+              style={linkStyle}
+              data-testid="link-footer-email"
+            >
+              ben@sonko.nl
+            </a>
+            <p style={{ ...linkStyle, margin: 0, lineHeight: 1.8 }}>
+              Herengracht 449A<br />
+              1017 BR Amsterdam<br />
+              The Netherlands
+            </p>
           </div>
         </div>
-        
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-gray-400">{t.footerCopyright}</p>
-          
-          <div className="flex items-center gap-4 text-sm">
-            <Link
-              href={nlUrl}
-              className={`${locale === 'nl' ? 'text-white font-semibold' : 'text-gray-400 hover:text-white'} transition-colors`}
-              data-testid="link-footer-lang-nl"
-            >
-              Nederlands
-            </Link>
-            <span className="text-gray-600">|</span>
-            <Link
-              href={enUrl}
-              className={`${locale === 'en' ? 'text-white font-semibold' : 'text-gray-400 hover:text-white'} transition-colors`}
-              data-testid="link-footer-lang-en"
-            >
-              English
-            </Link>
+
+        {/* Column 2: Navigation */}
+        <div>
+          <p style={colLabelStyle}>{t.footerNavigation}</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="s-footer-link"
+                style={linkStyle}
+                data-testid={`link-footer-nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
+        </div>
+
+        {/* Column 3: Legal */}
+        <div>
+          <p style={colLabelStyle}>{t.footerLegal}</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {legalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="s-footer-link"
+                style={linkStyle}
+                data-testid={`link-footer-${link.label.toLowerCase()}`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Column 4: Contact */}
+        <div>
+          <p style={colLabelStyle}>{t.contact}</p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <a
+              href="tel:+31684132872"
+              className="s-footer-link"
+              style={linkStyle}
+            >
+              +31 6 84132872
+            </a>
+            <a
+              href="mailto:ben@sonko.nl"
+              className="s-footer-link"
+              style={linkStyle}
+            >
+              ben@sonko.nl
+            </a>
+            <p style={{ ...linkStyle, margin: 0, lineHeight: 1.8 }}>
+              Herengracht 449A<br />
+              1017 BR Amsterdam<br />
+              The Netherlands
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      <div
+        style={{
+          maxWidth: '1400px',
+          margin: '40px auto 0',
+          paddingTop: '24px',
+          borderTop: '1px solid rgba(255,255,255,.14)',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          fontSize: '14px',
+          color: 'rgba(255,255,255,.7)',
+          flexWrap: 'wrap',
+          gap: '12px',
+        }}
+      >
+        <span>{t.footerCopyright}</span>
+
+        {/* Language switcher */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Link
+            href={nlUrl}
+            style={{
+              color: locale === 'nl' ? '#fff' : 'rgba(255,255,255,.7)',
+              textDecoration: 'none',
+              fontWeight: locale === 'nl' ? 500 : 400,
+            }}
+            data-testid="link-footer-lang-nl"
+          >
+            NL
+          </Link>
+          <span style={{ color: 'rgba(255,255,255,.3)' }}>|</span>
+          <Link
+            href={enUrl}
+            style={{
+              color: locale === 'en' ? '#fff' : 'rgba(255,255,255,.7)',
+              textDecoration: 'none',
+              fontWeight: locale === 'en' ? 500 : 400,
+            }}
+            data-testid="link-footer-lang-en"
+          >
+            EN
+          </Link>
         </div>
       </div>
     </footer>

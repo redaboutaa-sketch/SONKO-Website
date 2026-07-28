@@ -1,7 +1,8 @@
+import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { Route, Switch, Router as WouterRouter, Redirect } from 'wouter';
+import { Route, Switch, Router as WouterRouter, Redirect, useLocation } from 'wouter';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CookieBanner } from '@/components/layout/CookieBanner';
@@ -32,6 +33,49 @@ import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
 
+function scanReveal() {
+  const els = document.querySelectorAll('[data-reveal]:not([data-in="1"])');
+  if (els.length === 0) return;
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          (e.target as HTMLElement).setAttribute('data-in', '1');
+          obs.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
+  );
+  els.forEach((el) => obs.observe(el));
+}
+
+function RevealObserver() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    // Add reveal-ready class so CSS transitions are armed
+    document.documentElement.classList.add('reveal-ready');
+    // Initial scan
+    scanReveal();
+    // Rescan periodically to pick up newly rendered content
+    const interval = setInterval(scanReveal, 700);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Rescan on every route change
+  useEffect(() => {
+    // Scroll to top instantly on route change
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    // Give the new page a frame to render, then scan
+    requestAnimationFrame(() => {
+      requestAnimationFrame(scanReveal);
+    });
+  }, [location]);
+
+  return null;
+}
+
 function RootRedirect() {
   return <Redirect to="/nl" />;
 }
@@ -39,6 +83,7 @@ function RootRedirect() {
 function Router() {
   return (
     <>
+      <RevealObserver />
       <Header />
       <main>
         <Switch>

@@ -1,47 +1,92 @@
+import { useState } from 'react';
+
 interface AboutStripProps {
   t: Record<string, string>;
 }
 
-export function AboutStrip({ t }: AboutStripProps) {
-  const capabilities = [
-    { number: '01', title: t.aboutCapability1, text: t.aboutCapability1Text },
-    { number: '02', title: t.aboutCapability2, text: t.aboutCapability2Text },
-    { number: '03', title: t.aboutCapability3, text: t.aboutCapability3Text },
-  ];
-  
+function HairlineCell({ number, title, text }: { number: string; title: string; text: string }) {
+  const [hovered, setHovered] = useState(false);
   return (
-    <section className="bg-white py-20 lg:py-32">
-      <div className="container mx-auto px-4">
-        <div className="mb-12">
-          <span className="text-xs font-bold text-primary tracking-wider">
-            {t.aboutEyebrow}
-          </span>
-        </div>
-        
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        background: hovered ? '#F5F5F5' : '#fff',
+        padding: '28px 24px',
+        transition: 'background .15s ease',
+      }}
+    >
+      <div style={{
+        fontSize: '12.8px',
+        fontWeight: 550,
+        letterSpacing: '1.2px',
+        textTransform: 'uppercase',
+        color: '#DE131E',
+        marginBottom: '14px',
+      }}>
+        {number}
+      </div>
+      <div style={{
+        fontWeight: 500,
+        fontSize: '18px',
+        lineHeight: 1.3,
+        color: '#111111',
+        marginBottom: '10px',
+      }}>
+        {title}
+      </div>
+      <div style={{ fontSize: '14px', lineHeight: '22.4px', color: '#202124' }}>
+        {text}
+      </div>
+    </div>
+  );
+}
+
+export function AboutStrip({ t }: AboutStripProps) {
+  return (
+    <section style={{ padding: '112px 32px', borderBottom: '1px solid #E5E5E5' }}>
+      <div data-reveal style={{ maxWidth: '1400px', margin: '0 auto' }}>
+        <div className="home-about-grid">
+          {/* Left */}
           <div>
-            <h2 className="text-3xl lg:text-4xl font-bold leading-tight mb-6">
+            <div style={{
+              fontSize: '15px',
+              fontWeight: 500,
+              letterSpacing: '1.5px',
+              textTransform: 'uppercase',
+              color: '#DE131E',
+              marginBottom: '20px',
+            }}>
+              {t.aboutEyebrow}
+            </div>
+            <h2 style={{
+              fontWeight: 600,
+              fontSize: 'clamp(34px,3.6vw,56px)',
+              lineHeight: 1.06,
+              letterSpacing: '-1.2px',
+              color: '#111111',
+            }}>
               {t.aboutHeading}
             </h2>
           </div>
-          
-          <div className="space-y-8">
-            <p className="text-lg text-muted-foreground leading-relaxed">
+
+          {/* Right */}
+          <div>
+            <p style={{
+              fontSize: '19px',
+              lineHeight: 1.7,
+              color: '#202124',
+              maxWidth: '64ch',
+              marginBottom: '40px',
+            }}>
               {t.aboutText}
             </p>
-            
-            <div className="space-y-6">
-              {capabilities.map((cap) => (
-                <div key={cap.number} className="flex gap-4">
-                  <div className="text-2xl font-bold text-primary flex-shrink-0">
-                    {cap.number}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">{cap.title}</h3>
-                    <p className="text-sm text-muted-foreground">{cap.text}</p>
-                  </div>
-                </div>
-              ))}
+
+            {/* Hairline grid */}
+            <div className="home-about-hairline">
+              <HairlineCell number="01" title={t.aboutCapability1} text={t.aboutCapability1Text} />
+              <HairlineCell number="02" title={t.aboutCapability2} text={t.aboutCapability2Text} />
+              <HairlineCell number="03" title={t.aboutCapability3} text={t.aboutCapability3Text} />
             </div>
           </div>
         </div>

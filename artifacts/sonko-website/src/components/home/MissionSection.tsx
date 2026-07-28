@@ -1,7 +1,7 @@
+import { useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowRight } from 'lucide-react';
 import type { Locale } from '@/i18n/translations';
-import warehouseImgSrc from '@assets/sonko_images/warehouse.jpg';
+import warehouseImg from '@assets/sonko_images/warehouse.jpg';
 
 interface MissionSectionProps {
   locale: Locale;
@@ -9,38 +9,74 @@ interface MissionSectionProps {
 }
 
 export function MissionSection({ locale, t }: MissionSectionProps) {
+  const aboutPath = locale === 'nl' ? '/nl/over-sonko' : '/en/about';
+  const [ctaHovered, setCtaHovered] = useState(false);
+
   return (
-    <section className="bg-muted py-20 lg:py-32">
-      <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-lg">
+    <section style={{ borderBottom: '1px solid #E5E5E5' }}>
+      <div style={{ padding: '0 32px', maxWidth: '1400px', margin: '0 auto' }}>
+        <div data-reveal className="home-mission-grid" style={{ padding: '112px 0' }}>
+          {/* Left — warehouse image */}
+          <div style={{
+            aspectRatio: '3/2',
+            borderRadius: '8px',
+            overflow: 'hidden',
+            background: '#F5F5F5',
+          }}>
             <img
-              src={warehouseImgSrc}
-              alt="SONKO Warehouse"
-              className="w-full h-full object-cover"
+              src={warehouseImg}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              alt="SONKO warehouse"
             />
           </div>
-          
-          <div className="space-y-6">
-            <div>
-              <span className="text-xs font-bold text-primary tracking-wider mb-6 block">
-                {t.missionEyebrow}
-              </span>
-              <h2 className="text-3xl lg:text-4xl font-bold leading-tight mb-6">
-                {t.missionHeading}
-              </h2>
+
+          {/* Right — text */}
+          <div>
+            <div style={{
+              fontSize: '15px',
+              fontWeight: 500,
+              letterSpacing: '1.5px',
+              textTransform: 'uppercase',
+              color: '#DE131E',
+              marginBottom: '20px',
+            }}>
+              {t.missionEyebrow}
             </div>
-            
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <h2 style={{
+              fontWeight: 600,
+              fontSize: 'clamp(32px,3.4vw,52px)',
+              lineHeight: 1.07,
+              letterSpacing: '-1.1px',
+              color: '#111111',
+              marginBottom: '24px',
+            }}>
+              {t.missionHeading}
+            </h2>
+            <p style={{
+              fontSize: '19px',
+              lineHeight: 1.7,
+              color: '#202124',
+              maxWidth: '56ch',
+              marginBottom: '32px',
+            }}>
               {t.missionText}
             </p>
-            
             <Link
-              href={`/${locale}/${locale === 'nl' ? 'over-sonko' : 'about'}`}
-              className="inline-flex items-center gap-2 text-primary font-semibold hover:underline"
-              data-testid="link-mission-about"
+              href={aboutPath}
+              onMouseEnter={() => setCtaHovered(true)}
+              onMouseLeave={() => setCtaHovered(false)}
+              style={{
+                display: 'inline-block',
+                borderBottom: '1px solid #DE131E',
+                paddingBottom: '6px',
+                fontWeight: 500,
+                fontSize: '15px',
+                color: ctaHovered ? '#DE131E' : '#111111',
+                textDecoration: 'none',
+                transition: 'color .15s ease',
+              }}
             >
-              {t.missionLink} <ArrowRight className="h-4 w-4" />
+              {t.missionLink}
             </Link>
           </div>
         </div>

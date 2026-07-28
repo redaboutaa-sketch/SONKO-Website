@@ -1,0 +1,425 @@
+{
+  "$meta": {
+    "project": "SONKO",
+    "source": "SONKO Website.dc.html",
+    "note": "Literal values read from the approved design. No inferred or rounded values."
+  },
+  "colors": {
+    "red": "#DE131E",
+    "redDark": "#B60F18",
+    "redSoft": "#FDEBEC",
+    "ink": "#111111",
+    "charcoal": "#202124",
+    "grey": "#F5F5F5",
+    "line": "#E5E5E5",
+    "mute": "#898989",
+    "bodyMid": "#5A5A5A",
+    "white": "#FFFFFF",
+    "onDark": {
+      "body": "rgba(255,255,255,0.7)",
+      "divider": "rgba(255,255,255,0.14)",
+      "cardBorder": "rgba(255,255,255,0.16)",
+      "ghostBorder": "rgba(255,255,255,0.3)"
+    },
+    "onRed": {
+      "lead": "rgba(255,255,255,0.85)",
+      "outline": "rgba(255,255,255,0.55)",
+      "ellipseA": "rgba(255,255,255,0.5)",
+      "ellipseB": "rgba(255,255,255,0.35)"
+    }
+  },
+  "typography": {
+    "families": {
+      "sans": "'WF Visual Sans Variable','Inter',system-ui,-apple-system,sans-serif",
+      "mono": "'WFVisualSans-Mono','Inconsolata',ui-monospace,SFMono-Regular,Menlo,monospace"
+    },
+    "fontFeatureSettings": "'ss01' 1",
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "caption": 550,
+      "semibold": 600
+    },
+    "scale": {
+      "h1Home": {
+        "weight": 600,
+        "size": "clamp(40px,5.1vw,78px)",
+        "lineHeight": 1.03,
+        "tracking": "-1.6px",
+        "measure": "15ch"
+      },
+      "h1About": {
+        "weight": 600,
+        "size": "clamp(38px,5.2vw,80px)",
+        "lineHeight": 1.02,
+        "tracking": "-2px",
+        "measure": "14ch"
+      },
+      "h1Products": {
+        "weight": 600,
+        "size": "clamp(36px,4.4vw,68px)",
+        "lineHeight": 1.04,
+        "tracking": "-1.5px",
+        "measure": "18ch"
+      },
+      "h1Inner": {
+        "weight": 600,
+        "size": "clamp(36px,4.6vw,72px)",
+        "lineHeight": 1.03,
+        "tracking": "-1.6px"
+      },
+      "h2": {
+        "weight": 600,
+        "size": "clamp(34px,3.6vw,56px)",
+        "lineHeight": 1.06,
+        "tracking": "-1.2px"
+      },
+      "h2Split": {
+        "weight": 600,
+        "size": "clamp(30px,3.2vw,48px)",
+        "lineHeight": 1.07,
+        "tracking": "-1px"
+      },
+      "h2Red": {
+        "weight": 600,
+        "size": "clamp(34px,3.8vw,58px)",
+        "lineHeight": 1.05,
+        "tracking": "-1.3px"
+      },
+      "h3Row": {
+        "weight": 500,
+        "size": "clamp(24px,2.3vw,34px)",
+        "lineHeight": 1.15,
+        "tracking": "-0.8px"
+      },
+      "h3Card26": {
+        "weight": 500,
+        "size": "26px",
+        "lineHeight": 1.2,
+        "tracking": "-0.6px"
+      },
+      "h3Card24": {
+        "weight": 500,
+        "size": "24px",
+        "lineHeight": 1.25,
+        "tracking": "-0.5px"
+      },
+      "h3Card22": {
+        "weight": 500,
+        "size": "22px",
+        "lineHeight": 1.25,
+        "tracking": "-0.5px"
+      },
+      "h4Card20": {
+        "weight": 500,
+        "size": "20px",
+        "lineHeight": 1.25,
+        "tracking": "-0.4px"
+      },
+      "h4Card19": {
+        "weight": 500,
+        "size": "19px",
+        "lineHeight": 1.25,
+        "tracking": "-0.4px"
+      },
+      "heroLead": {
+        "weight": 400,
+        "size": "clamp(17px,1.35vw,20px)",
+        "lineHeight": 1.65,
+        "measure": "52ch"
+      },
+      "lead": {
+        "weight": 400,
+        "size": "19px",
+        "lineHeight": 1.7
+      },
+      "longform": {
+        "weight": 400,
+        "size": "18px",
+        "lineHeight": 1.75
+      },
+      "bodyMd": {
+        "weight": 400,
+        "size": "16px",
+        "lineHeight": "25.6px",
+        "tracking": "-0.16px"
+      },
+      "bodyMdStrong": {
+        "weight": 500,
+        "size": "16px",
+        "lineHeight": "25.6px"
+      },
+      "bodySm": {
+        "weight": 400,
+        "size": "14px",
+        "lineHeight": "22.4px"
+      },
+      "bodySmStrong": {
+        "weight": 500,
+        "size": "14px",
+        "lineHeight": "22.4px"
+      },
+      "eyebrow": {
+        "weight": 500,
+        "size": "15px",
+        "lineHeight": "19.5px",
+        "tracking": "1.5px",
+        "transform": "uppercase",
+        "color": "#DE131E"
+      },
+      "caption": {
+        "weight": 550,
+        "size": "12.8px",
+        "lineHeight": "15.36px",
+        "tracking": "0.4px–1.4px",
+        "transform": "uppercase"
+      },
+      "captionMono": {
+        "weight": 400,
+        "size": "12px",
+        "lineHeight": "18px",
+        "family": "mono",
+        "tracking": "1px"
+      },
+      "navLink": {
+        "weight": 500,
+        "size": "14px",
+        "lineHeight": "22.4px",
+        "tracking": "-0.1px"
+      },
+      "navLinkMobile": {
+        "weight": 500,
+        "size": "26px",
+        "lineHeight": 1.2,
+        "tracking": "-0.7px"
+      },
+      "button14": {
+        "weight": 500,
+        "size": "14px",
+        "lineHeight": 1,
+        "tracking": "0.6px",
+        "transform": "uppercase"
+      },
+      "button15": {
+        "weight": 500,
+        "size": "15px",
+        "lineHeight": 1,
+        "tracking": "0.8px",
+        "transform": "uppercase"
+      },
+      "ghostNumber": {
+        "weight": 600,
+        "size": "clamp(44px,4.4vw,72px)",
+        "lineHeight": 1,
+        "tracking": "-2.4px",
+        "fill": "#F5F5F5",
+        "stroke": "1px #E5E5E5"
+      },
+      "bigNumber": {
+        "weight": 600,
+        "size": "clamp(40px,4vw,64px)",
+        "lineHeight": 1,
+        "tracking": "-2px",
+        "color": "#DE131E"
+      }
+    }
+  },
+  "spacing": {
+    "base": "4px",
+    "gutter": {
+      "desktop": "32px",
+      "mobile": "20px"
+    },
+    "section": {
+      "home": "112px",
+      "inner": "96px",
+      "pageHeader": "88px",
+      "contact": "80px",
+      "ctaBand": "104px",
+      "ctaStrip": "88px",
+      "system": "72px",
+      "tablet": "72px",
+      "mobile": "56px"
+    },
+    "gridGap": {
+      "cards": "20px",
+      "cardsWide": "24px",
+      "chips": "12px",
+      "chipsHero": "10px",
+      "hairline": "1px"
+    },
+    "columnGap": {
+      "s40": "40px",
+      "s56": "56px",
+      "s64": "64px",
+      "s72": "72px",
+      "s80": "80px"
+    },
+    "cardPadding": {
+      "s24": "24px",
+      "s28": "28px",
+      "s32": "32px",
+      "s40": "40px",
+      "s48": "48px",
+      "mobile": "28px"
+    },
+    "rhythm": {
+      "eyebrowToTitle": "20px",
+      "titleToLead": "24px",
+      "leadToCta": "32px",
+      "headerToGrid": "48px",
+      "headerToGridWide": "56px",
+      "mobileBlockGap": "36px"
+    },
+    "rowPadding": {
+      "services": "44px 0",
+      "benefits": "28px 0",
+      "detail": "56px 0"
+    },
+    "hero": {
+      "left": "88px 0",
+      "right": "56px 0",
+      "minHeight": "min(760px,86vh)"
+    }
+  },
+  "radius": {
+    "control": "4px",
+    "card": "8px",
+    "pill": "50%"
+  },
+  "borders": {
+    "hairline": "1px solid #E5E5E5",
+    "accent": "2px solid #DE131E",
+    "navUnderline": "2px",
+    "successTop": "3px solid #DE131E",
+    "footerRing": "3px solid #DE131E",
+    "onDark": "1px solid rgba(255,255,255,0.16)"
+  },
+  "shadows": {
+    "header": "0 1px 0 rgba(17,17,17,.09)",
+    "cardHover": "0 18px 40px rgba(17,17,17,.09)",
+    "floatCard": "0 12px 32px rgba(17,17,17,.08)",
+    "cookie": "0 20px 48px rgba(17,17,17,.14)"
+  },
+  "containers": {
+    "max": "1400px",
+    "gutterDesktop": "32px",
+    "gutterTablet": "32px",
+    "gutterMobile": "20px",
+    "measures": {
+      "h1Home": "15ch",
+      "h1About": "14ch",
+      "h1Products": "18ch",
+      "heroLead": "52ch",
+      "lead": "56ch",
+      "leadNarrow": "44ch",
+      "longform": "62ch",
+      "quote": "24ch",
+      "note": "80ch",
+      "footerTagline": "34ch"
+    }
+  },
+  "breakpoints": {
+    "nav": "1160px",
+    "grid": "1100px",
+    "mobile": "720px",
+    "qaViewports": [
+      "1440x900",
+      "1280x800",
+      "768x1024",
+      "390x844"
+    ]
+  },
+  "aspectRatios": {
+    "hero": "4/5",
+    "category": "4/3",
+    "mission": "3/2",
+    "why": "3/2",
+    "services": "4/3",
+    "about": "21/9",
+    "aboutMobile": "4/3",
+    "contact": "16/10",
+    "map": "5/4"
+  },
+  "motion": {
+    "easing": {
+      "brand": "cubic-bezier(.16,1,.3,1)",
+      "micro": "ease",
+      "loop": "linear",
+      "pulse": "ease-in-out"
+    },
+    "durations": {
+      "micro": "150ms",
+      "component": "200ms",
+      "headerHeight": "250ms",
+      "reveal": "750ms"
+    },
+    "reveal": {
+      "from": {
+        "opacity": 0,
+        "translateY": "26px"
+      },
+      "to": {
+        "opacity": 1,
+        "translateY": "0"
+      },
+      "duration": "750ms",
+      "easing": "cubic-bezier(.16,1,.3,1)",
+      "threshold": 0.08,
+      "rootMargin": "0px 0px -8% 0px",
+      "once": true,
+      "stagger": "none (per-element placement)"
+    },
+    "header": {
+      "scrollThreshold": "24px",
+      "heightFrom": "88px",
+      "heightTo": "66px",
+      "duration": "250ms",
+      "shadowDuration": "200ms"
+    },
+    "dash": {
+      "keyframe": "stroke-dashoffset: -1200",
+      "hero": {
+        "dasharray": "10 14",
+        "duration": "26s"
+      },
+      "mapA": {
+        "dasharray": "8 12",
+        "duration": "18s"
+      },
+      "mapB": {
+        "dasharray": "8 12",
+        "duration": "22s"
+      },
+      "processLine": {
+        "dasharray": "14 18",
+        "duration": "14s"
+      },
+      "timing": "linear infinite"
+    },
+    "pulse": {
+      "scale": [
+        1,
+        1.35
+      ],
+      "opacity": [
+        0.25,
+        0.9
+      ],
+      "duration": "3.4s",
+      "easing": "ease-in-out",
+      "delays": [
+        "0s",
+        "0.9s"
+      ]
+    },
+    "hover": {
+      "buttonLift": "-1px",
+      "cardLift": "-4px",
+      "serviceCardLift": "-3px",
+      "imageZoom": "none",
+      "pressScale": "none"
+    },
+    "pageTransition": "none (instant scroll to top)"
+  }
+}

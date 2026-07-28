@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
-import { Plus, Minus } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/translations';
 
 interface WhySonkoSectionProps {
@@ -9,67 +7,123 @@ interface WhySonkoSectionProps {
   t: Record<string, string>;
 }
 
-export function WhySonkoSection({ locale, t }: WhySonkoSectionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-  
-  const benefits = [
-    { number: '01', title: t.benefit1Title, text: t.benefit1Text },
-    { number: '02', title: t.benefit2Title, text: t.benefit2Text },
-    { number: '03', title: t.benefit3Title, text: t.benefit3Text },
-    { number: '04', title: t.benefit4Title, text: t.benefit4Text },
-    { number: '05', title: t.benefit5Title, text: t.benefit5Text },
-  ];
-  
+interface BenefitRowProps {
+  number: string;
+  title: string;
+  body: string;
+}
+
+function BenefitRow({ number, title, body }: BenefitRowProps) {
   return (
-    <section className="bg-[#1a1a1a] text-white py-20 lg:py-32">
-      <div className="container mx-auto px-4">
-        <div className="mb-12">
-          <span className="text-xs font-bold text-primary tracking-wider">
-            {t.whySonkoEyebrow}
-          </span>
+    <div
+      data-reveal
+      style={{
+        display: 'grid',
+        gridTemplateColumns: '64px minmax(0,1fr)',
+        gap: '24px',
+        padding: '28px 0',
+        borderTop: '1px solid rgba(255,255,255,.14)',
+      }}
+    >
+      <div style={{
+        fontFamily: 'monospace',
+        fontSize: '12px',
+        color: '#DE131E',
+        letterSpacing: '1px',
+        paddingTop: '6px',
+      }}>
+        {number}
+      </div>
+      <div>
+        <div style={{
+          fontWeight: 500,
+          fontSize: '24px',
+          lineHeight: 1.25,
+          letterSpacing: '-.5px',
+          color: '#fff',
+          marginBottom: '12px',
+        }}>
+          {title}
         </div>
-        
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-          <div>
-            <h2 className="text-3xl lg:text-4xl font-bold leading-tight mb-8">
+        <div style={{
+          fontSize: '16px',
+          lineHeight: '25.6px',
+          color: 'rgba(255,255,255,.7)',
+          maxWidth: '62ch',
+        }}>
+          {body}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function WhySonkoSection({ locale, t }: WhySonkoSectionProps) {
+  const whyPath = locale === 'nl' ? '/nl/waarom-sonko' : '/en/why-sonko';
+  const [btnHovered, setBtnHovered] = useState(false);
+
+  return (
+    <section style={{
+      background: '#111111',
+      color: '#fff',
+      padding: '112px 32px',
+      borderBottom: '1px solid rgba(255,255,255,.14)',
+    }}>
+      <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
+        <div className="home-why-grid">
+          {/* Left */}
+          <div data-reveal>
+            <div style={{
+              fontSize: '15px',
+              fontWeight: 500,
+              letterSpacing: '1.5px',
+              textTransform: 'uppercase',
+              color: '#DE131E',
+              marginBottom: '20px',
+            }}>
+              {t.whySonkoEyebrow}
+            </div>
+            <h2 style={{
+              fontWeight: 600,
+              fontSize: 'clamp(34px,3.6vw,56px)',
+              lineHeight: 1.06,
+              letterSpacing: '-1.2px',
+              color: '#fff',
+              marginBottom: '28px',
+            }}>
               {t.whySonkoHeading}
             </h2>
-            <Button asChild variant="outline" className="border-white text-white hover:bg-white hover:text-[#1a1a1a]" data-testid="button-why-sonko">
-              <Link href={`/${locale}/${locale === 'nl' ? 'waarom-sonko' : 'why-sonko'}`}>
-                {t.whySonkoButton}
-              </Link>
-            </Button>
+            <Link
+              href={whyPath}
+              onMouseEnter={() => setBtnHovered(true)}
+              onMouseLeave={() => setBtnHovered(false)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '16px 24px',
+                border: `1px solid ${btnHovered ? '#fff' : 'rgba(255,255,255,.3)'}`,
+                background: btnHovered ? '#fff' : 'transparent',
+                color: btnHovered ? '#111111' : '#fff',
+                borderRadius: '4px',
+                fontWeight: 500,
+                fontSize: '14px',
+                letterSpacing: '.6px',
+                textTransform: 'uppercase',
+                textDecoration: 'none',
+                transition: 'border-color .15s ease, background .15s ease, color .15s ease',
+              }}
+            >
+              {t.whySonkoButton}
+            </Link>
           </div>
-          
-          <div className="space-y-4">
-            {benefits.map((benefit, idx) => (
-              <div
-                key={benefit.number}
-                className="border-b border-white/20 pb-4"
-                data-testid={`accordion-benefit-${idx}`}
-              >
-                <button
-                  onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                  className="w-full flex items-start justify-between gap-4 text-left"
-                  data-testid={`button-benefit-toggle-${idx}`}
-                >
-                  <div className="flex-1">
-                    <div className="flex items-baseline gap-3 mb-2">
-                      <span className="text-sm font-semibold text-primary">{benefit.number}</span>
-                      <h3 className="text-lg font-semibold">{benefit.title}</h3>
-                    </div>
-                    {openIndex === idx && (
-                      <p className="text-sm text-gray-300 leading-relaxed mt-3">
-                        {benefit.text}
-                      </p>
-                    )}
-                  </div>
-                  <div className="text-primary flex-shrink-0 mt-1">
-                    {openIndex === idx ? <Minus className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
-                  </div>
-                </button>
-              </div>
-            ))}
+
+          {/* Right — 5 benefit rows */}
+          <div>
+            <BenefitRow number="01" title={t.benefit1Title} body={t.benefit1Text} />
+            <BenefitRow number="02" title={t.benefit2Title} body={t.benefit2Text} />
+            <BenefitRow number="03" title={t.benefit3Title} body={t.benefit3Text} />
+            <BenefitRow number="04" title={t.benefit4Title} body={t.benefit4Text} />
+            <BenefitRow number="05" title={t.benefit5Title} body={t.benefit5Text} />
           </div>
         </div>
       </div>

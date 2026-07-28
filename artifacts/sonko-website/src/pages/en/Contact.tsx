@@ -2,20 +2,60 @@ import { useState } from 'react';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 import { SEO } from '@/components/seo/SEO';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Label } from '@/components/ui/label';
 import { useSubmitRfq } from '@workspace/api-client-react';
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import { Link } from 'wouter';
+import warehouseImg from '@assets/sonko_images/warehouse.jpg';
+
+const fieldStyle: React.CSSProperties = {
+  width: '100%',
+  border: '1px solid #E5E5E5',
+  borderRadius: '4px',
+  padding: '14px',
+  fontSize: '16px',
+  lineHeight: '25.6px',
+  color: '#111111',
+  outline: 'none',
+  background: '#fff',
+  transition: 'border-color .15s ease',
+  fontFamily: 'inherit',
+  boxSizing: 'border-box',
+};
+
+const labelStyle: React.CSSProperties = {
+  display: 'block',
+  fontWeight: 500,
+  fontSize: '14px',
+  lineHeight: '22.4px',
+  color: '#202124',
+  marginBottom: '8px',
+};
+
+function Field({
+  id,
+  label,
+  required,
+  children,
+}: {
+  id: string;
+  label: string;
+  required?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} style={labelStyle}>
+        {label}{required ? ' *' : ''}
+      </label>
+      {children}
+    </div>
+  );
+}
 
 export default function ContactEN() {
   const locale = useLocale();
   const t = useTranslations(locale);
   const submitRfq = useSubmitRfq();
-  
+
   const [formData, setFormData] = useState({
     company: '',
     contactName: '',
@@ -29,21 +69,19 @@ export default function ContactEN() {
     message: '',
     consent: false,
   });
-  
-  const [success, setSuccess] = useState(false);
+
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
-  
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    setSuccess(false);
-    
-    // Basic validation
+
     if (!formData.company || !formData.contactName || !formData.email || !formData.country || !formData.products || !formData.consent) {
-      setError(locale === 'nl' ? 'Vul alle verplichte velden in.' : 'Please fill in all required fields.');
+      setError('Please fill in all required fields.');
       return;
     }
-    
+
     submitRfq.mutate(
       {
         data: {
@@ -63,20 +101,8 @@ export default function ContactEN() {
       },
       {
         onSuccess: () => {
-          setSuccess(true);
-          setFormData({
-            company: '',
-            contactName: '',
-            email: '',
-            phone: '',
-            country: '',
-            products: '',
-            estimatedQuantity: '',
-            destination: '',
-            preferredDeliveryDate: '',
-            message: '',
-            consent: false,
-          });
+          setSent(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         },
         onError: () => {
           setError(t.formError);
@@ -84,7 +110,14 @@ export default function ContactEN() {
       }
     );
   };
-  
+
+  const inputFocus = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    e.currentTarget.style.borderColor = '#DE131E';
+  };
+  const inputBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    e.currentTarget.style.borderColor = '#E5E5E5';
+  };
+
   return (
     <>
       <SEO
@@ -92,218 +125,480 @@ export default function ContactEN() {
         description="Request a quote or contact our trading team. We respond within 24 hours."
         locale={locale}
       />
-      
-      {/* Hero */}
-      <section className="bg-white py-20 lg:py-32">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">{t.contactHeroHeading}</h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+
+      <section style={{ padding: '80px 32px 96px' }}>
+        <div
+          style={{
+            maxWidth: '1400px',
+            margin: '0 auto',
+            display: 'grid',
+            gridTemplateColumns: 'minmax(0,1.25fr) minmax(0,.85fr)',
+            gap: '64px',
+            alignItems: 'start',
+          }}
+          className="contact-grid"
+        >
+          {/* Left column */}
+          <div>
+            <p style={{
+              fontWeight: 500,
+              fontSize: '15px',
+              lineHeight: '19.5px',
+              letterSpacing: '1.5px',
+              textTransform: 'uppercase',
+              color: '#DE131E',
+              marginBottom: '20px',
+            }}>
+              CONTACT & QUOTE
+            </p>
+            <h1 style={{
+              fontWeight: 600,
+              fontSize: 'clamp(36px,4.6vw,72px)',
+              lineHeight: 1.03,
+              letterSpacing: '-1.6px',
+              color: '#111111',
+              marginBottom: '24px',
+            }}>
+              {t.contactHeroHeading}
+            </h1>
+            <p style={{
+              fontSize: '16px',
+              lineHeight: '25.6px',
+              color: '#202124',
+              maxWidth: '56ch',
+              marginBottom: '40px',
+            }}>
               {t.contactIntro}
             </p>
-          </div>
-        </div>
-      </section>
-      
-      {/* Contact Form + Info */}
-      <section className="bg-muted py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Form */}
-            <div className="lg:col-span-2">
-              <form onSubmit={handleSubmit} className="bg-white p-8 rounded-md border border-border space-y-6">
-                {success && (
-                  <div className="p-4 bg-green-50 border border-green-200 rounded-md text-green-800" data-testid="form-success">
-                    {t.formSuccess}
-                  </div>
-                )}
-                
-                {error && (
-                  <div className="p-4 bg-red-50 border border-red-200 rounded-md text-red-800" data-testid="form-error">
-                    {error}
-                  </div>
-                )}
-                
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <Label htmlFor="company">{t.formCompany} *</Label>
-                    <Input
+
+            {/* Success panel */}
+            {sent ? (
+              <div
+                aria-live="polite"
+                style={{
+                  border: '1px solid #E5E5E5',
+                  borderTop: '3px solid #DE131E',
+                  borderRadius: '8px',
+                  padding: '48px',
+                }}
+                data-testid="form-success"
+              >
+                <h2 style={{
+                  fontWeight: 600,
+                  fontSize: '32px',
+                  lineHeight: 1.15,
+                  letterSpacing: '-.9px',
+                  color: '#111111',
+                  marginBottom: '16px',
+                }}>
+                  Thank you for your request.
+                </h2>
+                <p style={{
+                  fontSize: '16px',
+                  lineHeight: '25.6px',
+                  color: '#202124',
+                  maxWidth: '56ch',
+                  marginBottom: '32px',
+                }}>
+                  {t.formSuccess}
+                </p>
+                <button
+                  onClick={() => setSent(false)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    padding: '16px 24px',
+                    border: '1px solid #E5E5E5',
+                    background: '#fff',
+                    color: '#111111',
+                    borderRadius: '4px',
+                    fontWeight: 500,
+                    fontSize: '14px',
+                    letterSpacing: '.6px',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                    transition: 'border-color .15s ease',
+                    fontFamily: 'inherit',
+                  }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = '#111111'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = '#E5E5E5'; }}
+                >
+                  Send another request
+                </button>
+              </div>
+            ) : (
+              /* RFQ Form */
+              <form
+                onSubmit={handleSubmit}
+                style={{
+                  border: '1px solid #E5E5E5',
+                  borderRadius: '8px',
+                  padding: '40px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '24px',
+                }}
+                noValidate
+              >
+                {/* Row 1: Company + Contact */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '20px' }} className="contact-form-row">
+                  <Field id="company" label={t.formCompany} required>
+                    <input
                       id="company"
+                      type="text"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      style={fieldStyle}
+                      onFocus={inputFocus}
+                      onBlur={inputBlur}
                       required
                       data-testid="input-company"
                     />
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="contactName">{t.formContactName} *</Label>
-                    <Input
+                  </Field>
+                  <Field id="contactName" label={t.formContactName} required>
+                    <input
                       id="contactName"
+                      type="text"
                       value={formData.contactName}
                       onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
+                      style={fieldStyle}
+                      onFocus={inputFocus}
+                      onBlur={inputBlur}
                       required
                       data-testid="input-contact-name"
                     />
-                  </div>
+                  </Field>
                 </div>
-                
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <Label htmlFor="email">{t.formEmail} *</Label>
-                    <Input
+
+                {/* Row 2: Email + Phone */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '20px' }} className="contact-form-row">
+                  <Field id="email" label={t.formEmail} required>
+                    <input
                       id="email"
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      style={fieldStyle}
+                      onFocus={inputFocus}
+                      onBlur={inputBlur}
                       required
                       data-testid="input-email"
                     />
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="phone">{t.formPhone}</Label>
-                    <Input
+                  </Field>
+                  <Field id="phone" label={t.formPhone}>
+                    <input
                       id="phone"
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      style={fieldStyle}
+                      onFocus={inputFocus}
+                      onBlur={inputBlur}
                       data-testid="input-phone"
                     />
-                  </div>
+                  </Field>
                 </div>
-                
-                <div>
-                  <Label htmlFor="country">{t.formCountry} *</Label>
-                  <Input
+
+                {/* Row 3: Country */}
+                <Field id="country" label={t.formCountry} required>
+                  <input
                     id="country"
+                    type="text"
                     value={formData.country}
                     onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                    style={fieldStyle}
+                    onFocus={inputFocus}
+                    onBlur={inputBlur}
                     required
                     data-testid="input-country"
                   />
-                </div>
-                
-                <div>
-                  <Label htmlFor="products">{t.formProducts} *</Label>
-                  <Textarea
+                </Field>
+
+                {/* Row 4: Products (textarea) */}
+                <Field id="products" label={t.formProducts} required>
+                  <textarea
                     id="products"
                     value={formData.products}
                     onChange={(e) => setFormData({ ...formData, products: e.target.value })}
+                    rows={4}
+                    style={{ ...fieldStyle, resize: 'vertical' }}
+                    onFocus={inputFocus}
+                    onBlur={inputBlur}
                     required
-                    rows={3}
                     data-testid="input-products"
                   />
-                </div>
-                
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <Label htmlFor="quantity">{t.formQuantity}</Label>
-                    <Input
-                      id="quantity"
+                </Field>
+
+                {/* Row 5: Quantity + Destination */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '20px' }} className="contact-form-row">
+                  <Field id="estimatedQuantity" label={t.formQuantity}>
+                    <input
+                      id="estimatedQuantity"
+                      type="text"
                       value={formData.estimatedQuantity}
                       onChange={(e) => setFormData({ ...formData, estimatedQuantity: e.target.value })}
+                      style={fieldStyle}
+                      onFocus={inputFocus}
+                      onBlur={inputBlur}
                       data-testid="input-quantity"
                     />
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="destination">{t.formDestination}</Label>
-                    <Input
+                  </Field>
+                  <Field id="destination" label={t.formDestination}>
+                    <input
                       id="destination"
+                      type="text"
                       value={formData.destination}
                       onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
+                      style={fieldStyle}
+                      onFocus={inputFocus}
+                      onBlur={inputBlur}
                       data-testid="input-destination"
                     />
-                  </div>
+                  </Field>
                 </div>
-                
-                <div>
-                  <Label htmlFor="deliveryDate">{t.formDeliveryDate}</Label>
-                  <Input
-                    id="deliveryDate"
+
+                {/* Row 6: Delivery Date */}
+                <Field id="preferredDeliveryDate" label={t.formDeliveryDate}>
+                  <input
+                    id="preferredDeliveryDate"
+                    type="date"
                     value={formData.preferredDeliveryDate}
                     onChange={(e) => setFormData({ ...formData, preferredDeliveryDate: e.target.value })}
+                    style={{ ...fieldStyle, padding: '13px 14px' }}
+                    onFocus={inputFocus}
+                    onBlur={inputBlur}
                     data-testid="input-delivery-date"
                   />
-                </div>
-                
-                <div>
-                  <Label htmlFor="message">{t.formMessage}</Label>
-                  <Textarea
+                </Field>
+
+                {/* Row 7: Message (textarea) */}
+                <Field id="message" label={t.formMessage}>
+                  <textarea
                     id="message"
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     rows={4}
+                    style={{ ...fieldStyle, resize: 'vertical' }}
+                    onFocus={inputFocus}
+                    onBlur={inputBlur}
                     data-testid="input-message"
                   />
-                </div>
-                
-                <div className="flex items-start gap-3">
-                  <Checkbox
+                </Field>
+
+                {/* Checkbox row */}
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                  <input
                     id="consent"
+                    type="checkbox"
                     checked={formData.consent}
-                    onCheckedChange={(checked) => setFormData({ ...formData, consent: checked as boolean })}
+                    onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                    style={{
+                      width: '18px',
+                      height: '18px',
+                      accentColor: '#DE131E',
+                      marginTop: '2px',
+                      flexShrink: 0,
+                      cursor: 'pointer',
+                    }}
                     data-testid="checkbox-consent"
                   />
-                  <Label htmlFor="consent" className="text-sm leading-relaxed cursor-pointer">
+                  <label
+                    htmlFor="consent"
+                    style={{ fontSize: '14px', lineHeight: '22.4px', color: '#202124', cursor: 'pointer' }}
+                  >
                     {t.formConsent} *{' '}
-                    <Link href={`/${locale}/privacy`} className="text-primary hover:underline">
-                      Privacy
+                    <Link
+                      href={`/${locale}/privacy`}
+                      style={{ color: '#DE131E', textDecoration: 'underline' }}
+                    >
+                      Privacy Policy
                     </Link>
-                  </Label>
+                  </label>
                 </div>
-                
-                <Button
+
+                {/* Error */}
+                {error && (
+                  <p style={{ fontSize: '14px', color: '#DE131E', margin: 0 }} data-testid="form-error">
+                    {error}
+                  </p>
+                )}
+
+                {/* Submit */}
+                <button
                   type="submit"
-                  className="w-full"
                   disabled={submitRfq.isPending}
+                  style={{
+                    alignSelf: 'flex-start',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    padding: '19px 32px',
+                    background: '#DE131E',
+                    color: '#fff',
+                    borderRadius: '4px',
+                    fontWeight: 500,
+                    fontSize: '15px',
+                    letterSpacing: '.8px',
+                    textTransform: 'uppercase',
+                    border: 'none',
+                    cursor: submitRfq.isPending ? 'not-allowed' : 'pointer',
+                    opacity: submitRfq.isPending ? 0.4 : 1,
+                    transition: 'background .15s ease, transform .15s ease',
+                    fontFamily: 'inherit',
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!submitRfq.isPending) {
+                      (e.currentTarget as HTMLElement).style.background = '#B60F18';
+                      (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = '#DE131E';
+                    (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+                  }}
                   data-testid="button-submit-rfq"
                 >
                   {submitRfq.isPending ? t.formSubmitting : t.formSubmit}
-                </Button>
+                </button>
               </form>
-            </div>
-            
-            {/* Contact Info */}
-            <div className="space-y-6">
-              <div className="bg-white p-8 rounded-md border border-border">
-                <h3 className="font-bold text-xl mb-6">{t.contactInfoHeading}</h3>
-                
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <MapPin className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <div className="text-sm">
-                      <p>Herengracht 449A</p>
-                      <p>1017 BR Amsterdam</p>
-                      <p>The Netherlands</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center gap-3">
-                    <Phone className="h-5 w-5 text-primary flex-shrink-0" />
-                    <a href="tel:+31684132872" className="text-sm hover:text-primary transition-colors">
-                      +31 6 84132872
-                    </a>
-                  </div>
-                  
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-5 w-5 text-primary flex-shrink-0" />
-                    <a href="mailto:ben@sonko.nl" className="text-sm hover:text-primary transition-colors">
-                      ben@sonko.nl
-                    </a>
-                  </div>
-                  
-                  <div className="flex items-start gap-3 pt-4 border-t border-border">
-                    <Clock className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <p className="text-sm font-medium">{t.contactAvailability}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            )}
           </div>
+
+          {/* Right aside */}
+          <aside
+            style={{ display: 'flex', flexDirection: 'column', gap: '20px', position: 'sticky', top: '120px' }}
+            className="contact-aside"
+          >
+            {/* 1. Image box */}
+            <div style={{
+              aspectRatio: '16/10',
+              borderRadius: '8px',
+              overflow: 'hidden',
+              background: '#F5F5F5',
+            }}>
+              <img
+                src={warehouseImg}
+                alt="SONKO warehouse"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            </div>
+
+            {/* 2. Dark contact panel */}
+            <div style={{
+              background: '#111111',
+              borderRadius: '8px',
+              padding: '32px',
+              color: '#fff',
+            }}>
+              <p style={{
+                fontSize: '12.8px',
+                fontWeight: 550,
+                letterSpacing: '1.4px',
+                textTransform: 'uppercase',
+                color: '#DE131E',
+                marginBottom: '16px',
+              }}>
+                DIRECT CONTACT
+              </p>
+              <a
+                href="tel:+31684132872"
+                style={{
+                  display: 'block',
+                  fontWeight: 500,
+                  fontSize: '18px',
+                  color: '#fff',
+                  marginBottom: '8px',
+                  textDecoration: 'none',
+                  transition: 'color .15s ease',
+                }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#DE131E'; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+              >
+                +31 6 84132872
+              </a>
+              <a
+                href="mailto:ben@sonko.nl"
+                style={{
+                  display: 'block',
+                  fontWeight: 500,
+                  fontSize: '18px',
+                  color: '#fff',
+                  textDecoration: 'none',
+                  transition: 'color .15s ease',
+                }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#DE131E'; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#fff'; }}
+              >
+                ben@sonko.nl
+              </a>
+            </div>
+
+            {/* 3. Hours panel */}
+            <div style={{
+              border: '1px solid #E5E5E5',
+              borderRadius: '8px',
+              padding: '32px',
+            }}>
+              <p style={{
+                fontSize: '12.8px',
+                fontWeight: 550,
+                letterSpacing: '1.4px',
+                textTransform: 'uppercase',
+                color: '#202124',
+                marginBottom: '16px',
+              }}>
+                AVAILABILITY
+              </p>
+              <p style={{ fontSize: '14px', lineHeight: '22.4px', color: '#202124', margin: 0 }}>
+                Monday – Friday: 08:00 – 18:00<br />
+                Weekends & holidays: On request<br />
+                24/7 for urgent matters
+              </p>
+            </div>
+
+            {/* 4. Address panel */}
+            <div style={{
+              border: '1px solid #E5E5E5',
+              borderRadius: '8px',
+              padding: '32px',
+            }}>
+              <p style={{
+                fontSize: '12.8px',
+                fontWeight: 550,
+                letterSpacing: '1.4px',
+                textTransform: 'uppercase',
+                color: '#202124',
+                marginBottom: '16px',
+              }}>
+                ADDRESS
+              </p>
+              <p style={{ fontSize: '14px', lineHeight: '22.4px', color: '#202124', margin: 0 }}>
+                Herengracht 449A<br />
+                1017 BR Amsterdam<br />
+                The Netherlands
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
+
+      <style>{`
+        @media (max-width: 1100px) {
+          .contact-grid {
+            grid-template-columns: 1fr !important;
+          }
+          .contact-aside {
+            position: static !important;
+          }
+        }
+        @media (max-width: 720px) {
+          .contact-grid {
+            padding: 56px 20px !important;
+          }
+          .contact-form-row {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </>
   );
 }

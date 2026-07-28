@@ -1,8 +1,6 @@
 import { Link } from 'wouter';
-import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { Locale } from '@/i18n/translations';
-import heroImgSrc from '@assets/sonko_images/hero.jpg';
+import heroImg from '@assets/sonko_images/hero.jpg';
 
 interface HeroProps {
   locale: Locale;
@@ -10,69 +8,185 @@ interface HeroProps {
 }
 
 export function Hero({ locale, t }: HeroProps) {
+  const contactPath = `/${locale}/contact`;
+  const aboutPath = locale === 'nl' ? '/nl/over-sonko' : '/en/about';
+
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div className="container mx-auto px-4 py-20 lg:py-32">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column */}
-          <div className="space-y-8">
-            <div className="space-y-6">
-              <div className="inline-block">
-                <span className="text-xs font-bold text-primary tracking-wider">
-                  {t.heroEyebrow}
-                </span>
-              </div>
-              
-              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
-                {t.heroHeading}
-              </h1>
-              
-              <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
-                {t.heroSubtext}
-              </p>
+    <section style={{ position: 'relative', overflow: 'hidden', borderBottom: '1px solid #E5E5E5' }}>
+      <div className="home-hero-container">
+        <div className="home-hero-grid">
+          {/* Left column */}
+          <div style={{ padding: '88px 0' }}>
+            {/* Eyebrow row: rule + text */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '28px' }}>
+              <div style={{ width: '44px', height: '2px', background: '#DE131E' }} />
+              <span style={{
+                fontSize: '15px',
+                fontWeight: 500,
+                letterSpacing: '1.5px',
+                textTransform: 'uppercase',
+                color: '#DE131E',
+              }}>
+                {t.heroEyebrow}
+              </span>
             </div>
-            
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button asChild size="lg" data-testid="button-hero-request-quote">
-                <Link href={`/${locale}/contact`}>
-                  {t.requestQuote} <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" data-testid="button-hero-discover">
-                <Link href={`/${locale}/${locale === 'nl' ? 'over-sonko' : 'about'}`}>
-                  {t.discoverSonko}
-                </Link>
-              </Button>
+
+            <h1 style={{
+              fontWeight: 600,
+              fontSize: 'clamp(40px,5.1vw,78px)',
+              lineHeight: 1.03,
+              letterSpacing: '-1.6px',
+              maxWidth: '15ch',
+              color: '#111111',
+              marginBottom: '28px',
+            }}>
+              {t.heroHeading}
+            </h1>
+
+            <p style={{
+              fontSize: 'clamp(17px,1.35vw,20px)',
+              lineHeight: 1.65,
+              maxWidth: '52ch',
+              color: '#202124',
+              marginBottom: '40px',
+            }}>
+              {t.heroSubtext}
+            </p>
+
+            {/* Button row */}
+            <div style={{ display: 'flex', gap: '14px', alignItems: 'center', marginBottom: '44px', flexWrap: 'wrap' }}>
+              <Link
+                href={contactPath}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '19px 32px',
+                  background: '#DE131E',
+                  color: '#fff',
+                  borderRadius: '4px',
+                  fontWeight: 500,
+                  fontSize: '15px',
+                  letterSpacing: '.8px',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  transition: 'background .15s ease, transform .15s ease',
+                }}
+                onMouseEnter={e => {
+                  (e.currentTarget as HTMLElement).style.background = '#B60F18';
+                  (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)';
+                }}
+                onMouseLeave={e => {
+                  (e.currentTarget as HTMLElement).style.background = '#DE131E';
+                  (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
+                }}
+              >
+                {t.requestQuote} →
+              </Link>
+              <Link
+                href={aboutPath}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '19px 32px',
+                  border: '1px solid #E5E5E5',
+                  background: '#fff',
+                  color: '#111111',
+                  borderRadius: '4px',
+                  fontWeight: 500,
+                  fontSize: '15px',
+                  letterSpacing: '.8px',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  transition: 'border-color .15s ease',
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#111111'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = '#E5E5E5'; }}
+              >
+                {t.discoverSonko}
+              </Link>
             </div>
-            
-            <div className="flex flex-wrap gap-2 pt-4">
-              {[t.heroTag1, t.heroTag2, t.heroTag3, t.heroTag4].map((tag, idx) => (
-                <span
-                  key={idx}
-                  className="px-3 py-1.5 text-xs font-medium bg-muted text-foreground rounded-full"
-                  data-testid={`tag-hero-${idx}`}
-                >
+
+            {/* Chips */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+              {[t.heroTag1, t.heroTag2, t.heroTag3, t.heroTag4].map((tag, i) => (
+                <span key={i} style={{
+                  border: '1px solid #E5E5E5',
+                  borderRadius: '4px',
+                  padding: '8px 14px',
+                  fontSize: '12.8px',
+                  fontWeight: 550,
+                  letterSpacing: '1.1px',
+                  textTransform: 'uppercase',
+                  color: '#202124',
+                }}>
                   {tag}
                 </span>
               ))}
             </div>
           </div>
-          
-          {/* Right Column */}
-          <div className="relative">
-            <div className="relative aspect-[4/3] rounded-lg overflow-hidden shadow-xl">
+
+          {/* Right column */}
+          <div className="home-hero-right" style={{ padding: '56px 0', position: 'relative' }}>
+            {/* Image box */}
+            <div style={{
+              width: '100%',
+              aspectRatio: '4/5',
+              maxHeight: '660px',
+              borderRadius: '8px',
+              overflow: 'hidden',
+              background: '#F5F5F5',
+            }}>
               <img
-                src={heroImgSrc}
-                alt="SONKO Logistics"
-                className="w-full h-full object-cover"
+                src={heroImg}
+                alt="Beverage distribution warehouse"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
-            
-            {/* Floating Card */}
-            <div className="absolute bottom-6 left-6 bg-white p-6 rounded-md shadow-lg border border-border max-w-xs">
-              <div className="text-xs font-bold text-primary mb-2">{t.heroCardLabel}</div>
-              <p className="text-sm font-medium text-foreground">{t.heroCardText}</p>
+
+            {/* Floating card */}
+            <div className="home-hero-float-card" style={{
+              position: 'absolute',
+              left: '-40px',
+              bottom: '104px',
+              maxWidth: '250px',
+              background: '#fff',
+              border: '1px solid #E5E5E5',
+              borderRadius: '8px',
+              padding: '20px 24px',
+              boxShadow: '0 12px 32px rgba(17,17,17,.08)',
+            }}>
+              <div style={{
+                fontSize: '12.8px',
+                fontWeight: 550,
+                letterSpacing: '1.2px',
+                textTransform: 'uppercase',
+                color: '#DE131E',
+                marginBottom: '8px',
+              }}>
+                {t.heroCardLabel}
+              </div>
+              <div style={{ fontWeight: 500, fontSize: '17px', lineHeight: 1.35, color: '#111111' }}>
+                {t.heroCardText}
+              </div>
             </div>
+
+            {/* Animated route line */}
+            <svg
+              viewBox="0 0 600 300"
+              preserveAspectRatio="none"
+              width="100%"
+              height="120"
+              style={{ position: 'absolute', inset: 'auto 0 8px 0', pointerEvents: 'none' }}
+            >
+              <path
+                d="M-20 240 C 140 240, 180 90, 320 90 S 520 200, 640 120"
+                fill="none"
+                stroke="#DE131E"
+                strokeWidth="2"
+                strokeDasharray="10 14"
+                style={{ animation: 's-dash 26s linear infinite' }}
+              />
+            </svg>
           </div>
         </div>
       </div>
