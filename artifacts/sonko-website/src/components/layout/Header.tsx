@@ -6,6 +6,30 @@ import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 import logoSrc from '@assets/sonko_design/uploads/logo-1785258076515.png';
 
+// Slug translation map: nl slug → en slug (and reverse)
+const SLUG_NL_TO_EN: Record<string, string> = {
+  producten: 'products',
+  diensten: 'services',
+  'over-sonko': 'about',
+  'waarom-sonko': 'why-sonko',
+  werkwijze: 'how-we-work',
+  contact: 'contact',
+  privacy: 'privacy',
+  cookies: 'cookies',
+};
+const SLUG_EN_TO_NL: Record<string, string> = Object.fromEntries(
+  Object.entries(SLUG_NL_TO_EN).map(([nl, en]) => [en, nl])
+);
+
+function translatePath(path: string, fromLocale: 'nl' | 'en', toLocale: 'nl' | 'en'): string {
+  // path is everything after the locale prefix, e.g. "/producten" or ""
+  const slug = path.replace(/^\//, ''); // strip leading slash
+  if (!slug) return `/${toLocale}`;
+  const map = fromLocale === 'nl' ? SLUG_NL_TO_EN : SLUG_EN_TO_NL;
+  const translated = map[slug] ?? slug; // fall back to same slug if not found
+  return `/${toLocale}/${translated}`;
+}
+
 export function Header() {
   const locale = useLocale();
   const t = useTranslations(locale);
@@ -21,11 +45,11 @@ export function Header() {
     { key: 'howWeWork', href: `/${locale}/${locale === 'nl' ? 'werkwijze' : 'how-we-work'}`, label: t.howWeWork },
     { key: 'contact', href: `/${locale}/contact`, label: t.contact },
   ];
-  
-  const getAlternateUrl = () => {
-    const currentPath = location.substring(3); // Remove /nl or /en
-    return locale === 'nl' ? `/en${currentPath}` : `/nl${currentPath}`;
-  };
+
+  // Slug-aware language switcher — translates slugs, not just the prefix
+  const slugAfterLocale = location.substring(3); // e.g. "/producten" or ""
+  const nlUrl = locale === 'nl' ? location : translatePath(slugAfterLocale, 'en', 'nl');
+  const enUrl = locale === 'en' ? location : translatePath(slugAfterLocale, 'nl', 'en');
   
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-border">
@@ -56,7 +80,7 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-6">
             <div className="flex items-center gap-2 text-sm">
               <Link
-                href={`/nl${location.substring(3)}`}
+                href={nlUrl}
                 className={`font-medium transition-colors ${
                   locale === 'nl' ? 'text-primary font-bold' : 'text-muted-foreground hover:text-foreground'
                 }`}
@@ -66,7 +90,7 @@ export function Header() {
               </Link>
               <span className="text-muted-foreground">|</span>
               <Link
-                href={`/en${location.substring(3)}`}
+                href={enUrl}
                 className={`font-medium transition-colors ${
                   locale === 'en' ? 'text-primary font-bold' : 'text-muted-foreground hover:text-foreground'
                 }`}
@@ -114,7 +138,7 @@ export function Header() {
             <div className="border-t border-border pt-6 mt-2">
               <div className="flex items-center gap-4 mb-6">
                 <Link
-                  href={`/nl${location.substring(3)}`}
+                  href={nlUrl}
                   className={`text-lg font-medium ${
                     locale === 'nl' ? 'text-primary font-bold' : 'text-muted-foreground'
                   }`}
@@ -123,7 +147,7 @@ export function Header() {
                   Nederlands
                 </Link>
                 <Link
-                  href={`/en${location.substring(3)}`}
+                  href={enUrl}
                   className={`text-lg font-medium ${
                     locale === 'en' ? 'text-primary font-bold' : 'text-muted-foreground'
                   }`}
