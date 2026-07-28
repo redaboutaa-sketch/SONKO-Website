@@ -1,0 +1,12 @@
+/* ─────────────────────────────────────────────────────────────
+   Webflow Design System — Radius tokens
+   Tight 4px buttons, 8px cards. Pill reserved for circular icons.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --wf-radius-none: 0px;
+  --wf-radius-xs: 2px;   /* tight inline pills */
+  --wf-radius-sm: 4px;   /* canonical button + badge radius */
+  --wf-radius-md: 8px;   /* card chrome, feature / category cards */
+  --wf-radius-full: 9999px; /* circular icon containers only */
+}

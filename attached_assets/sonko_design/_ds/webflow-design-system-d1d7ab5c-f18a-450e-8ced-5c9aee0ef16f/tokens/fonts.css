@@ -1,0 +1,35 @@
+/* ─────────────────────────────────────────────────────────────
+   Webflow Design System — Fonts
+
+   WF Visual Sans Variable + WFVisualSans-Mono are PROPRIETARY and
+   not redistributable. Per the brand's own substitution guidance:
+     • Display + body  → Inter (weights 400/500/600, ss01 enabled)
+     • Mono            → Inconsolata
+   These are loaded from Google Fonts. Swap in the real WF Visual
+   Sans binaries here (add @font-face rules + drop files in assets/fonts/)
+   when licensed.
+   ───────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inconsolata:wght@400;500&display=swap');
+
+/* ── Proprietary brand families ──────────────────────────────────
+   These @font-face rules resolve via local() ONLY — they pick up the
+   real WF Visual Sans if it is installed/licensed on the machine, and
+   otherwise contribute nothing, so the token's fallback stack (Inter /
+   Inconsolata) renders. When you have the licensed binaries, add a
+   url(...) src here pointing at files in assets/fonts/ and they take
+   over everywhere automatically. */
+@font-face {
+  font-family: 'WF Visual Sans Variable';
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+  src: local('WF Visual Sans Variable'), local('WFVisualSans');
+}
+@font-face {
+  font-family: 'WFVisualSans-Mono';
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  src: local('WFVisualSans-Mono'), local('WF Visual Sans Mono');
+}

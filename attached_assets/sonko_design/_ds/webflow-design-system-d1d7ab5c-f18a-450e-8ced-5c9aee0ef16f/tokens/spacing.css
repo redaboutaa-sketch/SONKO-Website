@@ -1,0 +1,21 @@
+/* ─────────────────────────────────────────────────────────────
+   Webflow Design System — Spacing tokens
+   Base unit 4px, with 2px sub-multiples for fine padding.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --wf-space-xxs: 2px;
+  --wf-space-xs: 4px;
+  --wf-space-sm: 8px;
+  --wf-space-md: 12px;
+  --wf-space-lg: 16px;
+  --wf-space-xl: 20px;
+  --wf-space-2xl: 24px;
+  --wf-space-3xl: 32px;
+
+  /* common composite paddings */
+  --wf-pad-button: var(--wf-space-md) var(--wf-space-xl);   /* 12 20 */
+  --wf-pad-input: var(--wf-space-md) var(--wf-space-lg);    /* 12 16 */
+  --wf-pad-card: var(--wf-space-3xl);                       /* 32 */
+  --wf-pad-band: var(--wf-space-3xl) var(--wf-space-3xl);   /* 32 32 */
+}

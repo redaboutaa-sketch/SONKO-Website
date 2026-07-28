@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/webflow-design-system-d1d7ab5c-f18a-450e-8ced-5c9aee0ef16f/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/webflow-design-system-d1d7ab5c-f18a-450e-8ced-5c9aee0ef16f/tokens/colors.css">
+<link rel="stylesheet" href="_ds/webflow-design-system-d1d7ab5c-f18a-450e-8ced-5c9aee0ef16f/tokens/typography.css">
+<link rel="stylesheet" href="_ds/webflow-design-system-d1d7ab5c-f18a-450e-8ced-5c9aee0ef16f/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/webflow-design-system-d1d7ab5c-f18a-450e-8ced-5c9aee0ef16f/tokens/radius.css">
+<link rel="stylesheet" href="_ds/webflow-design-system-d1d7ab5c-f18a-450e-8ced-5c9aee0ef16f/tokens/shadows.css">
+<link rel="stylesheet" href="_ds/webflow-design-system-d1d7ab5c-f18a-450e-8ced-5c9aee0ef16f/styles.css">
+<script src="_ds/webflow-design-system-d1d7ab5c-f18a-450e-8ced-5c9aee0ef16f/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+  :root{
+    --s-red:#DE131E; --s-red-dark:#B60F18; --s-red-soft:#FDEBEC;
+    --s-ink:#111111; --s-char:#202124; --s-grey:#F5F5F5; --s-line:#E5E5E5;
+  }
+  html,body{margin:0;background:#fff;overflow-x:hidden}
+  body{font-family:var(--wf-font-sans);color:var(--s-ink);font-feature-settings:var(--wf-font-features);-webkit-font-smoothing:antialiased;text-wrap:pretty}
+  a{color:var(--s-ink);text-decoration:none}
+  a:hover{color:var(--s-red)}
+  input,select,textarea,button{font-family:inherit}
+  header[data-scrolled="1"]{box-shadow:0 1px 0 rgba(17,17,17,.09)}
+  header[data-scrolled="1"] > div{height:66px}
+  html.reveal-ready [data-reveal]{opacity:0;transform:translateY(26px)}
+  [data-reveal]{transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+  html.reveal-ready [data-reveal][data-in="1"]{opacity:1;transform:none}
+  @keyframes s-dash{to{stroke-dashoffset:-1200}}
+  @keyframes s-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes s-pulse{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.9;transform:scale(1.35)}}
+  @media (max-width:1100px){
+    [style*="repeat(4"],[style*="repeat(5"],[style*="repeat(6"],[style*="repeat(3"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    main [style*="grid-template-columns: minmax"],
+    main [style*="grid-template-columns: 110px"],
+    main [style*="grid-template-columns: 140px"],
+    main [style*="grid-template-columns: 64px"],
+    footer [style*="grid-template-columns: minmax"]{grid-template-columns:minmax(0,1fr)!important}
+    main [style*="padding: 112px"]{padding:72px 32px!important}
+    main aside{position:static!important}
+  }
+  @media (max-width:1160px){
+    header nav{display:none!important}
+    header [data-desktop-cta]{display:none!important}
+    header button[aria-label="Menu"]{display:inline-flex!important;align-items:center;justify-content:center;font-size:22px}
+    header > div{height:72px!important;padding:0 20px!important}
+  }
+  @media (max-width:720px){
+    [style*="repeat(2"],[style*="repeat(3"],[style*="repeat(4"],[style*="repeat(5"],[style*="repeat(6"]{grid-template-columns:minmax(0,1fr)!important}
+    main [style*="padding: 112px"],main [style*="padding: 96px"],main [style*="padding: 88px"]{padding:56px 20px!important}
+    main [style*="padding: 0px 32px"],main [style*="padding: 0 32px"]{padding:0 20px!important}
+    main section > div{padding-left:20px!important;padding-right:20px!important;gap:36px!important}
+    main [style*="padding: 40px"],main [style*="padding: 48px"]{padding:28px!important}
+    footer > div{padding-left:20px!important;padding-right:20px!important}
+    main [style*="aspect-ratio: 21 / 9"]{aspect-ratio:4/3!important;margin-bottom:-40px!important}
+    main [style*="left: -40px"]{position:static!important;margin-top:16px;max-width:none!important}
+    [style*="bottom: 24px"][style*="left: 24px"]{left:0!important;right:0!important;bottom:0!important;max-width:none!important;border-radius:0!important;border-left:none!important;border-right:none!important;border-bottom:none!important}
+  }
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#fff">
+
+<header data-scrolled="{{ scrolledFlag }}" style="position:sticky;top:0;z-index:60;background:#fff;transition:box-shadow .2s ease">
+  <div style="max-width:1400px;margin:0 auto;padding:0 32px;height:88px;display:flex;align-items:center;gap:32px;transition:height .25s cubic-bezier(.16,1,.3,1)">
+    <a href="#home" onClick="{{ go }}" data-page="home" style="display:flex;align-items:center;flex:0 0 auto" aria-label="SONKO">
+      <img src="uploads/logo-1785258076515.png" alt="SONKO" style="height:46px;width:auto;display:block;mix-blend-mode:multiply">
+    </a>
+    <nav style="display:flex;align-items:center;gap:28px;margin-left:8px;flex:1 1 auto">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="7">
+        <a href="#" onClick="{{ go }}" data-page="{{ item.id }}" style="font:var(--wf-body-sm-strong);letter-spacing:-.1px;color:var(--s-char);padding:6px 0;white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease" style-hover="color:var(--s-red);border-bottom-color:var(--s-red)">{{ item.label }}</a>
+      </sc-for>
+    </nav>
+    <div style="display:flex;align-items:center;gap:20px;flex:0 0 auto">
+      <div style="display:flex;align-items:center;gap:8px;font:var(--wf-body-sm-strong)">
+        <button onClick="{{ setEn }}" style="background:none;border:none;padding:2px 2px;cursor:pointer;font:var(--wf-body-sm-strong);color:{{ enColor }}">EN</button>
+        <span style="color:var(--s-line)">|</span>
+        <button onClick="{{ setNl }}" style="background:none;border:none;padding:2px 2px;cursor:pointer;font:var(--wf-body-sm-strong);color:{{ nlColor }}">NL</button>
+      </div>
+      <a href="#" onClick="{{ go }}" data-page="contact" data-desktop-cta="1" style="display:inline-flex;align-items:center;gap:10px;background:var(--s-red);color:#fff;padding:13px 22px;border-radius:4px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);letter-spacing:.6px;text-transform:uppercase;transition:background .15s ease;white-space:nowrap" style-hover="background:var(--s-red-dark);color:#fff">{{ t.cta.quote }}</a>
+      <button onClick="{{ toggleMobile }}" aria-label="Menu" style="display:none;background:none;border:1px solid var(--s-line);border-radius:4px;width:44px;height:44px;cursor:pointer">≡</button>
+    </div>
+  </div>
+</header>
+
+<sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:70;background:#fff;display:flex;flex-direction:column;padding:24px 24px 40px;overflow:auto">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px">
+    <img src="uploads/logo-1785258076515.png" alt="SONKO" style="height:42px;width:auto;mix-blend-mode:multiply">
+    <button onClick="{{ toggleMobile }}" aria-label="Sluiten" style="background:none;border:1px solid var(--s-line);border-radius:4px;width:46px;height:46px;font-size:20px;cursor:pointer">×</button>
+  </div>
+  <nav style="display:flex;flex-direction:column;border-top:1px solid var(--s-line)">
+    <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="7">
+      <a href="#" onClick="{{ go }}" data-page="{{ item.id }}" style="font:var(--wf-weight-medium) 26px/1.2 var(--wf-font-sans);letter-spacing:-.7px;padding:22px 0;border-bottom:1px solid var(--s-line)">{{ item.label }}</a>
+    </sc-for>
+  </nav>
+  <a href="#" onClick="{{ go }}" data-page="contact" style="margin-top:32px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--s-red);color:#fff;padding:20px 24px;border-radius:4px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase">{{ t.cta.quote }} <span>→</span></a>
+  <div style="display:flex;gap:10px;margin-top:24px">
+    <button onClick="{{ setEn }}" style="flex:1 1 0;background:none;border:1px solid var(--s-line);border-radius:4px;padding:16px;cursor:pointer;font:var(--wf-body-md-strong);color:{{ enColor }}">EN</button>
+    <button onClick="{{ setNl }}" style="flex:1 1 0;background:none;border:1px solid var(--s-line);border-radius:4px;padding:16px;cursor:pointer;font:var(--wf-body-md-strong);color:{{ nlColor }}">NL</button>
+  </div>
+  <div style="margin-top:auto;padding-top:40px;display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm);color:var(--s-char)">
+    <a href="tel:+31684132872">+31 6 84132872</a>
+    <a href="mailto:ben@sonko.nl">ben@sonko.nl</a>
+    <span>Herengracht 449A, 1017 BR Amsterdam</span>
+  </div>
+</div>
+</sc-if>
+
+<main style="flex:1 1 auto">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="01 Home">
+
+  <section style="position:relative;overflow:hidden;border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center;min-height:min(760px,86vh)">
+      <div style="padding:88px 0">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px">
+          <span style="width:44px;height:2px;background:var(--s-red);display:block"></span>
+          <span style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red)">{{ t.home.heroEyebrow }}</span>
+        </div>
+        <h1 style="font:var(--wf-weight-semibold) clamp(40px,5.1vw,78px)/1.03 var(--wf-font-sans);letter-spacing:-1.6px;margin:0 0 28px;max-width:15ch">{{ t.home.heroTitle }}</h1>
+        <p style="font:var(--wf-weight-regular) clamp(17px,1.35vw,20px)/1.65 var(--wf-font-sans);color:var(--s-char);margin:0 0 40px;max-width:52ch">{{ t.home.heroLead }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px">
+          <a href="#" onClick="{{ go }}" data-page="contact" style="display:inline-flex;align-items:center;gap:12px;background:var(--s-red);color:#fff;padding:19px 32px;border-radius:4px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase;transition:background .15s ease,transform .15s ease" style-hover="background:var(--s-red-dark);color:#fff;transform:translateY(-1px)">{{ t.cta.quote }}<span style="font-size:16px">→</span></a>
+          <a href="#" onClick="{{ go }}" data-page="about" style="display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--s-ink);padding:19px 32px;border-radius:4px;border:1px solid var(--s-line);font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase;transition:border-color .15s ease" style-hover="border-color:var(--s-ink);color:var(--s-ink)">{{ t.cta.discover }}</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <sc-for list="{{ t.home.heroChips }}" as="chip" hint-placeholder-count="4">
+            <span style="font:var(--wf-caption);letter-spacing:.4px;text-transform:uppercase;color:var(--s-char);border:1px solid var(--s-line);border-radius:4px;padding:9px 14px;background:#fff">{{ chip }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="position:relative;padding:56px 0">
+        <div style="position:relative;width:100%;aspect-ratio:4/5;max-height:660px;border-radius:8px;overflow:hidden;background:var(--s-grey)">
+          <image-slot id="home-hero" shape="rect" src="https://images.unsplash.com/photo-1720811559371-7b0ebd219127?fm=jpg&amp;q=75&amp;w=1800&amp;auto=format&amp;fit=crop" credit="Photo by Tom Jackson on Unsplash" credit-href="https://unsplash.com/@themrjaxon" placeholder="4:5 portrait — beverage pallets being loaded into a European trailer, cool daylight, no people faces"></image-slot>
+        </div>
+        <div style="position:absolute;left:-40px;bottom:104px;background:#fff;border:1px solid var(--s-line);border-radius:8px;padding:20px 24px;box-shadow:var(--wf-shadow-layered,0 12px 32px rgba(17,17,17,.08));max-width:250px">
+          <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red);margin-bottom:8px">{{ t.home.heroCardLabel }}</div>
+          <div style="font:var(--wf-weight-medium) 17px/1.35 var(--wf-font-sans);letter-spacing:-.2px">{{ t.home.heroCardText }}</div>
+        </div>
+        <svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:auto 0 8px 0;width:100%;height:120px;pointer-events:none">
+          <path d="M-20 240 C 140 240, 180 90, 320 90 S 520 200, 640 120" fill="none" stroke="var(--s-red)" stroke-width="2" stroke-dasharray="10 14" style="animation:s-dash 26s linear infinite"></path>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:112px 32px">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:80px;align-items:start" data-reveal>
+        <div>
+          <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.home.valueEyebrow }}</div>
+          <h2 style="font:var(--wf-weight-semibold) clamp(34px,3.6vw,56px)/1.06 var(--wf-font-sans);letter-spacing:-1.2px;margin:0">{{ t.home.valueTitle }}</h2>
+        </div>
+        <div>
+          <p style="font:var(--wf-weight-regular) 19px/1.7 var(--wf-font-sans);color:var(--s-char);margin:0 0 40px">{{ t.home.valueLead }}</p>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--s-line);border:1px solid var(--s-line);border-radius:8px;overflow:hidden">
+            <sc-for list="{{ t.home.valuePoints }}" as="p" hint-placeholder-count="3">
+              <div style="background:#fff;padding:28px 24px;transition:background .15s ease" style-hover="background:var(--s-grey)">
+                <div style="font:var(--wf-caption);letter-spacing:1.2px;color:var(--s-red);margin-bottom:14px">{{ p.n }}</div>
+                <div style="font:var(--wf-weight-medium) 18px/1.3 var(--wf-font-sans);letter-spacing:-.3px;margin-bottom:10px">{{ p.t }}</div>
+                <div style="font:var(--wf-body-sm);color:var(--s-char)">{{ p.b }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--s-grey);border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:112px 32px">
+      <div style="display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:end;margin-bottom:48px" data-reveal>
+        <div style="max-width:640px">
+          <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.home.brandsEyebrow }}</div>
+          <h2 style="font:var(--wf-weight-semibold) clamp(34px,3.6vw,56px)/1.06 var(--wf-font-sans);letter-spacing:-1.2px;margin:0 0 20px">{{ t.home.brandsTitle }}</h2>
+          <p style="font:var(--wf-body-md);color:var(--s-char);margin:0;max-width:56ch">{{ t.home.brandsLead }}</p>
+        </div>
+        <a href="#" onClick="{{ go }}" data-page="products" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--s-line);border-radius:4px;padding:16px 24px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);letter-spacing:.6px;text-transform:uppercase" style-hover="border-color:var(--s-ink);color:var(--s-ink)">{{ t.cta.products }} <span>→</span></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px" data-reveal>
+        <sc-for list="{{ t.home.categories }}" as="c" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid var(--s-line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(17,17,17,.09)">
+            <div style="aspect-ratio:4/3;background:var(--s-grey);position:relative">
+              <image-slot id="cat-{{ c.k }}" shape="rect" src="{{ c.img }}" credit="{{ c.credit }}" credit-href="{{ c.href }}" placeholder="4:3 — wholesale packaging on pallet, neutral warehouse light"></image-slot>
+            </div>
+            <div style="padding:24px;display:flex;flex-direction:column;gap:10px;flex:1 1 auto">
+              <div style="font:var(--wf-weight-medium) 20px/1.25 var(--wf-font-sans);letter-spacing:-.4px">{{ c.t }}</div>
+              <div style="font:var(--wf-body-sm);color:var(--s-body-mid,#5a5a5a)">{{ c.items }}</div>
+              <div style="margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:8px;font:var(--wf-caption);letter-spacing:1.1px;text-transform:uppercase;color:var(--s-red)"><span style="width:18px;height:1px;background:var(--s-red);display:block"></span>{{ t.home.brandsEyebrow }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font:var(--wf-body-sm);color:var(--s-mute,#898989);margin:24px 0 0;max-width:80ch">{{ t.home.brandsNote }}</p>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:112px 32px">
+      <div style="max-width:720px;margin-bottom:56px" data-reveal>
+        <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.home.doEyebrow }}</div>
+        <h2 style="font:var(--wf-weight-semibold) clamp(34px,3.6vw,56px)/1.06 var(--wf-font-sans);letter-spacing:-1.2px;margin:0">{{ t.home.doTitle }}</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px" data-reveal>
+        <sc-for list="{{ t.home.services }}" as="s" hint-placeholder-count="6">
+          <div style="border:1px solid var(--s-line);border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:200px;transition:border-color .15s ease,transform .2s cubic-bezier(.16,1,.3,1)" style-hover="border-color:var(--s-ink);transform:translateY(-3px)">
+            <div style="font:var(--wf-caption-mono);letter-spacing:1px;color:var(--s-red)">{{ s.n }}</div>
+            <div style="font:var(--wf-weight-medium) 22px/1.25 var(--wf-font-sans);letter-spacing:-.5px">{{ s.t }}</div>
+            <div style="font:var(--wf-body-md);color:var(--s-char)">{{ s.b }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--s-ink);color:#fff">
+    <div style="max-width:1400px;margin:0 auto;padding:112px 32px">
+      <div style="display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:start">
+        <div data-reveal>
+          <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.home.whyEyebrow }}</div>
+          <h2 style="font:var(--wf-weight-semibold) clamp(34px,3.6vw,56px)/1.06 var(--wf-font-sans);letter-spacing:-1.2px;margin:0 0 28px;color:#fff">{{ t.home.whyTitle }}</h2>
+          <a href="#" onClick="{{ go }}" data-page="why" style="display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:16px 24px;color:#fff;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);letter-spacing:.6px;text-transform:uppercase;transition:border-color .15s ease,background .15s ease" style-hover="background:#fff;color:var(--s-ink);border-color:#fff">{{ t.home.whyEyebrow }} <span>→</span></a>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="5">
+            <div data-reveal style="display:grid;grid-template-columns:64px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid rgba(255,255,255,.14)">
+              <div style="font:var(--wf-caption-mono);color:var(--s-red);padding-top:6px">{{ b.n }}</div>
+              <div>
+                <div style="font:var(--wf-weight-medium) 24px/1.25 var(--wf-font-sans);letter-spacing:-.5px;margin-bottom:10px;color:#fff">{{ b.t }}</div>
+                <div style="font:var(--wf-body-md);color:rgba(255,255,255,.7);max-width:62ch">{{ b.b }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:112px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center">
+      <div data-reveal>
+        <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.home.netEyebrow }}</div>
+        <h2 style="font:var(--wf-weight-semibold) clamp(34px,3.6vw,52px)/1.07 var(--wf-font-sans);letter-spacing:-1.1px;margin:0 0 24px">{{ t.home.netTitle }}</h2>
+        <p style="font:var(--wf-body-md);color:var(--s-char);margin:0 0 32px;max-width:56ch">{{ t.home.netLead }}</p>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ t.home.netPoints }}" as="p" hint-placeholder-count="4">
+            <div style="display:flex;gap:14px;align-items:baseline;font:var(--wf-body-md);color:var(--s-ink)"><span style="width:8px;height:8px;border-radius:50%;background:var(--s-red);flex:0 0 auto"></span>{{ p }}</div>
+          </sc-for>
+        </div>
+      </div>
+      <div data-reveal style="position:relative;background:var(--s-grey);border:1px solid var(--s-line);border-radius:8px;padding:32px;aspect-ratio:5/4">
+        <svg viewBox="0 0 520 420" style="width:100%;height:100%;overflow:visible" aria-hidden="true">
+          <g stroke="var(--s-line)" stroke-width="1" fill="none">
+            <path d="M60 300 L120 150 L230 90 L340 130 L420 240 L360 350 L200 380 Z"></path>
+            <path d="M230 90 L260 210 L200 380"></path>
+            <path d="M120 150 L260 210 L420 240"></path>
+          </g>
+          <path d="M150 330 C 210 250, 250 180, 330 140" fill="none" stroke="var(--s-red)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 12" style="animation:s-dash 18s linear infinite"></path>
+          <path d="M330 140 C 380 170, 400 220, 380 300" fill="none" stroke="var(--s-red)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 12" style="animation:s-dash 22s linear infinite"></path>
+          <g fill="var(--s-red)">
+            <circle cx="150" cy="330" r="6"></circle>
+            <circle cx="330" cy="140" r="6"></circle>
+            <circle cx="380" cy="300" r="6"></circle>
+            <circle cx="150" cy="330" r="14" opacity=".25" style="animation:s-pulse 3.4s ease-in-out infinite"></circle>
+            <circle cx="330" cy="140" r="14" opacity=".25" style="animation:s-pulse 3.4s ease-in-out .9s infinite"></circle>
+          </g>
+          <g fill="var(--s-char)" font-size="13" font-family="var(--wf-font-mono)">
+            <text x="150" y="358">Amsterdam</text>
+            <text x="330" y="126">EU</text>
+            <text x="380" y="326">Export</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--s-grey);border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:112px 32px">
+      <div style="max-width:680px;margin-bottom:56px" data-reveal>
+        <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.home.howEyebrow }}</div>
+        <h2 style="font:var(--wf-weight-semibold) clamp(34px,3.6vw,56px)/1.06 var(--wf-font-sans);letter-spacing:-1.2px;margin:0">{{ t.home.howTitle }}</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px" data-reveal>
+        <sc-for list="{{ t.home.steps }}" as="s" hint-placeholder-count="5">
+          <div style="background:#fff;border:1px solid var(--s-line);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:10px;height:10px;border-radius:50%;background:var(--s-red);display:block"></span>
+              <span style="flex:1 1 auto;height:1px;background:var(--s-line);display:block"></span>
+            </div>
+            <div style="font:var(--wf-caption-mono);color:var(--s-red)">{{ s.n }}</div>
+            <div style="font:var(--wf-weight-medium) 19px/1.25 var(--wf-font-sans);letter-spacing:-.4px">{{ s.t }}</div>
+            <div style="font:var(--wf-body-sm);color:var(--s-char)">{{ s.b }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:32px">
+        <a href="#" onClick="{{ go }}" data-page="how" style="display:inline-flex;align-items:center;gap:10px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);color:var(--s-ink);border-bottom:1px solid var(--s-red);padding-bottom:6px" style-hover="color:var(--s-red)">{{ t.cta.how }} <span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:112px 32px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start">
+      <div data-reveal>
+        <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.home.custEyebrow }}</div>
+        <h2 style="font:var(--wf-weight-semibold) clamp(32px,3.2vw,48px)/1.07 var(--wf-font-sans);letter-spacing:-1px;margin:0 0 20px">{{ t.home.custTitle }}</h2>
+        <p style="font:var(--wf-body-md);color:var(--s-char);margin:0;max-width:44ch">{{ t.home.custLead }}</p>
+      </div>
+      <div data-reveal style="display:flex;flex-wrap:wrap;gap:12px">
+        <sc-for list="{{ t.home.customers }}" as="c" hint-placeholder-count="9">
+          <span style="border:1px solid var(--s-line);border-radius:4px;padding:16px 22px;font:var(--wf-weight-medium) 18px/1.2 var(--wf-font-sans);letter-spacing:-.3px;transition:background .15s ease,color .15s ease,border-color .15s ease" style-hover="background:var(--s-red);color:#fff;border-color:var(--s-red)">{{ c }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:0 32px">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;padding:112px 0">
+        <div data-reveal style="position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:var(--s-grey)">
+          <image-slot id="home-mission" shape="rect" src="https://images.unsplash.com/photo-1708596718852-5aa3947ccdf5?fm=jpg&amp;q=75&amp;w=1800&amp;auto=format&amp;fit=crop" credit="Photo by Zemos on Unsplash" credit-href="https://unsplash.com/@zemos" placeholder="3:2 — wide shot of a loaded European trailer or warehouse dock, cool neutral tones"></image-slot>
+        </div>
+        <div data-reveal>
+          <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.home.missionEyebrow }}</div>
+          <h2 style="font:var(--wf-weight-semibold) clamp(32px,3.4vw,52px)/1.07 var(--wf-font-sans);letter-spacing:-1.1px;margin:0 0 24px">{{ t.home.missionTitle }}</h2>
+          <p style="font:var(--wf-weight-regular) 19px/1.7 var(--wf-font-sans);color:var(--s-char);margin:0 0 32px;max-width:56ch">{{ t.home.missionBody }}</p>
+          <a href="#" onClick="{{ go }}" data-page="about" style="display:inline-flex;align-items:center;gap:10px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);color:var(--s-ink);border-bottom:1px solid var(--s-red);padding-bottom:6px" style-hover="color:var(--s-red)">{{ t.cta.discover }} <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--s-red);color:#fff;position:relative;overflow:hidden">
+    <div style="max-width:1400px;margin:0 auto;padding:104px 32px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:center;position:relative;z-index:1">
+      <div>
+        <h2 style="font:var(--wf-weight-semibold) clamp(34px,3.8vw,58px)/1.05 var(--wf-font-sans);letter-spacing:-1.3px;margin:0 0 20px;color:#fff">{{ t.home.ctaTitle }}</h2>
+        <p style="font:var(--wf-weight-regular) 19px/1.6 var(--wf-font-sans);color:rgba(255,255,255,.85);margin:0;max-width:52ch">{{ t.home.ctaLead }}</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-end">
+        <a href="#" onClick="{{ go }}" data-page="contact" style="display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--s-ink);padding:19px 30px;border-radius:4px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase;transition:transform .15s ease" style-hover="transform:translateY(-1px);color:var(--s-ink)">{{ t.cta.quote }} <span>→</span></a>
+        <a href="mailto:ben@sonko.nl" style="display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.55);color:#fff;padding:19px 30px;border-radius:4px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase;transition:border-color .15s ease" style-hover="border-color:#fff;color:#fff">{{ t.cta.contact }}</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 1400 300" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;opacity:.35">
+      <ellipse cx="1150" cy="150" rx="360" ry="150" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"></ellipse>
+      <ellipse cx="1250" cy="150" rx="230" ry="96" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"></ellipse>
+    </svg>
+  </section>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ isProducts }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="02 Producten">
+  <section style="border-bottom:1px solid var(--s-line);background:var(--s-grey)">
+    <div style="max-width:1400px;margin:0 auto;padding:88px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:end">
+      <div>
+        <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.products.eyebrow }}</div>
+        <h1 style="font:var(--wf-weight-semibold) clamp(36px,4.4vw,68px)/1.04 var(--wf-font-sans);letter-spacing:-1.5px;margin:0 0 24px;max-width:18ch">{{ t.products.title }}</h1>
+        <p style="font:var(--wf-body-md);color:var(--s-char);margin:0;max-width:62ch">{{ t.products.lead }}</p>
+      </div>
+      <div style="border-left:2px solid var(--s-red);padding-left:24px">
+        <div style="font:var(--wf-weight-medium) 20px/1.35 var(--wf-font-sans);letter-spacing:-.3px;margin-bottom:10px">{{ t.products.availTitle }}</div>
+        <p style="font:var(--wf-body-sm);color:var(--s-char);margin:0">{{ t.products.availBody }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:96px 32px">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px" data-reveal>
+        <sc-for list="{{ t.home.categories }}" as="c" hint-placeholder-count="4">
+          <div style="border:1px solid var(--s-line);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);transition:box-shadow .2s ease" style-hover="box-shadow:0 18px 40px rgba(17,17,17,.09)">
+            <div style="position:relative;min-height:260px;background:var(--s-grey)">
+              <image-slot id="prod-{{ c.k }}" shape="rect" src="{{ c.img }}" credit="{{ c.credit }}" credit-href="{{ c.href }}" placeholder="1:1 — stacked cases and shrink-wrapped pallets, neutral warehouse light"></image-slot>
+            </div>
+            <div style="padding:32px;display:flex;flex-direction:column;gap:14px">
+              <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red)">{{ c.k }}</div>
+              <div style="font:var(--wf-weight-medium) 26px/1.2 var(--wf-font-sans);letter-spacing:-.6px">{{ c.t }}</div>
+              <div style="font:var(--wf-body-md);color:var(--s-char)">{{ c.items }}</div>
+              <div style="margin-top:auto;padding-top:20px;border-top:1px solid var(--s-line);display:flex;flex-wrap:wrap;gap:8px">
+                <span style="font:var(--wf-caption);letter-spacing:.8px;text-transform:uppercase;color:var(--s-mute,#898989)">{{ t.products.specsLabel }}</span>
+                <span style="font:var(--wf-body-sm-strong)">FTL · 20ft/40ft · Pallet</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line);background:var(--s-grey)">
+    <div style="max-width:1400px;margin:0 auto;padding:96px 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px" data-reveal>
+      <div style="background:#fff;border:1px solid var(--s-line);border-radius:8px;padding:40px">
+        <div style="font:var(--wf-weight-medium) 26px/1.2 var(--wf-font-sans);letter-spacing:-.6px;margin-bottom:16px">{{ t.products.packTitle }}</div>
+        <p style="font:var(--wf-body-md);color:var(--s-char);margin:0">{{ t.products.packBody }}</p>
+      </div>
+      <div style="background:var(--s-ink);color:#fff;border-radius:8px;padding:40px">
+        <div style="font:var(--wf-weight-medium) 26px/1.2 var(--wf-font-sans);letter-spacing:-.6px;margin-bottom:16px;color:#fff">{{ t.products.extraTitle }}</div>
+        <p style="font:var(--wf-body-md);color:rgba(255,255,255,.7);margin:0 0 28px">{{ t.products.extraBody }}</p>
+        <a href="#" onClick="{{ go }}" data-page="contact" style="display:inline-flex;align-items:center;gap:10px;background:var(--s-red);color:#fff;padding:16px 24px;border-radius:4px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);letter-spacing:.6px;text-transform:uppercase" style-hover="background:var(--s-red-dark);color:#fff">{{ t.cta.quote }} <span>→</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="03 Diensten">
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:88px 32px 72px;max-width:1400px">
+      <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.services.eyebrow }}</div>
+      <h1 style="font:var(--wf-weight-semibold) clamp(36px,4.6vw,72px)/1.03 var(--wf-font-sans);letter-spacing:-1.6px;margin:0 0 24px;max-width:16ch">{{ t.services.title }}</h1>
+      <p style="font:var(--wf-weight-regular) 19px/1.7 var(--wf-font-sans);color:var(--s-char);margin:0;max-width:64ch">{{ t.services.lead }}</p>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:0 32px">
+      <sc-for list="{{ t.home.services }}" as="s" hint-placeholder-count="6">
+        <div data-reveal style="display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;padding:44px 0;border-bottom:1px solid var(--s-line)">
+          <div style="font:var(--wf-caption-mono);font-size:14px;color:var(--s-red);padding-top:8px">{{ s.n }}</div>
+          <h2 style="font:var(--wf-weight-medium) clamp(24px,2.3vw,34px)/1.15 var(--wf-font-sans);letter-spacing:-.8px;margin:0">{{ s.t }}</h2>
+          <p style="font:var(--wf-body-md);color:var(--s-char);margin:0;max-width:56ch">{{ s.b }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line);background:var(--s-grey)">
+    <div style="max-width:1400px;margin:0 auto;padding:96px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center">
+      <div data-reveal style="position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff">
+        <image-slot id="serv-split" shape="rect" src="https://images.unsplash.com/photo-1645736315000-6f788915923b?fm=jpg&amp;q=75&amp;w=1800&amp;auto=format&amp;fit=crop" credit="Photo by Bernd Dittrich on Unsplash" credit-href="https://unsplash.com/@hdbernd" placeholder="4:3 — trailer being loaded with beverage pallets at a distribution dock"></image-slot>
+      </div>
+      <div data-reveal>
+        <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.services.splitTitle }}</div>
+        <h2 style="font:var(--wf-weight-semibold) clamp(30px,3.2vw,48px)/1.07 var(--wf-font-sans);letter-spacing:-1px;margin:0 0 24px">{{ t.home.valueTitle }}</h2>
+        <p style="font:var(--wf-body-md);color:var(--s-char);margin:0 0 32px;max-width:54ch">{{ t.services.splitBody }}</p>
+        <a href="#" onClick="{{ go }}" data-page="contact" style="display:inline-flex;align-items:center;gap:12px;background:var(--s-red);color:#fff;padding:18px 28px;border-radius:4px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase" style-hover="background:var(--s-red-dark);color:#fff">{{ t.cta.quote }} <span>→</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="04 Over Sonko">
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:88px 32px 0">
+      <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.about.eyebrow }}</div>
+      <h1 style="font:var(--wf-weight-semibold) clamp(38px,5.2vw,80px)/1.02 var(--wf-font-sans);letter-spacing:-2px;margin:0 0 40px;max-width:14ch">{{ t.about.title }}</h1>
+      <div style="position:relative;aspect-ratio:21/9;border-radius:8px;overflow:hidden;background:var(--s-grey);margin-bottom:-80px">
+        <image-slot id="about-hero" shape="rect" src="https://images.unsplash.com/photo-1684695749267-233af13276d0?fm=jpg&amp;q=75&amp;w=1800&amp;auto=format&amp;fit=crop" credit="Photo by Alberto Rodríguez on Unsplash" credit-href="https://unsplash.com/@albertorodriguez" placeholder="21:9 — European motorway freight or dock aerial, cool daylight, wide editorial crop"></image-slot>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line);padding-top:120px">
+    <div style="max-width:1400px;margin:0 auto;padding:0 32px 96px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:72px;align-items:start">
+      <p data-reveal style="font:var(--wf-weight-medium) clamp(22px,2vw,28px)/1.45 var(--wf-font-sans);letter-spacing:-.6px;margin:0">{{ t.about.lead }}</p>
+      <div data-reveal style="display:flex;flex-direction:column;gap:24px">
+        <p style="font:var(--wf-weight-regular) 18px/1.75 var(--wf-font-sans);color:var(--s-char);margin:0">{{ t.about.body1 }}</p>
+        <p style="font:var(--wf-weight-regular) 18px/1.75 var(--wf-font-sans);color:var(--s-char);margin:0">{{ t.about.body2 }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--s-ink);color:#fff;border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:96px 32px">
+      <p data-reveal style="font:var(--wf-weight-semibold) clamp(28px,3.4vw,52px)/1.15 var(--wf-font-sans);letter-spacing:-1.2px;margin:0;max-width:24ch;color:#fff">{{ t.about.quote }}</p>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:96px 32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px" data-reveal>
+      <sc-for list="{{ t.about.timeline }}" as="i" hint-placeholder-count="4">
+        <div style="border-top:2px solid var(--s-red);padding-top:24px">
+          <div style="font:var(--wf-weight-medium) 21px/1.25 var(--wf-font-sans);letter-spacing:-.4px;margin-bottom:12px">{{ i.t }}</div>
+          <div style="font:var(--wf-body-sm);color:var(--s-char)">{{ i.b }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isWhy }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="05 Waarom Sonko">
+  <section style="border-bottom:1px solid var(--s-line);background:var(--s-grey)">
+    <div style="max-width:1400px;margin:0 auto;padding:88px 32px">
+      <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.why.eyebrow }}</div>
+      <h1 style="font:var(--wf-weight-semibold) clamp(36px,4.6vw,72px)/1.03 var(--wf-font-sans);letter-spacing:-1.6px;margin:0 0 24px;max-width:18ch">{{ t.why.title }}</h1>
+      <p style="font:var(--wf-body-md);color:var(--s-char);margin:0;max-width:56ch">{{ t.why.lead }}</p>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:0 32px">
+      <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="5">
+        <div data-reveal style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start;padding:56px 0;border-bottom:1px solid var(--s-line)">
+          <div style="display:flex;gap:24px;align-items:baseline">
+            <span style="font:var(--wf-weight-semibold) clamp(40px,4vw,64px)/1 var(--wf-font-sans);letter-spacing:-2px;color:var(--s-red)">{{ b.n }}</span>
+            <h2 style="font:var(--wf-weight-medium) clamp(24px,2.4vw,36px)/1.15 var(--wf-font-sans);letter-spacing:-.8px;margin:0">{{ b.t }}</h2>
+          </div>
+          <p style="font:var(--wf-weight-regular) 18px/1.75 var(--wf-font-sans);color:var(--s-char);margin:0;max-width:60ch">{{ b.b }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:96px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center">
+      <div data-reveal style="position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:var(--s-grey)">
+        <image-slot id="why-visual" shape="rect" src="https://images.unsplash.com/photo-1729161632263-a0e0da501895?fm=jpg&amp;q=75&amp;w=1800&amp;auto=format&amp;fit=crop" credit="Photo by Iain on Unsplash" credit-href="https://unsplash.com/@photoken123" placeholder="3:2 — precise warehouse racking with beverage pallets, strong perspective lines"></image-slot>
+      </div>
+      <div data-reveal>
+        <h2 style="font:var(--wf-weight-semibold) clamp(30px,3.2vw,48px)/1.07 var(--wf-font-sans);letter-spacing:-1px;margin:0 0 20px">{{ t.home.ctaTitle }}</h2>
+        <p style="font:var(--wf-body-md);color:var(--s-char);margin:0 0 32px;max-width:52ch">{{ t.home.ctaLead }}</p>
+        <a href="#" onClick="{{ go }}" data-page="contact" style="display:inline-flex;align-items:center;gap:12px;background:var(--s-red);color:#fff;padding:18px 28px;border-radius:4px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase" style-hover="background:var(--s-red-dark);color:#fff">{{ t.cta.quote }} <span>→</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHow }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="06 Werkwijze">
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:88px 32px 64px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;align-items:end">
+      <div>
+        <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.how.eyebrow }}</div>
+        <h1 style="font:var(--wf-weight-semibold) clamp(36px,4.6vw,72px)/1.03 var(--wf-font-sans);letter-spacing:-1.6px;margin:0 0 24px;max-width:16ch">{{ t.how.title }}</h1>
+        <p style="font:var(--wf-body-md);color:var(--s-char);margin:0;max-width:56ch">{{ t.how.lead }}</p>
+      </div>
+      <div style="position:relative;height:180px">
+        <svg viewBox="0 0 480 180" preserveAspectRatio="none" aria-hidden="true" style="width:100%;height:100%">
+          <line x1="0" y1="140" x2="480" y2="140" stroke="var(--s-line)" stroke-width="2"></line>
+          <line x1="0" y1="140" x2="480" y2="140" stroke="var(--s-red)" stroke-width="2" stroke-dasharray="14 18" style="animation:s-dash 14s linear infinite"></line>
+          <g fill="var(--s-red)"><circle cx="20" cy="140" r="6"></circle><circle cx="135" cy="140" r="6"></circle><circle cx="250" cy="140" r="6"></circle><circle cx="365" cy="140" r="6"></circle><circle cx="465" cy="140" r="6"></circle></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:0 32px">
+      <sc-for list="{{ t.how.detail }}" as="d" hint-placeholder-count="5">
+        <div data-reveal style="display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;padding:56px 0;border-bottom:1px solid var(--s-line)">
+          <div style="font:var(--wf-weight-semibold) clamp(44px,4.4vw,72px)/1 var(--wf-font-sans);letter-spacing:-2.4px;color:var(--s-grey);-webkit-text-stroke:1px var(--s-line)">{{ d.n }}</div>
+          <div>
+            <h2 style="font:var(--wf-weight-medium) clamp(24px,2.3vw,34px)/1.15 var(--wf-font-sans);letter-spacing:-.8px;margin:0 0 14px">{{ d.t }}</h2>
+            <p style="font:var(--wf-body-md);color:var(--s-char);margin:0;max-width:46ch">{{ d.b }}</p>
+          </div>
+          <div style="border-left:2px solid var(--s-red);padding:4px 0 4px 24px;font:var(--wf-body-sm);color:var(--s-char);max-width:46ch">{{ d.m }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="background:var(--s-red);color:#fff">
+    <div style="max-width:1400px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+      <h2 style="font:var(--wf-weight-semibold) clamp(30px,3.2vw,48px)/1.07 var(--wf-font-sans);letter-spacing:-1.1px;margin:0;max-width:20ch;color:#fff">{{ t.home.ctaTitle }}</h2>
+      <a href="#" onClick="{{ go }}" data-page="contact" style="display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--s-ink);padding:19px 30px;border-radius:4px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase" style-hover="color:var(--s-ink);transform:translateY(-1px)">{{ t.cta.quote }} <span>→</span></a>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="07 Contact / RFQ">
+  <section>
+    <div style="max-width:1400px;margin:0 auto;padding:80px 32px 96px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:64px;align-items:start">
+      <div>
+        <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.contact.eyebrow }}</div>
+        <h1 style="font:var(--wf-weight-semibold) clamp(36px,4.6vw,72px)/1.03 var(--wf-font-sans);letter-spacing:-1.6px;margin:0 0 20px">{{ t.contact.title }}</h1>
+        <p style="font:var(--wf-body-md);color:var(--s-char);margin:0 0 40px;max-width:56ch">{{ t.contact.lead }}</p>
+
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submit }}" style="border:1px solid var(--s-line);border-radius:8px;padding:40px;display:flex;flex-direction:column;gap:24px">
+          <div style="font:var(--wf-weight-medium) 22px/1.2 var(--wf-font-sans);letter-spacing:-.5px">{{ t.contact.formTitle }}</div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+            <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.company }} *
+              <input required type="text" style="border:1px solid var(--s-line);border-radius:4px;padding:14px 14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;transition:border-color .15s ease" style-focus="border-color:var(--s-red)">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.person }} *
+              <input required type="text" style="border:1px solid var(--s-line);border-radius:4px;padding:14px 14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;transition:border-color .15s ease" style-focus="border-color:var(--s-red)">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.email }} *
+              <input required type="email" style="border:1px solid var(--s-line);border-radius:4px;padding:14px 14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;transition:border-color .15s ease" style-focus="border-color:var(--s-red)">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.phone }}
+              <input type="tel" style="border:1px solid var(--s-line);border-radius:4px;padding:14px 14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;transition:border-color .15s ease" style-focus="border-color:var(--s-red)">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.country }} *
+              <input required type="text" style="border:1px solid var(--s-line);border-radius:4px;padding:14px 14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;transition:border-color .15s ease" style-focus="border-color:var(--s-red)">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.date }}
+              <input type="date" style="border:1px solid var(--s-line);border-radius:4px;padding:13px 14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;transition:border-color .15s ease" style-focus="border-color:var(--s-red)">
+            </label>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.products }} *
+            <input required type="text" placeholder="{{ t.contact.placeholders.products }}" style="border:1px solid var(--s-line);border-radius:4px;padding:14px 14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;transition:border-color .15s ease" style-focus="border-color:var(--s-red)">
+          </label>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+            <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.qty }}
+              <input type="text" placeholder="{{ t.contact.placeholders.qty }}" style="border:1px solid var(--s-line);border-radius:4px;padding:14px 14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;transition:border-color .15s ease" style-focus="border-color:var(--s-red)">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.dest }}
+              <input type="text" placeholder="{{ t.contact.placeholders.dest }}" style="border:1px solid var(--s-line);border-radius:4px;padding:14px 14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;transition:border-color .15s ease" style-focus="border-color:var(--s-red)">
+            </label>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">{{ t.contact.fields.message }}
+            <textarea rows="4" placeholder="{{ t.contact.placeholders.message }}" style="border:1px solid var(--s-line);border-radius:4px;padding:14px;font:var(--wf-body-md);color:var(--s-ink);outline:none;resize:vertical;transition:border-color .15s ease" style-focus="border-color:var(--s-red)"></textarea>
+          </label>
+          <label style="display:flex;gap:12px;align-items:flex-start;font:var(--wf-body-sm);color:var(--s-char)">
+            <input required type="checkbox" style="width:18px;height:18px;accent-color:var(--s-red);margin-top:2px">{{ t.contact.privacy }}
+          </label>
+          <button type="submit" style="align-self:flex-start;background:var(--s-red);color:#fff;border:none;border-radius:4px;padding:19px 32px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:background .15s ease,transform .15s ease" style-hover="background:var(--s-red-dark);transform:translateY(-1px)">{{ t.cta.send }}</button>
+        </form>
+        </sc-if>
+
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid var(--s-line);border-top:3px solid var(--s-red);border-radius:8px;padding:48px">
+          <div style="font:var(--wf-weight-semibold) 32px/1.15 var(--wf-font-sans);letter-spacing:-.9px;margin-bottom:16px">{{ t.contact.sentTitle }}</div>
+          <p style="font:var(--wf-body-md);color:var(--s-char);margin:0 0 28px;max-width:56ch">{{ t.contact.sentBody }}</p>
+          <button onClick="{{ reset }}" style="background:none;border:1px solid var(--s-line);border-radius:4px;padding:16px 24px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);letter-spacing:.6px;text-transform:uppercase;cursor:pointer" style-hover="border-color:var(--s-ink)">{{ t.contact.sentAgain }}</button>
+        </div>
+        </sc-if>
+      </div>
+
+      <aside style="display:flex;flex-direction:column;gap:20px;position:sticky;top:120px">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--s-grey)">
+          <image-slot id="contact-visual" shape="rect" src="https://images.unsplash.com/photo-1504376830547-506dedfe1fe9?fm=jpg&amp;q=75&amp;w=1800&amp;auto=format&amp;fit=crop" credit="Photo by Hannes Egler on Unsplash" credit-href="https://unsplash.com/@egla" placeholder="16:10 — loading bay or shipment area, restrained industrial tone"></image-slot>
+        </div>
+        <div style="background:var(--s-ink);color:#fff;border-radius:8px;padding:32px">
+          <div style="font:var(--wf-caption);letter-spacing:1.4px;text-transform:uppercase;color:var(--s-red);margin-bottom:20px">{{ t.contact.directTitle }}</div>
+          <div style="display:flex;flex-direction:column;gap:14px;font:var(--wf-weight-medium) 18px/1.3 var(--wf-font-sans)">
+            <a href="tel:+31684132872" style="color:#fff" style-hover="color:var(--s-red)">+31 6 84132872</a>
+            <a href="mailto:ben@sonko.nl" style="color:#fff" style-hover="color:var(--s-red)">ben@sonko.nl</a>
+            <a href="https://www.sonko.nl" style="color:rgba(255,255,255,.7)" style-hover="color:#fff">www.sonko.nl</a>
+          </div>
+        </div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:32px">
+          <div style="font:var(--wf-caption);letter-spacing:1.4px;text-transform:uppercase;color:var(--s-red);margin-bottom:14px">{{ t.contact.hoursTitle }}</div>
+          <p style="font:var(--wf-body-md);color:var(--s-char);margin:0">{{ t.contact.hoursBody }}</p>
+        </div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:32px">
+          <div style="font:var(--wf-caption);letter-spacing:1.4px;text-transform:uppercase;color:var(--s-red);margin-bottom:14px">{{ t.contact.addressTitle }}</div>
+          <div style="font:var(--wf-body-md);color:var(--s-char);display:flex;flex-direction:column;gap:2px">
+            <span>SONKO</span><span>Herengracht 449A</span><span>1017 BR Amsterdam</span><span>{{ t.footer.country }}</span>
+          </div>
+        </div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:32px">
+          <div style="font:var(--wf-weight-medium) 20px/1.3 var(--wf-font-sans);letter-spacing:-.4px;margin-bottom:10px">{{ t.contact.meetTitle }}</div>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:0 0 20px">{{ t.contact.meetBody }}</p>
+          <a href="mailto:ben@sonko.nl" style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--s-line);border-radius:4px;padding:14px 20px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);letter-spacing:.6px;text-transform:uppercase" style-hover="border-color:var(--s-ink);color:var(--s-ink)">{{ t.cta.meeting }} <span>→</span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSystem }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="08 Design system & handoff">
+  <section style="border-bottom:1px solid var(--s-line);background:var(--s-grey)">
+    <div style="max-width:1400px;margin:0 auto;padding:80px 32px">
+      <div style="font:var(--wf-eyebrow);letter-spacing:var(--wf-tracking-eyebrow);text-transform:uppercase;color:var(--s-red);margin-bottom:20px">Design system &amp; developer handoff</div>
+      <h1 style="font:var(--wf-weight-semibold) clamp(34px,4vw,60px)/1.05 var(--wf-font-sans);letter-spacing:-1.4px;margin:0 0 20px;max-width:20ch">Tokens, components and motion specs for the Replit build</h1>
+      <p style="font:var(--wf-body-md);color:var(--s-char);margin:0;max-width:62ch">Everything below is implementation-ready for React / Next.js with Tailwind and Framer Motion. Values are literal — copy them into the theme config.</p>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:72px 32px">
+      <h2 style="font:var(--wf-weight-medium) 28px/1.2 var(--wf-font-sans);letter-spacing:-.7px;margin:0 0 28px">01 — Color tokens</h2>
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">
+        <div style="border:1px solid var(--s-line);border-radius:8px;overflow:hidden"><div style="height:88px;background:#DE131E"></div><div style="padding:14px;font:var(--wf-caption-mono)">--red<br>#DE131E</div></div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;overflow:hidden"><div style="height:88px;background:#B60F18"></div><div style="padding:14px;font:var(--wf-caption-mono)">--red-dark<br>#B60F18</div></div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;overflow:hidden"><div style="height:88px;background:#111111"></div><div style="padding:14px;font:var(--wf-caption-mono)">--ink<br>#111111</div></div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;overflow:hidden"><div style="height:88px;background:#202124"></div><div style="padding:14px;font:var(--wf-caption-mono)">--charcoal<br>#202124</div></div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;overflow:hidden"><div style="height:88px;background:#F5F5F5"></div><div style="padding:14px;font:var(--wf-caption-mono)">--grey<br>#F5F5F5</div></div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;overflow:hidden"><div style="height:88px;background:#E5E5E5"></div><div style="padding:14px;font:var(--wf-caption-mono)">--line<br>#E5E5E5</div></div>
+      </div>
+      <p style="font:var(--wf-body-sm);color:var(--s-char);margin:20px 0 0;max-width:80ch">Red is reserved for: primary CTA fills, eyebrow labels, active nav state, numeric markers, route lines and the full-bleed CTA band. Never for body text or large background areas other than the CTA band.</p>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line);background:var(--s-grey)">
+    <div style="max-width:1400px;margin:0 auto;padding:72px 32px">
+      <h2 style="font:var(--wf-weight-medium) 28px/1.2 var(--wf-font-sans);letter-spacing:-.7px;margin:0 0 28px">02 — Typography scale</h2>
+      <div style="background:#fff;border:1px solid var(--s-line);border-radius:8px;overflow:hidden">
+        <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding:24px 32px;border-bottom:1px solid var(--s-line)"><span style="font:var(--wf-weight-semibold) 56px/1.03 var(--wf-font-sans);letter-spacing:-1.6px">Display / H1</span><span style="font:var(--wf-caption-mono);align-self:center">clamp(36px, 4.6vw, 78px) · 600 · -1.6px · line-height 1.03</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding:24px 32px;border-bottom:1px solid var(--s-line)"><span style="font:var(--wf-weight-semibold) 40px/1.06 var(--wf-font-sans);letter-spacing:-1.2px">Section H2</span><span style="font:var(--wf-caption-mono);align-self:center">clamp(34px, 3.6vw, 56px) · 600 · -1.2px</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding:24px 32px;border-bottom:1px solid var(--s-line)"><span style="font:var(--wf-weight-medium) 24px/1.25 var(--wf-font-sans);letter-spacing:-.5px">Card H3</span><span style="font:var(--wf-caption-mono);align-self:center">22–26px · 500 · -.5px</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding:24px 32px;border-bottom:1px solid var(--s-line)"><span style="font:var(--wf-weight-regular) 19px/1.7 var(--wf-font-sans)">Lead paragraph</span><span style="font:var(--wf-caption-mono);align-self:center">19px / 1.7 · 400</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding:24px 32px;border-bottom:1px solid var(--s-line)"><span style="font:var(--wf-body-md)">Body copy</span><span style="font:var(--wf-caption-mono);align-self:center">16px / 25.6px · 400 · -.16px</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;padding:24px 32px"><span style="font:var(--wf-eyebrow);letter-spacing:1.5px;text-transform:uppercase;color:var(--s-red)">Eyebrow label</span><span style="font:var(--wf-caption-mono);align-self:center">15px · 500 · +1.5px · uppercase · red</span></div>
+      </div>
+      <p style="font:var(--wf-body-sm);color:var(--s-char);margin:20px 0 0">Family: Inter (ss01) — swap for the licensed WF Visual Sans if available. Weight ceiling 600. Numbers and step markers use the mono face at 12–14px.</p>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line)">
+    <div style="max-width:1400px;margin:0 auto;padding:72px 32px">
+      <h2 style="font:var(--wf-weight-medium) 28px/1.2 var(--wf-font-sans);letter-spacing:-.7px;margin:0 0 28px">03 — Components &amp; states</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red);margin-bottom:18px">Buttons</div>
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+            <span style="background:var(--s-red);color:#fff;padding:16px 26px;border-radius:4px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase">Primary</span>
+            <span style="background:#fff;border:1px solid var(--s-line);padding:16px 26px;border-radius:4px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);letter-spacing:.8px;text-transform:uppercase">Secondary</span>
+            <span style="border-bottom:1px solid var(--s-red);padding-bottom:6px;font:var(--wf-weight-medium) 15px/1 var(--wf-font-sans)">Text link →</span>
+          </div>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:18px 0 0">Radius 4px. Hover: fill → #B60F18, translateY(-1px). Focus: 2px red outline, 2px offset. Disabled: 40% opacity.</p>
+        </div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red);margin-bottom:18px">Cards</div>
+          <div style="border:1px solid var(--s-line);border-radius:8px;padding:20px;margin-bottom:12px;font:var(--wf-body-sm-strong)">Default — hairline, radius 8</div>
+          <div style="border:1px solid var(--s-line);border-radius:8px;padding:20px;box-shadow:0 18px 40px rgba(17,17,17,.09);font:var(--wf-body-sm-strong)">Hover — lift 4px + layered shadow</div>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:18px 0 0">Interior padding 24–32px. Image ratio 4:3 in category cards, 1:1 on product rows.</p>
+        </div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red);margin-bottom:18px">Form fields</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font:var(--wf-body-sm-strong)">Label *
+            <span style="border:1px solid var(--s-line);border-radius:4px;padding:14px;font:var(--wf-body-md);color:var(--s-mute,#898989)">Placeholder</span>
+            <span style="border:1px solid var(--s-red);border-radius:4px;padding:14px;font:var(--wf-body-md);color:var(--s-ink)">Focused</span>
+          </div>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:18px 0 0">Labels always visible. Error: red border + 14px red helper line beneath. Success state = full-panel confirmation, not a toast.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px">
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red);margin-bottom:12px">Component list</div>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:0">Header · MobileNav · LanguageSwitcher · Hero · SectionHeader · Button · CategoryCard · ServiceCard · BenefitRow · ProcessStep · CustomerChip · ImageTextSplit · NetworkMap · RfqForm · CtaBand · Footer · CookieBanner · ImagePlaceholder</p>
+        </div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red);margin-bottom:12px">Spacing &amp; grid</div>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:0">4px base. Section padding 112px desktop / 72px tablet / 56px mobile. Container 1400px max, 32px gutters (24px mobile). Card gap 20–24px. Grids: 4-up → 2-up ≤1100px → 1-up ≤720px.</p>
+        </div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red);margin-bottom:12px">Breakpoints</div>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:0">1440 desktop · 1280 laptop · 1100 grid break · 900 nav → hamburger · 768 tablet · 390 mobile. Mobile hero stacks: headline, CTA, image; hit targets ≥44px.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:1px solid var(--s-line);background:var(--s-ink);color:#fff">
+    <div style="max-width:1400px;margin:0 auto;padding:72px 32px">
+      <h2 style="font:var(--wf-weight-medium) 28px/1.2 var(--wf-font-sans);letter-spacing:-.7px;margin:0 0 28px;color:#fff">04 — Motion specification (Framer Motion)</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+        <div style="border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-body-md-strong);color:#fff;margin-bottom:10px">Section reveal</div>
+          <p style="font:var(--wf-body-sm);color:rgba(255,255,255,.7);margin:0">opacity 0→1, y 26→0, duration .75s, ease [.16,1,.3,1], viewport once, amount .08. Stagger children 0.06s in lists.</p>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-body-md-strong);color:#fff;margin-bottom:10px">Route lines</div>
+          <p style="font:var(--wf-body-sm);color:rgba(255,255,255,.7);margin:0">SVG stroke-dasharray 8–14 / 12–18, stroke-dashoffset animated linear 14–26s infinite. Node pulse: scale 1→1.35, opacity .25→.9, 3.4s ease-in-out, staggered .9s.</p>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-body-md-strong);color:#fff;margin-bottom:10px">Header</div>
+          <p style="font:var(--wf-body-sm);color:rgba(255,255,255,.7);margin:0">Height 88px → 66px past 24px scroll, .25s [.16,1,.3,1]; hairline shadow fades in .2s. Nav item underline grows from 0 on hover, .15s.</p>
+        </div>
+        <div style="border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:28px">
+          <div style="font:var(--wf-body-md-strong);color:#fff;margin-bottom:10px">Hover &amp; press</div>
+          <p style="font:var(--wf-body-sm);color:rgba(255,255,255,.7);margin:0">Cards: y -3/-4px + layered shadow, .2s. Buttons: color shift + y -1px, .15s. No scale-down on press. Respect prefers-reduced-motion: disable dash + reveal, keep opacity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div style="max-width:1400px;margin:0 auto;padding:72px 32px">
+      <h2 style="font:var(--wf-weight-medium) 28px/1.2 var(--wf-font-sans);letter-spacing:-.7px;margin:0 0 28px">05 — Routing, SEO structure &amp; photography</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:32px">
+          <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red);margin-bottom:16px">URL structure</div>
+          <p style="font:var(--wf-caption-mono);font-size:13px;line-height:2;color:var(--s-char);margin:0">/nl · /nl/producten · /nl/diensten · /nl/over-sonko · /nl/waarom-sonko · /nl/werkwijze · /nl/contact<br>/en · /en/products · /en/services · /en/about · /en/why-sonko · /en/how-we-work · /en/contact</p>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:16px 0 0">NL is the default locale. One H1 per page, H2 per section, hreflang pairs on every route, descriptive alt text on each image slot.</p>
+        </div>
+        <div style="border:1px solid var(--s-line);border-radius:8px;padding:32px">
+          <div style="font:var(--wf-caption);letter-spacing:1.2px;text-transform:uppercase;color:var(--s-red);margin-bottom:16px">Photography slots</div>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:0 0 12px">Ratio · placement · brief:</p>
+          <p style="font:var(--wf-body-sm);color:var(--s-char);margin:0">4:5 home hero — pallets loading into a trailer · 4:3 ×4 category cards — wholesale packaging on pallets · 3:2 home mission — dock or trailer wide shot · 1:1 ×4 product rows — stacked cases · 4:3 services — loading operation · 21:9 about — motorway or terminal aerial · 3:2 why — warehouse racking. Cool neutral daylight, no lifestyle drinking, no visible faces, no supermarket shelves. 60% trading/beverage, 40% logistics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+</main>
+
+<sc-if value="{{ cookieOpen }}" hint-placeholder-val="{{ true }}">
+<div style="position:fixed;left:24px;bottom:24px;z-index:65;max-width:440px;background:#fff;border:1px solid var(--s-line);border-radius:8px;padding:24px;box-shadow:0 20px 48px rgba(17,17,17,.14)">
+  <p style="font:var(--wf-body-sm);color:var(--s-char);margin:0 0 18px">{{ t.cookie.text }}</p>
+  <div style="display:flex;gap:10px">
+    <button onClick="{{ closeCookie }}" style="background:var(--s-red);color:#fff;border:none;border-radius:4px;padding:13px 20px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);cursor:pointer" style-hover="background:var(--s-red-dark)">{{ t.cookie.accept }}</button>
+    <button onClick="{{ closeCookie }}" style="background:none;border:1px solid var(--s-line);border-radius:4px;padding:13px 20px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);cursor:pointer" style-hover="border-color:var(--s-ink)">{{ t.cookie.decline }}</button>
+  </div>
+</div>
+</sc-if>
+
+<footer style="background:var(--s-ink);color:#fff">
+  <div style="max-width:1400px;margin:0 auto;padding:80px 32px 40px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:48px">
+    <div>
+      <div style="display:inline-flex;align-items:center;justify-content:center;border:3px solid var(--s-red);border-radius:50%;padding:12px 34px;margin-bottom:24px">
+        <span style="font:var(--wf-weight-semibold) 26px/1 var(--wf-font-sans);letter-spacing:.5px;color:var(--s-red)">SONKO</span>
+      </div>
+      <p style="font:var(--wf-body-md);color:rgba(255,255,255,.7);margin:0 0 24px;max-width:34ch">{{ t.footer.tagline }}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;font:var(--wf-body-sm);color:rgba(255,255,255,.7)">
+        <span>Herengracht 449A</span><span>1017 BR Amsterdam</span><span>{{ t.footer.country }}</span>
+      </div>
+    </div>
+    <div>
+      <div style="font:var(--wf-caption);letter-spacing:1.4px;text-transform:uppercase;color:#fff;margin-bottom:20px">{{ t.footer.navLabel }}</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="7">
+          <a href="#" onClick="{{ go }}" data-page="{{ item.id }}" style="font:var(--wf-body-sm);color:rgba(255,255,255,.7)" style-hover="color:#fff">{{ item.label }}</a>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <div style="font:var(--wf-caption);letter-spacing:1.4px;text-transform:uppercase;color:#fff;margin-bottom:20px">{{ t.footer.contactLabel }}</div>
+      <div style="display:flex;flex-direction:column;gap:12px;font:var(--wf-body-sm)">
+        <a href="tel:+31684132872" style="color:rgba(255,255,255,.7)" style-hover="color:#fff">+31 6 84132872</a>
+        <a href="mailto:ben@sonko.nl" style="color:rgba(255,255,255,.7)" style-hover="color:#fff">ben@sonko.nl</a>
+        <a href="https://www.sonko.nl" style="color:rgba(255,255,255,.7)" style-hover="color:#fff">www.sonko.nl</a>
+        <span style="color:rgba(255,255,255,.7)">{{ t.footer.hours }}</span>
+      </div>
+    </div>
+    <div>
+      <div style="font:var(--wf-caption);letter-spacing:1.4px;text-transform:uppercase;color:#fff;margin-bottom:20px">{{ t.footer.businessLabel }}</div>
+      <a href="#" onClick="{{ go }}" data-page="contact" style="display:inline-flex;align-items:center;gap:10px;background:var(--s-red);color:#fff;padding:13px 20px;border-radius:4px;font:var(--wf-weight-medium) 14px/1 var(--wf-font-sans);letter-spacing:.6px;text-transform:uppercase;margin-bottom:24px" style-hover="background:var(--s-red-dark);color:#fff">{{ t.cta.quote }}</a>
+      <div style="display:flex;gap:10px;margin-bottom:24px">
+        <button onClick="{{ setEn }}" style="background:none;border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:8px 14px;cursor:pointer;font:var(--wf-body-sm-strong);color:{{ enColorDark }}">EN</button>
+        <button onClick="{{ setNl }}" style="background:none;border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:8px 14px;cursor:pointer;font:var(--wf-body-sm-strong);color:{{ nlColorDark }}">NL</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font:var(--wf-body-sm)">
+        <sc-for list="{{ t.footer.legal }}" as="l" hint-placeholder-count="3">
+          <a href="#" style="color:rgba(255,255,255,.55)" style-hover="color:#fff">{{ l }}</a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.12)">
+    <div style="max-width:1400px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font:var(--wf-body-sm);color:rgba(255,255,255,.55)">
+      <span>© SONKO 2026. {{ t.footer.rights }}</span>
+      <a href="#" onClick="{{ go }}" data-page="system" style="color:rgba(255,255,255,.55)" style-hover="color:#fff">{{ t.footer.systemLink }}</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440}}">
+const COPY = {
+  nl: {
+    navItems: [
+      { id: 'home', label: 'Home' }, { id: 'products', label: 'Producten' }, { id: 'services', label: 'Diensten' },
+      { id: 'about', label: 'Over Sonko' }, { id: 'why', label: 'Waarom Sonko' }, { id: 'how', label: 'Werkwijze' }, { id: 'contact', label: 'Contact' }
+    ],
+    cta: { quote: 'Offerte aanvragen', discover: 'Ontdek Sonko', contact: 'Contact Sonko', send: 'Offerte aanvragen', products: 'Bekijk het assortiment', services: 'Onze diensten', how: 'Onze werkwijze', meeting: 'Gesprek inplannen' },
+    home: {
+      heroEyebrow: 'Internationale handel & distributie',
+      heroTitle: 'Uw internationale partner in A-merk soft drinks',
+      heroLead: 'Internationale inkoop, handel en distributie van toonaangevende frisdrank- en mineraalwatermerken — geleverd op pallet-, vrachtwagen- en containerniveau.',
+      heroChips: ['Volle vrachtwagens', 'Zeecontainers', 'Palletzendingen', '24/7 bereikbaar'],
+      heroCardLabel: 'Handel + logistiek',
+      heroCardText: 'Wij kennen niet alleen het product, maar ook hoe het over de grens beweegt.',
+      valueEyebrow: 'Wat wij zijn',
+      valueTitle: 'Internationale inkoop. Betrouwbare levering.',
+      valueLead: 'Sonko is gespecialiseerd in de internationale inkoop, verkoop en distributie van A-merk soft drinks. Dankzij jarenlange ervaring in internationale logistiek en transportbemiddeling beschikken wij over een sterk netwerk van producenten, importeurs, exporteurs en groothandels binnen Europa en daarbuiten.',
+      valuePoints: [
+        { n: '01', t: 'Inkoop', b: 'Wij zoeken de beste beschikbare voorraad binnen ons internationale leveranciersnetwerk.' },
+        { n: '02', t: 'Handel', b: 'Scherpe groothandelscondities voor professionele afnemers, per zending onderhandeld.' },
+        { n: '03', t: 'Logistiek', b: 'Wij organiseren en volgen het volledige transport tot aan de eindbestemming.' }
+      ],
+      brandsEyebrow: 'Assortiment',
+      brandsTitle: 'A-merken. Internationaal beschikbaar.',
+      brandsLead: 'Wij leveren een breed assortiment A-merk frisdranken, energydranken en mineraalwaters. Beschikbaarheid varieert met de markt — vraag altijd de actuele voorraad op.',
+      brandsNote: 'Merknamen dienen uitsluitend ter beschrijving van het assortiment. Beschikbaarheid is afhankelijk van marktomstandigheden.',
+      categories: [
+        { k: 'Cola & carbonated', t: 'Cola en koolzuurhoudend', items: 'Coca-Cola · Pepsi · Fanta · Sprite · 7UP', img: 'https://images.pexels.com/photos/5497998/pexels-photo-5497998.jpeg?auto=compress&cs=tinysrgb&w=1600', credit: 'Photo by Eduardo Soares on Pexels', href: 'https://www.pexels.com/photo/5497998/' },
+        { k: 'Energy', t: 'Energydranken', items: 'Red Bull · Monster Energy', img: 'https://images.pexels.com/photos/17423277/pexels-photo-17423277.jpeg?auto=compress&cs=tinysrgb&w=1600', credit: 'Photo by Sanket Sawale on Pexels', href: 'https://www.pexels.com/photo/17423277/' },
+        { k: 'Ice tea & mixers', t: 'Ice tea en mixers', items: 'Lipton Ice Tea · Schweppes', img: 'https://images.unsplash.com/photo-1765978856606-49ff743d2234?fm=jpg&q=75&w=1800&auto=format&fit=crop', credit: 'Photo by Yunshuo Qu on Unsplash', href: 'https://unsplash.com/@yunshuoqu' },
+        { k: 'Water', t: 'Mineraalwater', items: 'Spa · Evian', img: 'https://images.pexels.com/photos/15524063/pexels-photo-15524063.jpeg?auto=compress&cs=tinysrgb&w=1600', credit: 'Photo by Jan van der Wolf on Pexels', href: 'https://www.pexels.com/photo/15524063/' }
+      ],
+      doEyebrow: 'Wat wij doen',
+      doTitle: 'Volume, verpakking en bestemming — wij regelen het geheel',
+      services: [
+        { n: '01', t: 'Complete vrachtwagens', b: 'Volle FTL-ladingen naar bestemmingen binnen en buiten Europa.' },
+        { n: '02', t: 'Zeecontainers', b: 'Exportzendingen in 20ft en 40ft, inclusief documentatie en coördinatie.' },
+        { n: '03', t: 'Palletleveringen', b: 'Kleinere volumes voor groothandels, Cash & Carry en distributeurs.' },
+        { n: '04', t: 'Import en export', b: 'Cross-border stromen met de juiste verpakking per bestemming.' },
+        { n: '05', t: 'Maatwerkbestellingen', b: 'Gemengde ladingen en specifieke merk- of verpakkingscombinaties.' },
+        { n: '06', t: 'Langdurige contracten', b: 'Vaste bevoorrading met terugkerende volumes en afgesproken condities.' }
+      ],
+      whyEyebrow: 'Waarom Sonko',
+      whyTitle: 'Snelheid, netwerk en opvolging',
+      benefits: [
+        { t: 'Internationaal netwerk', b: 'Een uitgebreid netwerk van leveranciers en handelspartners waardoor wij snel kunnen schakelen en concurrerende prijzen kunnen aanbieden.' },
+        { t: 'Logistieke expertise', b: 'Onze achtergrond in internationaal transport stelt ons in staat leveringen efficiënt en betrouwbaar te organiseren, ongeacht de bestemming.' },
+        { t: 'Scherpe groothandelsprijzen', b: 'Door rechtstreeks samen te werken met internationale leveranciers bieden wij aantrekkelijke condities aan groothandels en distributeurs.' },
+        { t: 'Snelle communicatie', b: 'Wij reageren snel op aanvragen en volgen iedere bestelling persoonlijk op — van offerte tot levering.' },
+        { t: '24/7 bereikbaar', b: 'Voor bestellingen, spoedaanvragen, prijsinformatie of ondersteuning staan wij zeven dagen per week klaar.' }
+      ],
+      netEyebrow: 'Internationaal netwerk',
+      netTitle: 'Grensoverschrijdend, dagelijks in beweging',
+      netLead: 'Vanuit Amsterdam coördineren wij inkoop en distributie met leveranciers en afnemers binnen Europa en daarbuiten. Elke zending krijgt de verpakking, documentatie en route die bij de bestemming past.',
+      netPoints: ['Inkoop binnen ons internationale leveranciersnetwerk', 'Statiegeldproducten voor de Nederlandse markt', 'Exportverpakkingen voor internationale bestemmingen', 'Opvolging tot aan de eindbestemming'],
+      howEyebrow: 'Werkwijze',
+      howTitle: 'Van aanvraag tot levering in vijf stappen',
+      steps: [
+        { n: '01', t: 'U stuurt uw aanvraag', b: 'Producten, volume en bestemming — dat is genoeg om te starten.' },
+        { n: '02', t: 'Wij zoeken de voorraad', b: 'Wij checken direct de beste beschikbare voorraad in ons netwerk.' },
+        { n: '03', t: 'U ontvangt de offerte', b: 'Beschikbaarheid, verpakking en commerciële condities, snel en helder.' },
+        { n: '04', t: 'Wij regelen transport', b: 'Na akkoord organiseren wij het volledige transport.' },
+        { n: '05', t: 'Wij volgen de levering', b: 'Wij monitoren iedere zending nauwkeurig tot aan de eindbestemming.' }
+      ],
+      custEyebrow: 'Klanten',
+      custTitle: 'Gebouwd voor professionele afnemers',
+      custLead: 'Sonko levert uitsluitend aan professionele partijen. Geen consumentenverkoop, geen webshop.',
+      customers: ['Groothandels', 'Importeurs', 'Exporteurs', 'Drankendistributeurs', 'Cash & Carry-bedrijven', 'Retailketens', 'Supermarkten', 'Horecagroothandels', 'E-commercebedrijven'],
+      missionEyebrow: 'Missie',
+      missionTitle: 'Betrouwbare bevoorrading. Flexibel partnerschap.',
+      missionBody: 'Wij willen een betrouwbare en flexibele handelspartner zijn voor bedrijven die op zoek zijn naar kwalitatieve A-merk soft drinks tegen competitieve voorwaarden. Door onze combinatie van internationale handelskennis, logistieke ervaring en klantgerichte service zorgen wij ervoor dat onze klanten altijd kunnen rekenen op een snelle en betrouwbare levering.',
+      ctaTitle: 'Op zoek naar een betrouwbare bevoorradingspartner?',
+      ctaLead: 'Vertel ons wat u nodig heeft en ons handelsteam zoekt de beste beschikbare optie.'
+    },
+    products: {
+      eyebrow: 'Producten',
+      title: 'Een sourcingassortiment, geen webshop',
+      lead: 'Wij leveren A-merk frisdranken, energydranken en mineraalwaters in groothandelsvolumes. Het assortiment beweegt mee met de markt: wat vandaag beschikbaar is, bepalen inkoopcondities en voorraad bij onze internationale leveranciers.',
+      availTitle: 'Beschikbaarheid is dynamisch',
+      availBody: 'Producten en beschikbaarheid kunnen variëren afhankelijk van marktomstandigheden. Vraag daarom altijd de actuele voorraad en condities op — wij antwoorden met wat werkelijk leverbaar is.',
+      packTitle: 'Statiegeld of exportverpakking',
+      packBody: 'Voor de Nederlandse markt leveren wij zowel statiegeldproducten als exportverpakkingen voor internationale bestemmingen. Per bestemming bepalen wij samen met u de juiste verpakkingsvorm.',
+      extraTitle: 'Internationale en lokale merken',
+      extraBody: 'Naast de merken hieronder kunnen wij, afhankelijk van beschikbaarheid, ook andere internationale en lokale merken leveren.',
+      specsLabel: 'Leverbaar als'
+    },
+    services: {
+      eyebrow: 'Diensten',
+      title: 'Handel en logistiek, in één partij',
+      lead: 'Onze diensten dekken de volledige keten: inkoop bij internationale leveranciers, commerciële afhandeling en de organisatie van het transport tot aan uw deur.',
+      splitTitle: 'Handel + logistiek',
+      splitBody: 'Veel handelaren stoppen bij de order. Onze achtergrond in internationaal transport betekent dat wij verder gaan: routes, verpakking, documentatie en opvolging horen bij de dienst.'
+    },
+    about: {
+      eyebrow: 'Over Sonko',
+      title: 'Begonnen in transport. Doorgegroeid naar handel.',
+      lead: 'Onze expertise begon in de internationale transportsector, waar wij bedrijven ondersteunden bij het organiseren en coördineren van logistieke stromen. Door de jaren heen hebben wij deze ervaring omgezet in een gespecialiseerd handelsnetwerk voor frisdranken en waters.',
+      body1: 'Vandaag leveren wij complete vrachtwagens, containers en palletzendingen aan professionele afnemers in binnen- en buitenland. Bij Sonko staan snelheid, betrouwbaarheid en persoonlijke service centraal.',
+      body2: 'Wij denken mee met onze klanten en zorgen ervoor dat zij op het juiste moment over de juiste producten beschikken.',
+      quote: 'Sonko kent niet alleen het product, maar ook hoe het efficiënt over de grens beweegt.',
+      timeline: [
+        { t: 'Internationale logistiek', b: 'Coördinatie en bemiddeling van internationale transportstromen voor bedrijven.' },
+        { t: 'Handelsrelaties', b: 'Uit die logistieke praktijk groeide een netwerk van producenten, importeurs en groothandels.' },
+        { t: 'Gespecialiseerde handel', b: 'Focus op A-merk soft drinks en mineraalwaters voor professionele afnemers.' },
+        { t: 'Dagelijkse bevoorrading', b: 'Vrachtwagens, containers en palletzendingen naar Nederlandse en internationale bestemmingen.' }
+      ]
+    },
+    why: {
+      eyebrow: 'Waarom Sonko',
+      title: 'Vijf redenen waarom afnemers bij ons blijven',
+      lead: 'Geen beloftes zonder onderbouwing — dit is waar wij dagelijks op afgerekend worden.'
+    },
+    how: {
+      eyebrow: 'Werkwijze',
+      title: 'Snel, gecontroleerd en transparant',
+      lead: 'Van aanvraag tot aflevering houdt één team het overzicht. U weet steeds waar uw zending staat.',
+      detail: [
+        { n: '01', t: 'Aanvraag', b: 'U geeft producten, gewenste hoeveelheid en bestemming door.', m: 'Nodig: product, volume, bestemming, gewenste leverdatum.' },
+        { n: '02', t: 'Sourcing', b: 'Wij zoeken binnen ons internationale leveranciersnetwerk naar de beste beschikbare voorraad.', m: 'Wij toetsen beschikbaarheid, verpakking en inkoopcondities.' },
+        { n: '03', t: 'Offerte', b: 'U ontvangt beschikbaarheid en commerciële condities.', m: 'Inclusief verpakkingsvorm, levertermijn en transportoptie.' },
+        { n: '04', t: 'Logistiek', b: 'Na bevestiging organiseren wij het volledige transport.', m: 'FTL, container of pallet — met de juiste documentatie.' },
+        { n: '05', t: 'Levering', b: 'Wij volgen de zending op tot aan de eindbestemming.', m: 'Persoonlijke opvolging en directe terugkoppeling bij afwijkingen.' }
+      ]
+    },
+    contact: {
+      eyebrow: 'Contact & offerte',
+      title: 'Vertel ons wat u nodig heeft',
+      lead: 'Stuur uw aanvraag met producten, volume en bestemming. Ons handelsteam zoekt de beste beschikbare optie en komt snel bij u terug.',
+      formTitle: 'Offerteaanvraag',
+      fields: {
+        company: 'Bedrijfsnaam', person: 'Contactpersoon', email: 'Zakelijk e-mailadres', phone: 'Telefoon', country: 'Land',
+        products: 'Gewenste producten', qty: 'Geschatte hoeveelheid', dest: 'Leveringsbestemming', date: 'Gewenste leverdatum', message: 'Bericht'
+      },
+      placeholders: { products: 'Bijv. Coca-Cola 33cl blik, Red Bull 25cl, Spa Reine 1,5L', qty: 'Bijv. 2 volle vrachtwagens per maand', dest: 'Stad en land', message: 'Verpakking, statiegeld, timing of overige wensen' },
+      optional: 'optioneel',
+      privacy: 'Ik ga akkoord met het privacybeleid.',
+      required: 'Verplicht veld',
+      sentTitle: 'Bedankt — uw aanvraag staat bij ons',
+      sentBody: 'Ons handelsteam bekijkt uw aanvraag en komt met beschikbaarheid en condities bij u terug. Voor spoedaanvragen bereikt u ons direct op +31 6 84132872.',
+      sentAgain: 'Nieuwe aanvraag',
+      directTitle: 'Direct contact',
+      hoursTitle: 'Commerciële bereikbaarheid',
+      hoursBody: '24/7 voor bestellingen, spoedaanvragen, prijsinformatie en ondersteuning.',
+      meetTitle: 'Liever persoonlijk?',
+      meetBody: 'Plan een gesprek met ons handelsteam — telefonisch, online of op de Herengracht in Amsterdam.',
+      addressTitle: 'Adres'
+    },
+    footer: {
+      tagline: 'Uw internationale partner in A-merk soft drinks.',
+      country: 'Nederland', navLabel: 'Navigatie', contactLabel: 'Contact', businessLabel: 'Zakendoen',
+      hours: 'Commercieel 24/7 bereikbaar', legal: ['Privacybeleid', 'Cookiebeleid', 'Algemene voorwaarden'],
+      rights: 'Alle rechten voorbehouden.', systemLink: 'Designsysteem & handoff'
+    },
+    cookie: { text: 'Wij gebruiken functionele cookies en anonieme statistieken om deze site te verbeteren.', accept: 'Accepteren', decline: 'Alleen noodzakelijke' }
+  },
+  en: {
+    navItems: [
+      { id: 'home', label: 'Home' }, { id: 'products', label: 'Products' }, { id: 'services', label: 'Services' },
+      { id: 'about', label: 'About Sonko' }, { id: 'why', label: 'Why Sonko' }, { id: 'how', label: 'How we work' }, { id: 'contact', label: 'Contact' }
+    ],
+    cta: { quote: 'Request a quote', discover: 'Discover Sonko', contact: 'Contact Sonko', send: 'Request quotation', products: 'View the range', services: 'Our services', how: 'How we work', meeting: 'Schedule a meeting' },
+    home: {
+      heroEyebrow: 'International trading & distribution',
+      heroTitle: 'Your international soft drinks partner',
+      heroLead: 'International sourcing, trading and distribution of leading soft drink and mineral water brands — supplied at pallet, full truck and container scale.',
+      heroChips: ['Full truck loads', 'Sea containers', 'Pallet shipments', '24/7 availability'],
+      heroCardLabel: 'Trading + logistics',
+      heroCardText: 'We know the product — and how to move it across borders.',
+      valueEyebrow: 'What we are',
+      valueTitle: 'Global sourcing. Reliable delivery.',
+      valueLead: 'Sonko specialises in the international sourcing, trading and distribution of A-brand soft drinks. Years of experience in international logistics and freight coordination give us a strong network of producers, importers, exporters and wholesalers across Europe and beyond.',
+      valuePoints: [
+        { n: '01', t: 'Sourcing', b: 'We locate the best available stock within our international supplier network.' },
+        { n: '02', t: 'Trading', b: 'Competitive wholesale conditions for professional buyers, negotiated per shipment.' },
+        { n: '03', t: 'Logistics', b: 'We organise and monitor the full transport to final destination.' }
+      ],
+      brandsEyebrow: 'Range',
+      brandsTitle: 'Leading brands. International availability.',
+      brandsLead: 'We supply a broad range of A-brand soft drinks, energy drinks and mineral waters. Availability moves with the market — always request current stock.',
+      brandsNote: 'Brand names are used descriptively to indicate the range supplied. Availability depends on market conditions.',
+      categories: [
+        { k: 'Cola & carbonated', t: 'Cola & carbonated', items: 'Coca-Cola · Pepsi · Fanta · Sprite · 7UP', img: 'https://images.pexels.com/photos/5497998/pexels-photo-5497998.jpeg?auto=compress&cs=tinysrgb&w=1600', credit: 'Photo by Eduardo Soares on Pexels', href: 'https://www.pexels.com/photo/5497998/' },
+        { k: 'Energy', t: 'Energy drinks', items: 'Red Bull · Monster Energy', img: 'https://images.pexels.com/photos/17423277/pexels-photo-17423277.jpeg?auto=compress&cs=tinysrgb&w=1600', credit: 'Photo by Sanket Sawale on Pexels', href: 'https://www.pexels.com/photo/17423277/' },
+        { k: 'Ice tea & mixers', t: 'Ice tea & mixers', items: 'Lipton Ice Tea · Schweppes', img: 'https://images.unsplash.com/photo-1765978856606-49ff743d2234?fm=jpg&q=75&w=1800&auto=format&fit=crop', credit: 'Photo by Yunshuo Qu on Unsplash', href: 'https://unsplash.com/@yunshuoqu' },
+        { k: 'Water', t: 'Mineral water', items: 'Spa · Evian', img: 'https://images.pexels.com/photos/15524063/pexels-photo-15524063.jpeg?auto=compress&cs=tinysrgb&w=1600', credit: 'Photo by Jan van der Wolf on Pexels', href: 'https://www.pexels.com/photo/15524063/' }
+      ],
+      doEyebrow: 'What we do',
+      doTitle: 'Volume, packaging and destination — handled end to end',
+      services: [
+        { n: '01', t: 'Full truck loads', b: 'Complete FTL shipments to destinations inside and outside Europe.' },
+        { n: '02', t: 'Sea containers', b: 'Export shipments in 20ft and 40ft, documentation and coordination included.' },
+        { n: '03', t: 'Pallet deliveries', b: 'Smaller volumes for wholesalers, Cash & Carry and distributors.' },
+        { n: '04', t: 'Import & export', b: 'Cross-border flows with the right packaging per destination.' },
+        { n: '05', t: 'Custom orders', b: 'Mixed loads and specific brand or packaging combinations.' },
+        { n: '06', t: 'Long-term agreements', b: 'Recurring supply with agreed volumes and commercial conditions.' }
+      ],
+      whyEyebrow: 'Why Sonko',
+      whyTitle: 'Speed, network and follow-up',
+      benefits: [
+        { t: 'International network', b: 'An extensive network of suppliers and trading partners lets us move fast and offer competitive pricing.' },
+        { t: 'Logistics expertise', b: 'Our background in international transport means deliveries are organised efficiently and reliably, whatever the destination.' },
+        { t: 'Competitive wholesale pricing', b: 'Working directly with international suppliers allows attractive conditions for wholesalers and distributors.' },
+        { t: 'Fast communication', b: 'We respond quickly to requests and follow every order personally — from quotation to delivery.' },
+        { t: '24/7 availability', b: 'For orders, urgent requests, pricing enquiries or support we are reachable seven days a week.' }
+      ],
+      netEyebrow: 'International network',
+      netTitle: 'Cross-border, moving daily',
+      netLead: 'From Amsterdam we coordinate sourcing and distribution with suppliers and buyers across Europe and beyond. Every shipment gets the packaging, documentation and routing its destination requires.',
+      netPoints: ['Sourcing within our international supplier network', 'Deposit-system products for the Dutch market', 'Export packaging for international destinations', 'Follow-up through to final destination'],
+      howEyebrow: 'How it works',
+      howTitle: 'From request to delivery in five steps',
+      steps: [
+        { n: '01', t: 'Send your request', b: 'Products, volume and destination — that is enough to start.' },
+        { n: '02', t: 'We source the stock', b: 'We immediately check the best available stock in our network.' },
+        { n: '03', t: 'Receive our quotation', b: 'Availability, packaging and commercial conditions, fast and clear.' },
+        { n: '04', t: 'We organise transport', b: 'On confirmation we arrange the complete shipment.' },
+        { n: '05', t: 'We monitor delivery', b: 'We track every shipment through to its final destination.' }
+      ],
+      custEyebrow: 'Customers',
+      custTitle: 'Built for professional buyers',
+      custLead: 'Sonko supplies professional buyers only. No consumer sales, no webshop.',
+      customers: ['Wholesalers', 'Importers', 'Exporters', 'Beverage distributors', 'Cash & Carry', 'Retail chains', 'Supermarkets', 'Hospitality wholesalers', 'E-commerce companies'],
+      missionEyebrow: 'Mission',
+      missionTitle: 'Reliable supply. Flexible partnership.',
+      missionBody: 'We aim to be a reliable and flexible trading partner for companies looking for quality A-brand soft drinks on competitive terms. Our combination of international trading knowledge, logistics experience and customer-focused service means our clients can always count on fast, dependable delivery.',
+      ctaTitle: 'Looking for a reliable supply partner?',
+      ctaLead: 'Tell us what you need and our trading team will source the best available option.'
+    },
+    products: {
+      eyebrow: 'Products',
+      title: 'A sourcing range, not a webshop',
+      lead: 'We supply A-brand soft drinks, energy drinks and mineral waters in wholesale volumes. The range moves with the market: what is available today depends on stock and purchasing conditions at our international suppliers.',
+      availTitle: 'Availability is dynamic',
+      availBody: 'Products and availability may vary according to market conditions. Always request current stock and conditions — we answer with what is genuinely deliverable.',
+      packTitle: 'Deposit system or export packaging',
+      packBody: 'For the Dutch market we supply both deposit-system products and export packaging for international destinations. We determine the right packaging with you per destination.',
+      extraTitle: 'International and local brands',
+      extraBody: 'Beyond the brands below we can, subject to availability, also supply other international and local brands.',
+      specsLabel: 'Supplied as'
+    },
+    services: {
+      eyebrow: 'Services',
+      title: 'Trading and logistics, from one partner',
+      lead: 'Our services cover the full chain: sourcing at international suppliers, commercial handling and the organisation of transport to your door.',
+      splitTitle: 'Trading + logistics',
+      splitBody: 'Many traders stop at the order. Our background in international transport means we go further: routing, packaging, documentation and follow-up are part of the service.'
+    },
+    about: {
+      eyebrow: 'About Sonko',
+      title: 'Started in transport. Grown into trading.',
+      lead: 'Our expertise began in the international transport sector, supporting companies in organising and coordinating logistics flows. Over the years we converted that experience into a specialised trading network for soft drinks and waters.',
+      body1: 'Today we supply full truck loads, containers and pallet shipments to professional buyers in the Netherlands and abroad. Speed, reliability and personal service sit at the centre of how we work.',
+      body2: 'We think along with our clients and make sure they have the right products at the right moment.',
+      quote: 'Sonko understands not only the product, but also how to move it efficiently across borders.',
+      timeline: [
+        { t: 'International logistics', b: 'Coordinating and brokering international transport flows for companies.' },
+        { t: 'Trading relationships', b: 'That logistics practice grew into a network of producers, importers and wholesalers.' },
+        { t: 'Specialised trading', b: 'A focus on A-brand soft drinks and mineral waters for professional buyers.' },
+        { t: 'Daily supply', b: 'Trucks, containers and pallet shipments to Dutch and international destinations.' }
+      ]
+    },
+    why: {
+      eyebrow: 'Why Sonko',
+      title: 'Five reasons buyers stay with us',
+      lead: 'No promises without substance — this is what we are judged on daily.'
+    },
+    how: {
+      eyebrow: 'How we work',
+      title: 'Fast, controlled and transparent',
+      lead: 'From request to delivery one team keeps the overview. You always know where your shipment stands.',
+      detail: [
+        { n: '01', t: 'Request', b: 'You send products, required quantity and destination.', m: 'Needed: product, volume, destination, preferred delivery date.' },
+        { n: '02', t: 'Source', b: 'We search our international supplier network for the best available stock.', m: 'We verify availability, packaging and purchasing conditions.' },
+        { n: '03', t: 'Quote', b: 'You receive availability and commercial conditions.', m: 'Including packaging format, lead time and transport option.' },
+        { n: '04', t: 'Logistics', b: 'Transport is organised following confirmation.', m: 'FTL, container or pallet — with the correct documentation.' },
+        { n: '05', t: 'Delivery', b: 'We monitor the shipment to its destination.', m: 'Personal follow-up and direct feedback if anything shifts.' }
+      ]
+    },
+    contact: {
+      eyebrow: 'Contact & quotation',
+      title: "Let's talk business",
+      lead: 'Send your request with products, volume and destination. Our trading team sources the best available option and comes back to you quickly.',
+      formTitle: 'Request for quotation',
+      fields: {
+        company: 'Company name', person: 'Contact person', email: 'Business email', phone: 'Phone', country: 'Country',
+        products: 'Products required', qty: 'Estimated quantity', dest: 'Delivery destination', date: 'Preferred delivery date', message: 'Message'
+      },
+      placeholders: { products: 'E.g. Coca-Cola 33cl cans, Red Bull 25cl, Spa Reine 1.5L', qty: 'E.g. 2 full truck loads per month', dest: 'City and country', message: 'Packaging, deposit system, timing or other requirements' },
+      optional: 'optional',
+      privacy: 'I agree to the privacy policy.',
+      required: 'Required field',
+      sentTitle: 'Thank you — your request is with us',
+      sentBody: 'Our trading team is reviewing your request and will come back with availability and conditions. For urgent requests reach us directly on +31 6 84132872.',
+      sentAgain: 'New request',
+      directTitle: 'Direct contact',
+      hoursTitle: 'Commercial availability',
+      hoursBody: '24/7 for orders, urgent requests, pricing enquiries and support.',
+      meetTitle: 'Prefer to meet?',
+      meetBody: 'Schedule a call with our trading team — by phone, online or at Herengracht in Amsterdam.',
+      addressTitle: 'Address'
+    },
+    footer: {
+      tagline: 'Your international soft drinks partner.',
+      country: 'The Netherlands', navLabel: 'Navigation', contactLabel: 'Contact', businessLabel: 'Business',
+      hours: 'Commercially available 24/7', legal: ['Privacy policy', 'Cookie policy', 'Terms & conditions'],
+      rights: 'All rights reserved.', systemLink: 'Design system & handoff'
+    },
+    cookie: { text: 'We use functional cookies and anonymous statistics to improve this site.', accept: 'Accept', decline: 'Essential only' }
+  }
+};
+
+class Component extends DCLogic {
+  state = { page: 'home', lang: 'nl', scrolled: false, mobile: false, sent: false, cookie: true };
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const s = window.scrollY > 24;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.setAttribute('data-in', '1'); this.io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.documentElement.classList.add('reveal-ready');
+    this.sweep = () => {
+      document.querySelectorAll('[data-reveal]:not([data-in])').forEach(el => this.io.observe(el));
+    };
+    this.sweep();
+    this.timer = setInterval(this.sweep, 700);
+  }
+  componentDidUpdate() { if (this.sweep) requestAnimationFrame(this.sweep); }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    if (this.io) this.io.disconnect();
+    if (this.timer) clearInterval(this.timer);
+  }
+
+  renderVals() {
+    const t = COPY[this.state.lang];
+    const go = (e) => {
+      e.preventDefault();
+      const page = e.currentTarget.dataset.page;
+      this.setState({ page, mobile: false, sent: false });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    return {
+      t, navItems: t.navItems, go,
+      benefits: t.home.benefits.map((b, i) => ({ t: b.t, b: b.b, n: '0' + (i + 1) })),
+      setNl: () => this.setState({ lang: 'nl' }),
+      setEn: () => this.setState({ lang: 'en' }),
+      toggleMobile: () => this.setState(s => ({ mobile: !s.mobile })),
+      mobileOpen: this.state.mobile,
+      scrolledFlag: this.state.scrolled ? '1' : '0',
+      nlColor: this.state.lang === 'nl' ? 'var(--s-red)' : 'var(--s-mute, #898989)',
+      enColor: this.state.lang === 'en' ? 'var(--s-red)' : 'var(--s-mute, #898989)',
+      nlColorDark: this.state.lang === 'nl' ? '#fff' : 'rgba(255,255,255,.55)',
+      enColorDark: this.state.lang === 'en' ? '#fff' : 'rgba(255,255,255,.55)',
+      isHome: this.state.page === 'home',
+      isProducts: this.state.page === 'products',
+      isServices: this.state.page === 'services',
+      isAbout: this.state.page === 'about',
+      isWhy: this.state.page === 'why',
+      isHow: this.state.page === 'how',
+      isContact: this.state.page === 'contact',
+      isSystem: this.state.page === 'system',
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      reset: () => this.setState({ sent: false }),
+      cookieOpen: this.state.cookie,
+      closeCookie: () => this.setState({ cookie: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* ─────────────────────────────────────────────────────────────
+   Webflow Design System — Typography tokens
+   A single family across every role. Weight ceiling at 600.
+   Negative tracking at display sizes. Uppercase eyebrows.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Families ──────────────────────────────────── */
+  --wf-font-sans: 'WF Visual Sans Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --wf-font-mono: 'WFVisualSans-Mono', 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Inter ss01 brings it stylistically closer to WF Visual Sans */
+  --wf-font-features: 'ss01' 1;
+
+  /* ── Weights (never above 600) ─────────────────── */
+  --wf-weight-regular: 400;
+  --wf-weight-medium: 500;
+  --wf-weight-caption: 550;   /* the brand's signature badge weight */
+  --wf-weight-semibold: 600;
+
+  /* ── Display scale ─────────────────────────────── */
+  --wf-display-xxl: var(--wf-weight-semibold) 80px/83.2px var(--wf-font-sans);
+  --wf-display-xl: var(--wf-weight-semibold) 56px/58.24px var(--wf-font-sans);
+  --wf-display-lg: var(--wf-weight-semibold) 44.8px/46.6px var(--wf-font-sans);
+  --wf-display-md: var(--wf-weight-medium) 32px/41.6px var(--wf-font-sans);
+  --wf-display-sm: var(--wf-weight-medium) 24px/31.2px var(--wf-font-sans);
+  --wf-display-xs: var(--wf-weight-medium) 20px/28px var(--wf-font-sans);
+
+  /* tracking companions for display sizes */
+  --wf-tracking-display-xxl: -0.8px;
+  --wf-tracking-display: 0px;
+
+  /* ── Eyebrow / label ───────────────────────────── */
+  --wf-eyebrow: var(--wf-weight-medium) 15px/19.5px var(--wf-font-sans);
+  --wf-tracking-eyebrow: 1.5px;
+  --wf-eyebrow-sm: var(--wf-weight-medium) 12px/12px var(--wf-font-sans);
+  --wf-tracking-eyebrow-sm: 0.6px;
+
+  /* ── Body scale ────────────────────────────────── */
+  --wf-body-lg: var(--wf-weight-regular) 28.8px/46.08px var(--wf-font-sans);
+  --wf-tracking-body-lg: -0.288px;
+  --wf-body-md: var(--wf-weight-regular) 16px/25.6px var(--wf-font-sans);
+  --wf-body-md-strong: var(--wf-weight-medium) 16px/25.6px var(--wf-font-sans);
+  --wf-tracking-body-md: -0.16px;
+  --wf-body-sm: var(--wf-weight-regular) 14px/22.4px var(--wf-font-sans);
+  --wf-body-sm-strong: var(--wf-weight-medium) 14px/22.4px var(--wf-font-sans);
+
+  /* ── Caption / button / mono ───────────────────── */
+  --wf-caption: var(--wf-weight-caption) 12.8px/15.36px var(--wf-font-sans);
+  --wf-caption-mono: var(--wf-weight-regular) 12px/18px var(--wf-font-mono);
+  --wf-button: var(--wf-weight-medium) 16px/25.6px var(--wf-font-sans);
+  --wf-tracking-button: -0.16px;
+
+  /* ── Semantic aliases ──────────────────────────── */
+  --font-body: var(--wf-font-sans);
+  --font-mono: var(--wf-font-mono);
+}

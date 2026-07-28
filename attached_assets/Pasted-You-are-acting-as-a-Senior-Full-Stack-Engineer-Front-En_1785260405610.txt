@@ -1,0 +1,1148 @@
+You are acting as a Senior Full-Stack Engineer, Front-End Architect, Technical SEO Specialist and Production Web Developer.
+
+I am providing you with a complete website design/export created in Claude Design for:
+
+SONKO
+www.sonko.nl
+
+Your task is to transform this approved design into a production-ready bilingual website and deploy it in Replit.
+
+==================================================
+CRITICAL INSTRUCTION — DESIGN SOURCE OF TRUTH
+==================================================
+
+The attached Claude Design ZIP is the VISUAL SOURCE OF TRUTH.
+
+DO NOT redesign the website.
+
+DO NOT replace the approved visual language with a generic Replit template.
+
+DO NOT simplify the design.
+
+DO NOT arbitrarily change:
+- layout
+- typography
+- spacing
+- colors
+- card proportions
+- image ratios
+- navigation
+- visual hierarchy
+- animations
+- component structure
+- responsive behavior
+
+Your job is to faithfully implement and productionize the approved Claude Design.
+
+First inspect the complete ZIP and understand:
+- existing structure
+- components
+- pages
+- design tokens
+- typography
+- responsive specifications
+- animation specifications
+- assets
+- image placements
+
+Reuse the existing implementation wherever technically appropriate.
+
+Refactor only when necessary for:
+- maintainability
+- performance
+- accessibility
+- multilingual routing
+- SEO
+- security
+- production deployment
+
+Visual fidelity must remain extremely high.
+
+
+==================================================
+1. COMPANY
+==================================================
+
+Company:
+
+SONKO
+
+Positioning:
+
+International B2B sourcing, trading and distribution of A-brand soft drinks and mineral waters.
+
+Dutch tagline:
+
+Uw internationale partner in A-merk soft drinks
+
+English tagline:
+
+Your International Soft Drinks Partner
+
+
+Real contact information:
+
+SONKO
+Herengracht 449A
+1017 BR Amsterdam
+The Netherlands
+
+Phone:
++31 6 84132872
+
+Email:
+ben@sonko.nl
+
+Website:
+www.sonko.nl
+
+Commercial availability:
+24/7
+
+IMPORTANT:
+
+Do not invent:
+- KvK number
+- VAT number
+- certifications
+- customer logos
+- supplier partnerships
+- statistics
+- countries served
+- years of experience
+- sales volumes
+- warehouse locations
+- customer numbers
+
+Only use verified information supplied in the project.
+
+
+==================================================
+2. PRIMARY BUSINESS OBJECTIVE
+==================================================
+
+The website is NOT an e-commerce store.
+
+Do NOT implement:
+- shopping cart
+- checkout
+- product prices
+- consumer accounts
+- online purchasing
+
+SONKO is a B2B trading company.
+
+The primary conversion objective is:
+
+VISITOR
+→
+UNDERSTANDS SONKO
+→
+SEES PRODUCTS / CAPABILITIES
+→
+REQUESTS A QUOTATION
+→
+BECOMES A COMMERCIAL LEAD
+
+Therefore the principal CTA throughout the site must remain:
+
+English:
+REQUEST A QUOTE
+
+Dutch:
+OFFERTE AANVRAGEN
+
+
+Secondary CTAs may include:
+
+CONTACT SONKO
+
+TALK TO OUR TRADING TEAM
+
+DISCOVER SONKO
+
+
+==================================================
+3. LANGUAGES
+==================================================
+
+The complete production website must support:
+
+Dutch — NL
+English — EN
+
+Dutch should be the principal/default market language.
+
+Use clean localized routes.
+
+Recommended architecture:
+
+/nl
+/nl/producten
+/nl/diensten
+/nl/over-sonko
+/nl/waarom-sonko
+/nl/werkwijze
+/nl/contact
+
+/en
+/en/products
+/en/services
+/en/about
+/en/why-sonko
+/en/how-we-work
+/en/contact
+
+The language switch must work on equivalent pages.
+
+Example:
+
+/nl/producten
+⇄
+/en/products
+
+Do not simply redirect the user to the homepage when changing languages.
+
+Persist the visitor's chosen language where appropriate.
+
+Do not use country flags for language selection.
+
+Use:
+
+NL | EN
+
+
+==================================================
+4. ROOT URL BEHAVIOR
+==================================================
+
+For:
+
+https://www.sonko.nl/
+
+Prefer Dutch as the primary/default experience.
+
+Do not create SEO problems through unnecessary redirects.
+
+Use a clean implementation compatible with Google indexing.
+
+Ensure that EN and NL versions remain separately crawlable and indexable.
+
+
+==================================================
+5. WEBSITE PAGES
+==================================================
+
+Implement all approved pages from the Claude Design.
+
+Expected core structure:
+
+1. Home
+2. Products
+3. Services
+4. About SONKO
+5. Why SONKO
+6. How We Work
+7. Contact / Request a Quote
+
+Plus required utility/legal pages:
+
+Privacy Policy
+Cookie Policy
+
+Terms & Conditions can be prepared as a route if content is later supplied.
+
+Do not invent legal text representing it as legally validated.
+
+Clearly separate technical implementation from legal approval.
+
+
+==================================================
+6. RESPONSIVE IMPLEMENTATION
+==================================================
+
+The approved Claude Design must work correctly on:
+
+Desktop
+1440px+
+
+Laptop
+1280px
+
+Tablet
+768px
+
+Mobile
+390px
+
+Also test common intermediate widths.
+
+The mobile design must remain faithful to the Claude Design mobile specifications.
+
+Do not simply compress desktop components.
+
+Pay particular attention to:
+
+- header
+- navigation
+- hero
+- product cards
+- service cards
+- timelines
+- CTA sections
+- forms
+- footer
+- language selector
+
+
+==================================================
+7. DESIGN SYSTEM
+==================================================
+
+Extract and preserve the exact design tokens from the Claude Design package.
+
+SONKO's primary visual identity is based on:
+
+SONKO Red
+White
+Near Black
+Neutral Greys
+
+The attached SONKO logo must remain the brand reference.
+
+Do not introduce new strong corporate colors.
+
+Centralize design values through reusable tokens / variables.
+
+Examples:
+
+colors
+typography
+spacing
+container width
+border radius
+shadows
+transitions
+breakpoints
+z-index
+animation duration
+
+
+==================================================
+8. COMPONENT ARCHITECTURE
+==================================================
+
+Implement reusable components instead of duplicating page code.
+
+Potential components include:
+
+Header
+Desktop Navigation
+Mobile Navigation
+Language Switcher
+Hero
+Section Header
+CTA Button
+Product Category Card
+Service Card
+Benefit Card
+Process Step
+Customer Type
+Image/Text Split
+Quote CTA
+RFQ Form
+Footer
+Cookie Banner
+Breadcrumb
+SEO metadata helper
+
+Respect the structure already defined in the Claude Design export.
+
+
+==================================================
+9. PHOTOGRAPHY
+==================================================
+
+The current photos are temporary production placeholders.
+
+KEEP the approved image placements, ratios and artistic direction.
+
+Structure the application so every image can later be easily replaced with client-owned photography.
+
+Centralize image references whenever possible.
+
+SONKO imagery should communicate:
+
+- beverage wholesale volumes
+- pallets
+- cartons
+- finished products
+- truck loads
+- containers
+- warehouses
+- distribution
+- logistics
+- international trade
+
+Avoid consumer imagery.
+
+No:
+- people casually drinking soda
+- parties
+- restaurant lifestyle imagery
+- supermarket shopping
+- consumer advertising aesthetic
+
+For assortment imagery, keep the visual emphasis on finished products and B2B commercial volumes rather than manufacturing equipment.
+
+
+==================================================
+10. BRAND REFERENCES
+==================================================
+
+The website may textually reference the brands included in SONKO's supplied business description, including:
+
+Coca-Cola
+Fanta
+Sprite
+Pepsi
+7UP
+Lipton Ice Tea
+Schweppes
+Red Bull
+Monster Energy
+Spa
+Evian
+
+Do not fabricate brand logos.
+
+Do not recreate or distort trademarks.
+
+Do not imply official partnerships or authorization from these brands unless SONKO later provides evidence.
+
+Where appropriate add a discreet clarification that trademarks belong to their respective owners and are referenced only to describe available assortment.
+
+Product availability must clearly be presented as subject to availability / market conditions.
+
+
+==================================================
+11. REQUEST FOR QUOTATION — RFQ
+==================================================
+
+The RFQ form is a critical business function.
+
+Implement a professional form with:
+
+Company Name *
+Contact Person *
+Business Email *
+Phone
+Country *
+Products Required *
+Estimated Quantity
+Delivery Destination
+Preferred Delivery Date
+Message
+Privacy consent checkbox *
+
+Dutch equivalent must also be implemented.
+
+
+VALIDATION
+
+Implement:
+- required fields
+- email validation
+- server-side validation
+- useful error messages
+- spam protection
+- rate limiting where appropriate
+- bot protection that does not create excessive friction
+
+
+SUCCESS STATE
+
+After successful submission:
+
+Show a professional confirmation message.
+
+NL example:
+
+Bedankt voor uw aanvraag.
+Ons team neemt zo snel mogelijk contact met u op.
+
+EN example:
+
+Thank you for your request.
+Our team will contact you as soon as possible.
+
+
+==================================================
+12. EMAIL DELIVERY
+==================================================
+
+Quotation/contact submissions must be delivered to:
+
+ben@sonko.nl
+
+Implement email delivery using a reliable production service compatible with Replit.
+
+Preferred options include a transactional provider such as:
+
+Resend
+or
+Brevo
+
+Use environment variables / Replit Secrets.
+
+NEVER expose credentials in frontend code.
+
+Example:
+
+EMAIL_PROVIDER_API_KEY
+CONTACT_TO_EMAIL=ben@sonko.nl
+
+Do not hard-code secrets.
+
+Implement:
+
+Customer form
+→ server
+→ validation
+→ email notification to SONKO
+
+Optionally also send a professional acknowledgement email to the prospect.
+
+Do not create an open mail relay.
+
+
+==================================================
+13. DATABASE / LEAD STORAGE
+==================================================
+
+In addition to email notification, create a lightweight persistent lead record if technically appropriate.
+
+Minimum fields:
+
+id
+created_at
+language
+company
+contact_name
+email
+phone
+country
+products
+estimated_quantity
+destination
+preferred_delivery_date
+message
+consent
+submission_status
+
+Do not store unnecessary personal data.
+
+Structure this so CRM integration can later be added without rebuilding the contact flow.
+
+
+==================================================
+14. PRIVACY & GDPR
+==================================================
+
+Implement privacy-by-design.
+
+Required:
+
+- privacy consent on forms
+- privacy policy link
+- cookie consent
+- analytics consent
+- no non-essential tracking before consent
+- ability to reject optional cookies
+- ability to accept optional cookies
+
+Do not use deceptive cookie consent UI.
+
+Necessary cookies can function independently.
+
+
+==================================================
+15. ANALYTICS
+==================================================
+
+Prepare the application for:
+
+Google Analytics 4
+Google Search Console
+
+Analytics ID must be configurable through an environment variable.
+
+Example:
+
+GA_MEASUREMENT_ID
+
+Google Analytics must only load according to the appropriate consent configuration.
+
+Track important conversion events such as:
+
+request_quote_submit
+contact_submit
+phone_click
+email_click
+language_switch
+
+Do not fabricate an Analytics ID.
+
+If none is supplied, leave the integration production-ready but inactive.
+
+
+==================================================
+16. TECHNICAL SEO
+==================================================
+
+This website must be built with strong technical SEO from day one.
+
+Implement:
+
+- unique page titles
+- unique meta descriptions
+- canonical URLs
+- hreflang EN/NL
+- semantic HTML5
+- correct H1/H2/H3 hierarchy
+- indexable content
+- clean URLs
+- internal linking
+- image ALT attributes
+- XML sitemap
+- robots.txt
+- Open Graph metadata
+- social sharing metadata
+- favicon
+- Web App metadata where useful
+
+
+Example hreflang relationship:
+
+Dutch:
+https://www.sonko.nl/nl/producten
+
+English:
+https://www.sonko.nl/en/products
+
+
+==================================================
+17. STRUCTURED DATA
+==================================================
+
+Implement valid JSON-LD where applicable.
+
+At minimum consider:
+
+Organization
+WebSite
+BreadcrumbList
+
+Use only verified SONKO information.
+
+Do not insert fake:
+
+ratings
+reviews
+founding date
+employee count
+turnover
+certifications
+social media profiles
+
+Validate structured data.
+
+
+==================================================
+18. CONTENT SEO
+==================================================
+
+Preserve natural B2B content.
+
+Potential semantic themes include:
+
+Dutch:
+
+A-merk frisdranken groothandel
+internationale frisdrankhandel
+frisdrank import export
+frisdrank groothandel Nederland
+soft drinks groothandel
+drankendistributie
+internationale drankendistributie
+pallet frisdrank
+frisdrank export
+groothandel energiedrank
+B2B frisdrank leverancier
+
+English:
+
+soft drinks wholesaler
+international beverage trading
+soft drinks distributor
+beverage sourcing
+wholesale soft drinks
+soft drinks import export
+B2B beverage supplier
+international beverage distribution
+
+IMPORTANT:
+
+Do not keyword-stuff.
+
+Keep language natural and professional.
+
+
+==================================================
+19. PERFORMANCE
+==================================================
+
+Optimize aggressively without compromising the approved design.
+
+Target strong Core Web Vitals.
+
+Implement where applicable:
+
+- optimized image formats
+- WebP / AVIF
+- correct responsive image sizes
+- lazy loading below the fold
+- preload only critical assets
+- font optimization
+- code splitting
+- minimal unused JavaScript
+- asset compression
+- caching
+- efficient animations
+
+Avoid giant unoptimized image files.
+
+
+==================================================
+20. ANIMATION
+==================================================
+
+Reproduce the approved Claude Design animations.
+
+Prefer efficient technologies such as:
+
+CSS transitions
+Framer Motion
+
+Animations must remain subtle and premium.
+
+Examples:
+
+- section reveal
+- route-line animation
+- hover states
+- card transitions
+- header transitions
+- subtle image motion
+
+Respect:
+
+prefers-reduced-motion
+
+Do not sacrifice performance for visual effects.
+
+
+==================================================
+21. ACCESSIBILITY
+==================================================
+
+Implement WCAG-conscious design.
+
+Include:
+
+- semantic structure
+- keyboard navigation
+- visible focus states
+- form labels
+- sufficient color contrast
+- ARIA only where necessary
+- accessible navigation
+- descriptive image ALT
+- accessible language switcher
+- accessible mobile menu
+- accessible error messages
+
+
+==================================================
+22. HEADER
+==================================================
+
+Preserve the Claude Design header.
+
+It should contain:
+
+SONKO logo
+
+Navigation
+
+NL | EN
+
+Primary CTA:
+
+OFFERTE AANVRAGEN
+or
+REQUEST A QUOTE
+
+Sticky behavior should follow the design specification.
+
+
+==================================================
+23. FOOTER
+==================================================
+
+Implement the approved footer with real SONKO information.
+
+SONKO
+
+Herengracht 449A
+1017 BR Amsterdam
+The Netherlands
+
++31 6 84132872
+
+ben@sonko.nl
+
+www.sonko.nl
+
+
+Navigation
+Products
+Services
+About SONKO
+Why SONKO
+Contact
+
+Legal
+Privacy Policy
+Cookie Policy
+
+Languages
+NL
+EN
+
+
+==================================================
+24. TELEPHONE & EMAIL
+==================================================
+
+Make telephone and email addresses actionable.
+
+Phone:
+
+tel:+31684132872
+
+Email:
+
+mailto:ben@sonko.nl
+
+On mobile these should be easy to use.
+
+Track clicks as analytics events only after appropriate analytics consent.
+
+
+==================================================
+25. DEPLOYMENT
+==================================================
+
+Prepare the project for production deployment in Replit.
+
+The final intended domain is:
+
+https://www.sonko.nl
+
+Do not assume DNS access.
+
+Prepare clear instructions for:
+
+- Replit deployment
+- custom domain connection
+- www / apex configuration
+- HTTPS
+- required DNS records
+
+Do not alter live DNS without explicit instruction.
+
+
+==================================================
+26. ENVIRONMENT VARIABLES
+==================================================
+
+Create a clear `.env.example`.
+
+Do not put real secrets inside it.
+
+Potential variables:
+
+SITE_URL=https://www.sonko.nl
+CONTACT_TO_EMAIL=ben@sonko.nl
+
+EMAIL_PROVIDER_API_KEY=
+EMAIL_FROM=
+
+GA_MEASUREMENT_ID=
+
+DATABASE_URL=
+
+Any other required secret must also be documented.
+
+
+==================================================
+27. ERROR HANDLING
+==================================================
+
+Create polished:
+
+404 page
+500/error state
+form errors
+loading states
+
+Support both NL and EN.
+
+
+==================================================
+28. SECURITY
+==================================================
+
+Apply standard production security practices.
+
+At minimum:
+
+- sanitize inputs
+- validate server-side
+- rate limit form submissions
+- secure environment variables
+- no secrets in Git
+- secure headers where appropriate
+- dependency review
+- no exposed debug endpoints
+- no stack traces shown publicly
+
+
+==================================================
+29. QUALITY ASSURANCE
+==================================================
+
+Before considering the website complete, test:
+
+DESIGN
+- visual fidelity to Claude Design
+- desktop
+- tablet
+- mobile
+
+NAVIGATION
+- every link
+- every CTA
+- mobile menu
+- NL/EN switching
+
+FORMS
+- validation
+- successful submission
+- failure states
+- email delivery
+
+SEO
+- titles
+- descriptions
+- canonical
+- hreflang
+- sitemap
+- robots
+- structured data
+
+PERFORMANCE
+- image sizing
+- loading
+- console errors
+
+ACCESSIBILITY
+- keyboard
+- labels
+- focus
+- contrast
+
+SECURITY
+- secrets
+- form protection
+
+Do not claim something is working unless it has actually been tested.
+
+
+==================================================
+30. VISUAL COMPARISON
+==================================================
+
+Use the supplied Claude Design screenshots as visual references.
+
+Compare the final implementation to the source design.
+
+Fix visible deviations in:
+
+- typography
+- spacing
+- alignment
+- card sizes
+- image cropping
+- section height
+- colors
+- button dimensions
+- navigation
+- mobile layout
+
+The objective is near pixel-level fidelity where reasonably possible.
+
+
+==================================================
+31. DEVELOPMENT APPROACH
+==================================================
+
+Work in phases.
+
+PHASE 1 — AUDIT
+
+Before modifying anything:
+
+1. Inspect the Claude Design ZIP.
+2. Identify the existing framework and dependencies.
+3. Identify all pages and components.
+4. Identify existing assets.
+5. Identify fonts.
+6. Identify animations.
+7. Identify responsive behavior.
+8. Identify what can be reused directly.
+9. Identify what needs productionization.
+
+Then provide a concise implementation plan.
+
+
+PHASE 2 — DESIGN FIDELITY
+
+Recreate/retain the Claude Design exactly.
+
+Do not yet make unnecessary visual improvements.
+
+The approved design wins over your personal design preferences.
+
+
+PHASE 3 — PRODUCTION ARCHITECTURE
+
+Implement:
+
+- reusable components
+- EN/NL routing
+- forms
+- backend endpoints
+- email
+- lead persistence where used
+- consent system
+- SEO infrastructure
+
+
+PHASE 4 — OPTIMIZATION
+
+Implement:
+
+- performance
+- accessibility
+- security
+- Core Web Vitals
+- responsive QA
+
+
+PHASE 5 — DEPLOYMENT READINESS
+
+Prepare:
+
+- Replit production deployment
+- environment variables
+- custom domain instructions
+- final QA report
+
+
+==================================================
+32. IMPORTANT — DO NOT DO THIS
+==================================================
+
+Do NOT:
+
+- redesign Claude's work
+- remove pages to save time
+- switch to a generic template
+- create e-commerce functionality
+- invent statistics
+- invent customer testimonials
+- invent certifications
+- invent business addresses
+- invent KvK/VAT data
+- create fake customer logos
+- create fake beverage-brand partnerships
+- hard-code API keys
+- expose secrets
+- use lorem ipsum
+- leave broken placeholder links
+- leave English text inside Dutch pages or vice versa
+- silently disable functionality because configuration is missing
+
+
+==================================================
+33. FINAL DELIVERABLE
+==================================================
+
+At completion I expect:
+
+1. Production-ready SONKO website
+2. Faithful implementation of Claude Design
+3. Full Dutch website
+4. Full English website
+5. Responsive desktop/tablet/mobile
+6. Working NL/EN switching
+7. Working RFQ/contact form
+8. Email notifications to ben@sonko.nl
+9. SEO implementation
+10. hreflang implementation
+11. sitemap.xml
+12. robots.txt
+13. structured data
+14. cookie/GDPR implementation
+15. Analytics-ready integration
+16. performance optimization
+17. accessibility improvements
+18. secure Replit Secrets usage
+19. production deployment configuration
+20. documentation for domain connection
+21. clear list of remaining items requiring client credentials or approval
+
+
+==================================================
+FINAL RULE
+==================================================
+
+The Claude Design export is the approved design.
+
+PRESERVE IT.
+
+Your role is to turn it into a fast, robust, SEO-ready, bilingual production website — not to redesign SONKO.
+
+Start by inspecting the supplied ZIP and report:
+
+A. detected technology/framework
+B. project structure
+C. pages found
+D. reusable components found
+E. assets found
+F. missing elements
+G. proposed implementation plan
+
+Only then proceed with implementation.

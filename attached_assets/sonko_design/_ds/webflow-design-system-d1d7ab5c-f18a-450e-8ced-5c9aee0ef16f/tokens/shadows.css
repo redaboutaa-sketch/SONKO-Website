@@ -1,0 +1,36 @@
+/* ─────────────────────────────────────────────────────────────
+   Webflow Design System — Elevation tokens
+   Layered multi-stop drop-shadows are the brand's only true
+   atmospheric effect — 5-stop stacks with very low opacities.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* Level 1 — Hairline: handled by border, no shadow */
+  --wf-border-hairline: 1px solid var(--wf-hairline);
+
+  /* Level 2 — Layered Drop: featured cards needing visible lift */
+  --wf-shadow-layered:
+    0 84px 24px rgba(0,0,0,0),
+    0 54px 22px rgba(0,0,0,0.01),
+    0 30px 18px rgba(0,0,0,0.04),
+    0 13px 13px rgba(0,0,0,0.08),
+    0 3px 7px rgba(0,0,0,0.09);
+
+  /* Level 3 — Layered Drop Strong: pricing / modal-level emphasis */
+  --wf-shadow-layered-strong:
+    0 84px 24px rgba(0,0,0,0),
+    0 54px 22px rgba(0,0,0,0.02),
+    0 30px 18px rgba(0,0,0,0.05),
+    0 13px 13px rgba(0,0,0,0.10),
+    0 3px 7px rgba(0,0,0,0.12);
+
+  /* Level 4 — Heavy Modal: dialog / overlay surfaces */
+  --wf-shadow-modal:
+    0 24px 24px rgba(0,0,0,0.26),
+    0 6px 13px rgba(0,0,0,0.29);
+
+  /* semantic aliases */
+  --shadow-card: var(--wf-shadow-layered);
+  --shadow-card-strong: var(--wf-shadow-layered-strong);
+  --shadow-modal: var(--wf-shadow-modal);
+}

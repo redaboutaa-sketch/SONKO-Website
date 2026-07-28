@@ -1,0 +1,60 @@
+/* ─────────────────────────────────────────────────────────────
+   Webflow Design System — Color tokens
+   A deep near-black primary over a white canvas, broken by a
+   five-stop chromatic accent system mapped to product categories.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Brand / Primary ───────────────────────────── */
+  --wf-primary: #080808;          /* Ink Black — every primary CTA, heading, wordmark */
+  --wf-on-primary: #ffffff;
+
+  /* ── Surface ───────────────────────────────────── */
+  --wf-canvas: #ffffff;           /* default page background */
+  --wf-hairline: #d8d8d8;         /* 1px borders, dividers, input chrome */
+
+  /* ── Text / Ink scale ──────────────────────────── */
+  --wf-ink: #080808;              /* default text + headings */
+  --wf-ink-strong: #222222;       /* near-black emphasis */
+  --wf-body: #363636;             /* default paragraph */
+  --wf-body-mid: #5a5a5a;         /* secondary text, footer lines */
+  --wf-mute: #898989;             /* lower-priority text */
+  --wf-mute-soft: #ababab;        /* placeholder, fine print */
+
+  /* ── Five-stop chromatic accent system ─────────── */
+  --wf-accent-purple: #7a3dff;    /* design / build surfaces */
+  --wf-accent-pink: #ed52cb;      /* animation / interaction surfaces */
+  --wf-accent-blue: #3b89ff;      /* SEO / analytics surfaces */
+  --wf-accent-orange: #ff6b00;    /* hosting / infrastructure surfaces */
+  --wf-accent-green: #00d722;     /* ecommerce / success surfaces */
+
+  /* ── Supporting accents ────────────────────────── */
+  --wf-accent-blue-deep: #006acc; /* emphasis links */
+  --wf-accent-blue-info: #146ef5; /* info badge blue */
+  --wf-accent-yellow: #ffae13;    /* warning / collaboration */
+  --wf-accent-red: #ee1d36;       /* error / destructive */
+
+  /* ── Semantic aliases ──────────────────────────── */
+  --text-heading: var(--wf-ink);
+  --text-body: var(--wf-body);
+  --text-muted: var(--wf-mute);
+  --text-placeholder: var(--wf-mute-soft);
+  --text-on-dark: var(--wf-on-primary);
+  --text-link: var(--wf-accent-blue-deep);
+
+  --surface-page: var(--wf-canvas);
+  --surface-card: var(--wf-canvas);
+  --surface-dark: var(--wf-primary);
+  --border-default: var(--wf-hairline);
+
+  --action-primary-bg: var(--wf-primary);
+  --action-primary-fg: var(--wf-on-primary);
+  --action-secondary-bg: var(--wf-canvas);
+  --action-secondary-fg: var(--wf-ink);
+  --action-secondary-border: var(--wf-hairline);
+
+  --feedback-info: var(--wf-accent-blue-info);
+  --feedback-success: var(--wf-accent-green);
+  --feedback-warning: var(--wf-accent-yellow);
+  --feedback-error: var(--wf-accent-red);
+}
