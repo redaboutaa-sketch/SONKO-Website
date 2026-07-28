@@ -1,11 +1,31 @@
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 import logoSrc from '@assets/sonko_design/uploads/logo-1785258076515.png';
 
+// Slug translation map (same as Header)
+const SLUG_NL_TO_EN: Record<string, string> = {
+  producten: 'products', diensten: 'services', 'over-sonko': 'about',
+  'waarom-sonko': 'why-sonko', werkwijze: 'how-we-work',
+  contact: 'contact', privacy: 'privacy', cookies: 'cookies',
+};
+const SLUG_EN_TO_NL: Record<string, string> = Object.fromEntries(
+  Object.entries(SLUG_NL_TO_EN).map(([nl, en]) => [en, nl])
+);
+function translatePath(path: string, from: 'nl' | 'en', to: 'nl' | 'en'): string {
+  const slug = path.replace(/^\//, '');
+  if (!slug) return `/${to}`;
+  const map = from === 'nl' ? SLUG_NL_TO_EN : SLUG_EN_TO_NL;
+  return `/${to}/${map[slug] ?? slug}`;
+}
+
 export function Footer() {
   const locale = useLocale();
   const t = useTranslations(locale);
+  const [location] = useLocation();
+  const slugAfterLocale = location.substring(3);
+  const nlUrl = locale === 'nl' ? location : translatePath(slugAfterLocale, 'en', 'nl');
+  const enUrl = locale === 'en' ? location : translatePath(slugAfterLocale, 'nl', 'en');
   
   const navLinks = [
     { href: `/${locale}`, label: t.home },
@@ -26,7 +46,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <img src={logoSrc} alt="SONKO" className="h-8 w-auto mb-4 brightness-0 invert" />
+            <div className="inline-block bg-white rounded-sm px-2 py-1 mb-4">
+              <img src={logoSrc} alt="SONKO" className="h-7 w-auto block" />
+            </div>
             <p className="text-sm text-gray-400 mb-6">{t.footerTagline}</p>
             
             <div className="space-y-2 text-sm text-gray-400">
@@ -104,7 +126,7 @@ export function Footer() {
           
           <div className="flex items-center gap-4 text-sm">
             <Link
-              href={`/nl${window.location.pathname.substring(3)}`}
+              href={nlUrl}
               className={`${locale === 'nl' ? 'text-white font-semibold' : 'text-gray-400 hover:text-white'} transition-colors`}
               data-testid="link-footer-lang-nl"
             >
@@ -112,7 +134,7 @@ export function Footer() {
             </Link>
             <span className="text-gray-600">|</span>
             <Link
-              href={`/en${window.location.pathname.substring(3)}`}
+              href={enUrl}
               className={`${locale === 'en' ? 'text-white font-semibold' : 'text-gray-400 hover:text-white'} transition-colors`}
               data-testid="link-footer-lang-en"
             >

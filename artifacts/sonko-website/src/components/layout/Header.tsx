@@ -57,7 +57,7 @@ export function Header() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href={`/${locale}`} className="flex-shrink-0" data-testid="link-logo">
-            <img src={logoSrc} alt="SONKO" className="h-8 w-auto" />
+            <img src={logoSrc} alt="SONKO" className="h-12 w-auto" />
           </Link>
           
           {/* Desktop Navigation */}
