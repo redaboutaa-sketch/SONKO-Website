@@ -1,0 +1,1315 @@
+Act as a Senior Technical SEO Engineer, International SEO Specialist and Senior Web Developer.
+
+The production domain for the SONKO website will be:
+
+https://sonko.nl
+
+The website is already designed and implemented.
+
+Your task is NOT to redesign it.
+
+Your task is to audit and implement a complete production-grade technical SEO architecture for SONKO before the website goes live.
+
+==================================================
+BUSINESS CONTEXT
+==================================================
+
+Company:
+
+SONKO
+
+Website:
+
+https://sonko.nl
+
+Business:
+
+International B2B sourcing, trading and distribution of A-brand soft drinks and mineral waters.
+
+Primary market:
+
+The Netherlands
+
+Secondary/international audience:
+
+English-speaking B2B customers in Europe and internationally.
+
+Languages:
+
+Dutch — NL
+English — EN
+
+Primary conversion:
+
+Request a Quote / Offerte aanvragen
+
+
+==================================================
+1. FIRST — SEO AUDIT
+==================================================
+
+Before changing code, audit the current implementation.
+
+Report the current state of:
+
+- URL architecture
+- metadata
+- title tags
+- meta descriptions
+- canonical URLs
+- hreflang
+- HTML lang attributes
+- robots.txt
+- XML sitemap
+- indexing directives
+- heading structure
+- internal links
+- image ALT attributes
+- Open Graph
+- Twitter/X cards
+- structured data / JSON-LD
+- 404 behavior
+- redirects
+- HTTP status codes
+- trailing slash consistency
+- www/non-www behavior
+- HTTP/HTTPS behavior
+- duplicate URLs
+- Core Web Vitals risks
+- JavaScript rendering/indexability
+- navigation crawlability
+
+Then implement the improvements below.
+
+Do not modify the approved Claude Design unless required for accessibility or SEO functionality.
+
+
+==================================================
+2. OFFICIAL DOMAIN
+==================================================
+
+Use exactly:
+
+https://sonko.nl
+
+as the canonical production hostname.
+
+Do NOT mix:
+
+https://www.sonko.nl
+and
+https://sonko.nl
+
+Choose:
+
+https://sonko.nl
+
+as the single canonical host.
+
+Configure redirects so that:
+
+http://sonko.nl/*
+→ https://sonko.nl/*
+
+http://www.sonko.nl/*
+→ https://sonko.nl/*
+
+https://www.sonko.nl/*
+→ https://sonko.nl/*
+
+Use permanent redirects appropriate for production.
+
+Preserve the complete path during redirects.
+
+Example:
+
+https://www.sonko.nl/en/products
+
+must redirect to:
+
+https://sonko.nl/en/products
+
+NOT to the homepage.
+
+
+==================================================
+3. LANGUAGE URL ARCHITECTURE
+==================================================
+
+Use separate crawlable URLs for Dutch and English.
+
+Recommended structure:
+
+DUTCH
+
+https://sonko.nl/nl/
+https://sonko.nl/nl/producten
+https://sonko.nl/nl/diensten
+https://sonko.nl/nl/over-sonko
+https://sonko.nl/nl/waarom-sonko
+https://sonko.nl/nl/werkwijze
+https://sonko.nl/nl/contact
+
+
+ENGLISH
+
+https://sonko.nl/en/
+https://sonko.nl/en/products
+https://sonko.nl/en/services
+https://sonko.nl/en/about
+https://sonko.nl/en/why-sonko
+https://sonko.nl/en/how-we-work
+https://sonko.nl/en/contact
+
+
+Dutch is the primary market language.
+
+
+==================================================
+4. ROOT DOMAIN
+==================================================
+
+Configure:
+
+https://sonko.nl/
+
+to permanently redirect to:
+
+https://sonko.nl/nl/
+
+Do not create another duplicated homepage at `/`.
+
+Do not serve different language content at the exact same URL based only on browser language.
+
+Users must always be able to manually switch between NL and EN.
+
+
+==================================================
+5. HTML LANGUAGE
+==================================================
+
+Set the correct HTML language for every page.
+
+Dutch:
+
+<html lang="nl">
+
+English:
+
+<html lang="en">
+
+Ensure this changes dynamically according to the route.
+
+
+==================================================
+6. HREFLANG
+==================================================
+
+Implement reciprocal hreflang annotations for every NL/EN equivalent page.
+
+Example for Products:
+
+<link
+  rel="alternate"
+  hreflang="nl-NL"
+  href="https://sonko.nl/nl/producten"
+/>
+
+<link
+  rel="alternate"
+  hreflang="en"
+  href="https://sonko.nl/en/products"
+/>
+
+<link
+  rel="alternate"
+  hreflang="x-default"
+  href="https://sonko.nl/nl/producten"
+/>
+
+The Dutch page must reference:
+
+Dutch
+English
+x-default
+
+The English page must contain the SAME cluster.
+
+Each page must also reference itself within the hreflang cluster.
+
+Create correct equivalent mappings for ALL translated pages.
+
+Do NOT do this:
+
+/nl/producten
+→ /en/
+
+Language switching must preserve page equivalence:
+
+/nl/producten
+⇄
+/en/products
+
+/nl/diensten
+⇄
+/en/services
+
+etc.
+
+
+==================================================
+7. CANONICAL TAGS
+==================================================
+
+Every indexable page must contain one self-referencing canonical.
+
+Examples:
+
+Dutch:
+
+<link
+ rel="canonical"
+ href="https://sonko.nl/nl/producten"
+/>
+
+English:
+
+<link
+ rel="canonical"
+ href="https://sonko.nl/en/products"
+/>
+
+IMPORTANT:
+
+Do NOT canonicalize the English page to the Dutch page.
+
+Each language version is independently canonical.
+
+Canonical URLs must use:
+
+HTTPS
++
+non-www
++
+correct final URL format.
+
+
+==================================================
+8. URL CONSISTENCY
+==================================================
+
+Create one URL normalization policy.
+
+Prevent duplicates caused by:
+
+- www
+- HTTP
+- query parameters
+- duplicated trailing slash variants
+- uppercase URLs
+- obsolete paths
+
+Ensure internal links always point directly to canonical URLs instead of relying on redirects.
+
+Avoid redirect chains.
+
+
+==================================================
+9. ROBOTS.TXT
+==================================================
+
+Create:
+
+https://sonko.nl/robots.txt
+
+Use a simple production-safe configuration such as:
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sonko.nl/sitemap.xml
+
+
+Do NOT accidentally block:
+
+/
+ /nl/
+ /en/
+CSS
+JavaScript
+images
+public assets
+
+Do NOT use robots.txt to solve duplicate-content problems.
+
+Do not include staging/private/internal routes in the indexable site.
+
+
+==================================================
+10. XML SITEMAP
+==================================================
+
+Generate:
+
+https://sonko.nl/sitemap.xml
+
+The sitemap must be generated from the real production routes.
+
+Include ONLY URLs that are:
+
+- canonical
+- publicly accessible
+- indexable
+- HTTP 200
+- useful for search engines
+
+
+Expected URLs include:
+
+https://sonko.nl/nl/
+https://sonko.nl/nl/producten
+https://sonko.nl/nl/diensten
+https://sonko.nl/nl/over-sonko
+https://sonko.nl/nl/waarom-sonko
+https://sonko.nl/nl/werkwijze
+https://sonko.nl/nl/contact
+
+https://sonko.nl/en/
+https://sonko.nl/en/products
+https://sonko.nl/en/services
+https://sonko.nl/en/about
+https://sonko.nl/en/why-sonko
+https://sonko.nl/en/how-we-work
+https://sonko.nl/en/contact
+
+Also include legitimate legal pages if indexable.
+
+Do NOT include:
+
+- redirects
+- 404 pages
+- API endpoints
+- admin URLs
+- internal application routes
+- query parameter URLs
+- search result pages
+- test pages
+- preview URLs
+- Replit development URLs
+
+
+Use absolute HTTPS URLs.
+
+If lastmod is used, it must reflect a meaningful real content modification date rather than a fake timestamp generated on every request.
+
+
+==================================================
+11. SITEMAP + ROBOTS INTEGRATION
+==================================================
+
+robots.txt must contain:
+
+Sitemap: https://sonko.nl/sitemap.xml
+
+Ensure:
+
+https://sonko.nl/robots.txt
+
+and
+
+https://sonko.nl/sitemap.xml
+
+return HTTP 200 in production.
+
+
+==================================================
+12. PAGE TITLE STRATEGY
+==================================================
+
+Create UNIQUE SEO titles for every page.
+
+Avoid titles that are identical across the entire site.
+
+Keep SONKO at the end where appropriate.
+
+Suggested Dutch metadata:
+
+
+HOME
+
+Title:
+A-merk Frisdrank Groothandel & Internationale Handel | SONKO
+
+Description:
+SONKO is uw internationale partner voor de inkoop, handel en distributie van A-merk frisdranken, energiedranken en mineraalwater.
+
+
+PRODUCTEN
+
+Title:
+A-merk Frisdranken & Mineraalwater Groothandel | SONKO
+
+Description:
+Ontdek het assortiment A-merk frisdranken, energiedranken en mineraalwaters van SONKO voor groothandels, importeurs en distributeurs.
+
+
+DIENSTEN
+
+Title:
+Frisdrank Import, Export & Internationale Distributie | SONKO
+
+Description:
+SONKO verzorgt internationale sourcing, palletleveringen, complete vrachtwagens, containers en import- en exportleveringen.
+
+
+OVER SONKO
+
+Title:
+Over SONKO | Internationale Handel & Logistiek
+
+Description:
+Leer meer over SONKO en onze expertise in internationale frisdrankhandel, sourcing, transport en logistiek.
+
+
+WAAROM SONKO
+
+Title:
+Waarom SONKO | Uw Internationale Drankenpartner
+
+Description:
+Internationaal netwerk, logistieke expertise, snelle communicatie en competitieve voorwaarden voor professionele afnemers.
+
+
+WERKWIJZE
+
+Title:
+Onze Werkwijze | Internationale Beverage Sourcing | SONKO
+
+Description:
+Van aanvraag en sourcing tot offerte, transport en levering: ontdek hoe SONKO internationale drankleveringen organiseert.
+
+
+CONTACT
+
+Title:
+Offerte Aanvragen | A-merk Frisdrank Groothandel | SONKO
+
+Description:
+Vraag een offerte aan bij SONKO voor A-merk frisdranken, energiedranken en mineraalwater in pallets, vrachtwagens of containers.
+
+
+==================================================
+13. ENGLISH PAGE TITLES
+==================================================
+
+Suggested:
+
+
+HOME
+
+International Soft Drinks Wholesaler & Trading Partner | SONKO
+
+
+PRODUCTS
+
+Wholesale Soft Drinks & Mineral Water | SONKO
+
+
+SERVICES
+
+Soft Drinks Import, Export & Distribution | SONKO
+
+
+ABOUT
+
+About SONKO | International Beverage Trading & Logistics
+
+
+WHY SONKO
+
+Why SONKO | International Beverage Supply Partner
+
+
+HOW WE WORK
+
+International Beverage Sourcing Process | SONKO
+
+
+CONTACT
+
+Request a Quote | Wholesale Soft Drinks | SONKO
+
+
+Write natural corresponding English meta descriptions.
+
+Do NOT keyword-stuff.
+
+
+==================================================
+14. KEYWORD THEMES
+==================================================
+
+Optimize content naturally around relevant commercial themes.
+
+DUTCH:
+
+A-merk frisdranken groothandel
+frisdrank groothandel Nederland
+frisdrank leverancier
+soft drinks groothandel
+frisdrank import export
+internationale frisdrankhandel
+drankendistributie
+frisdrank export
+pallet frisdrank
+groothandel energiedrank
+A-merk dranken leverancier
+internationale drankendistributie
+
+
+ENGLISH:
+
+soft drinks wholesaler
+beverage wholesaler Netherlands
+international soft drinks supplier
+wholesale beverages
+soft drinks distributor
+beverage sourcing
+international beverage trading
+soft drinks import export
+B2B beverage supplier
+wholesale energy drinks
+international beverage distribution
+
+
+IMPORTANT:
+
+Optimize semantically.
+
+Do NOT artificially repeat keywords.
+
+Content must remain natural, professional and B2B-focused.
+
+
+==================================================
+15. HEADING STRUCTURE
+==================================================
+
+Audit every page.
+
+Each page should have ONE clear primary H1.
+
+Then maintain logical hierarchy:
+
+H1
+→ H2
+→ H3
+
+Do not choose heading tags for visual styling alone.
+
+Examples:
+
+H1:
+Uw internationale partner in A-merk soft drinks
+
+H2:
+Ons assortiment
+
+H2:
+Wat wij doen
+
+H2:
+Waarom SONKO
+
+etc.
+
+Do not have multiple unrelated H1 elements.
+
+
+==================================================
+16. CONTENT INDEXABILITY
+==================================================
+
+Important SEO content must exist as actual HTML text.
+
+Do NOT render important headlines and body text only:
+
+- inside images
+- inside Canvas
+- inside inaccessible animations
+- after user interaction only
+
+Google and users must be able to access the main page content normally.
+
+Ensure server-side or crawlable rendered HTML where compatible with the current framework.
+
+
+==================================================
+17. INTERNAL LINKING
+==================================================
+
+Create strong contextual internal linking.
+
+Examples:
+
+Homepage assortment section
+→ Products
+
+Homepage logistics section
+→ Services
+
+Why SONKO
+→ Contact / Request Quote
+
+Products
+→ Contact
+
+Services
+→ Request Quote
+
+How We Work
+→ Contact
+
+
+Use descriptive anchor text.
+
+Avoid excessive generic:
+
+"click here"
+
+
+==================================================
+18. IMAGE SEO
+==================================================
+
+Audit every image.
+
+Implement:
+
+- descriptive filenames where practical
+- ALT text
+- width and height attributes
+- responsive images
+- modern compressed formats
+- lazy loading below the fold
+
+Examples of ALT text:
+
+Dutch:
+
+"Pallets met A-merk frisdranken voor internationale groothandel"
+
+"Frisdrank pallets klaar voor internationale distributie"
+
+"Internationale logistiek voor frisdrankleveringen"
+
+English:
+
+"Wholesale soft drink pallets ready for international distribution"
+
+"International beverage logistics and pallet distribution"
+
+
+Do NOT keyword-stuff ALT attributes.
+
+Decorative images should use:
+
+alt=""
+
+
+==================================================
+19. OPEN GRAPH
+==================================================
+
+Create correct Open Graph metadata.
+
+At minimum:
+
+og:title
+og:description
+og:url
+og:type
+og:image
+og:site_name
+
+Example:
+
+og:site_name = SONKO
+
+Use the canonical URL of the current page for:
+
+og:url
+
+Create a dedicated high-quality SONKO social sharing image.
+
+Recommended aspect ratio:
+
+1200 × 630
+
+Do not rely on a random page photograph.
+
+
+==================================================
+20. SOCIAL METADATA
+==================================================
+
+Add appropriate Twitter/X card metadata where applicable.
+
+Example:
+
+twitter:card = summary_large_image
+
+Ensure title, description and image match the page.
+
+
+==================================================
+21. STRUCTURED DATA / JSON-LD
+==================================================
+
+Implement valid Schema.org structured data.
+
+Use only REAL verified SONKO data.
+
+Create Organization schema.
+
+Example:
+
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SONKO",
+  "url": "https://sonko.nl",
+  "logo": "https://sonko.nl/[REAL-LOGO-PATH]",
+  "email": "ben@sonko.nl",
+  "telephone": "+31684132872",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Herengracht 449A",
+    "postalCode": "1017 BR",
+    "addressLocality": "Amsterdam",
+    "addressCountry": "NL"
+  }
+}
+
+Use the actual production logo URL.
+
+
+Also consider:
+
+WebSite
+
+BreadcrumbList
+
+on appropriate pages.
+
+
+DO NOT add fake:
+
+AggregateRating
+Review
+Customer reviews
+Employee counts
+Revenue
+Founding date
+Certifications
+Awards
+Social networks
+Partner brands
+
+unless verified information is later provided.
+
+
+==================================================
+22. BREADCRUMBS
+==================================================
+
+For inner pages, implement semantic breadcrumbs where this fits the approved design or invisibly through structured data if necessary.
+
+Example:
+
+Home
+>
+Products
+
+and:
+
+Home
+>
+Services
+
+
+Add BreadcrumbList structured data using the canonical URLs.
+
+
+==================================================
+23. BRAND REFERENCES
+==================================================
+
+SONKO may mention brands such as:
+
+Coca-Cola
+Fanta
+Sprite
+Pepsi
+7UP
+Lipton Ice Tea
+Schweppes
+Red Bull
+Monster Energy
+Spa
+Evian
+
+These references describe the assortment.
+
+Do NOT implement structured data that suggests SONKO owns or is officially partnered with these brands unless verified.
+
+Do not include misleading:
+
+sameAs
+brand partnership
+authorized distributor
+
+claims.
+
+
+==================================================
+24. PRODUCT PAGE SEO
+==================================================
+
+The Products page is a B2B assortment page.
+
+It is NOT an e-commerce product catalogue.
+
+Do not add:
+
+Offer
+price
+availability schema
+shopping structured data
+
+unless actual commercial product pages and verifiable data are later implemented.
+
+Optimize the page for B2B sourcing instead.
+
+
+==================================================
+25. CONTACT PAGE SEO
+==================================================
+
+Ensure SONKO's real NAP information is present consistently:
+
+SONKO
+Herengracht 449A
+1017 BR Amsterdam
+The Netherlands
+
++31 6 84132872
+
+ben@sonko.nl
+
+
+Phone must use:
+
+href="tel:+31684132872"
+
+Email:
+
+href="mailto:ben@sonko.nl"
+
+
+==================================================
+26. 404 PAGE
+==================================================
+
+Create a proper 404 page.
+
+The HTTP response MUST actually return:
+
+404
+
+not HTTP 200.
+
+Include navigation back to:
+
+Dutch homepage
+English homepage
+
+Maintain SONKO visual design.
+
+
+==================================================
+27. REDIRECTS
+==================================================
+
+Audit for obsolete routes from development.
+
+Remove or permanently redirect old paths where relevant.
+
+Never leave important previously used production URLs returning broken pages if an equivalent new URL exists.
+
+Avoid:
+
+redirect chains
+redirect loops
+soft 404s.
+
+
+==================================================
+28. NOINDEX RULES
+==================================================
+
+Public commercial pages:
+
+index, follow
+
+Do not accidentally place:
+
+noindex
+nofollow
+
+on production pages.
+
+Use noindex only for routes that genuinely should not appear in search, such as internal/private/test areas if they exist.
+
+
+==================================================
+29. REPLIT URLs
+==================================================
+
+CRITICAL:
+
+The final SEO metadata must never expose the temporary Replit hostname as canonical.
+
+No production:
+
+canonical
+hreflang
+sitemap
+structured-data URL
+Open Graph URL
+
+should contain:
+
+.replit.app
+.repl.co
+localhost
+development URLs
+
+Production SEO must always use:
+
+https://sonko.nl
+
+
+==================================================
+30. JAVASCRIPT SEO
+==================================================
+
+Ensure navigation links are real crawlable links.
+
+Prefer:
+
+<a href="...">
+
+or framework-native equivalent generating crawlable links.
+
+Do not make primary navigation depend only on JavaScript click handlers.
+
+Important content must remain discoverable.
+
+
+==================================================
+31. PERFORMANCE / CORE WEB VITALS
+==================================================
+
+Audit:
+
+LCP
+INP
+CLS
+
+Optimize without degrading the Claude Design.
+
+Pay particular attention to:
+
+hero images
+large product photography
+fonts
+animation libraries
+layout shifts
+
+Implement:
+
+responsive image sizes
+WebP / AVIF where appropriate
+image dimension reservation
+font optimization
+lazy loading below fold
+critical resource prioritization
+minimal unnecessary JavaScript
+
+Do NOT lazy-load the main LCP hero image if doing so degrades loading performance.
+
+
+==================================================
+32. CRAWLABLE LANGUAGE SWITCH
+==================================================
+
+The language selector must use actual URLs.
+
+Example:
+
+NL:
+<a href="/nl/producten">
+
+EN:
+<a href="/en/products">
+
+Do not implement language switching exclusively through localStorage or client-side state.
+
+You may store preference for user experience, but the language pages themselves must have independent URLs.
+
+
+==================================================
+33. SITEMAP HREFLANG
+==================================================
+
+Since hreflang is being implemented directly in HTML, keep the sitemap architecture simple.
+
+Do not unnecessarily duplicate a second complex hreflang system inside the sitemap unless there is a concrete technical reason.
+
+Use one reliable source of truth and validate it thoroughly.
+
+
+==================================================
+34. SEARCH CONSOLE PREPARATION
+==================================================
+
+Prepare SONKO for Google Search Console.
+
+Do NOT invent a verification token.
+
+Document where to insert the verification value when supplied.
+
+After domain connection we will verify:
+
+sonko.nl
+
+Prefer a Domain Property where possible.
+
+
+Prepare instructions for submitting:
+
+https://sonko.nl/sitemap.xml
+
+
+==================================================
+35. BING
+==================================================
+
+Keep the technical implementation compatible with Bing Webmaster Tools as well.
+
+Do not add verification tags unless credentials are supplied.
+
+
+==================================================
+36. SEO ENVIRONMENT CONFIGURATION
+==================================================
+
+Centralize:
+
+SITE_URL=https://sonko.nl
+
+Do not repeat domain strings inconsistently throughout the codebase.
+
+All SEO URL builders must derive from the official SITE_URL.
+
+Ensure production build uses:
+
+https://sonko.nl
+
+
+==================================================
+37. PRIVACY PAGES
+==================================================
+
+Implement existing:
+
+Privacy Policy
+Cookie Policy
+
+Use correct:
+
+title
+description
+canonical
+
+Do not automatically noindex legitimate legal pages unless there is a deliberate SEO reason.
+
+
+==================================================
+38. ANALYTICS
+==================================================
+
+Prepare Google Analytics 4 integration separately from SEO.
+
+Do not use analytics availability as a requirement for indexing.
+
+Analytics should respect the cookie consent implementation.
+
+Track useful business conversions such as:
+
+rfq_submit
+contact_submit
+phone_click
+email_click
+
+
+==================================================
+39. SEO VALIDATION
+==================================================
+
+After implementation run a full technical SEO QA.
+
+For EVERY indexable page verify:
+
+[ ] HTTP 200
+[ ] correct language
+[ ] unique title
+[ ] meta description
+[ ] one logical H1
+[ ] self canonical
+[ ] reciprocal hreflang
+[ ] x-default
+[ ] indexable
+[ ] crawlable
+[ ] included in sitemap
+[ ] valid internal links
+[ ] valid image ALT strategy
+[ ] Open Graph
+[ ] structured data where appropriate
+
+
+==================================================
+40. CHECK THESE URLs MANUALLY
+==================================================
+
+Test:
+
+https://sonko.nl/robots.txt
+
+https://sonko.nl/sitemap.xml
+
+https://sonko.nl/nl/
+
+https://sonko.nl/en/
+
+https://sonko.nl/nl/producten
+
+https://sonko.nl/en/products
+
+https://sonko.nl/nl/contact
+
+https://sonko.nl/en/contact
+
+
+Also test:
+
+http://sonko.nl
+
+https://www.sonko.nl
+
+and confirm they resolve to the selected canonical HTTPS non-www domain.
+
+
+==================================================
+41. GENERATE SEO REPORT
+==================================================
+
+At completion create:
+
+/docs/SEO_IMPLEMENTATION.md
+
+Document:
+
+1. canonical domain
+2. URL architecture
+3. redirects
+4. title strategy
+5. hreflang implementation
+6. sitemap
+7. robots.txt
+8. structured data
+9. Open Graph
+10. Search Console instructions
+11. remaining actions after DNS/domain connection
+
+
+Also create:
+
+/docs/SEO_QA_CHECKLIST.md
+
+
+==================================================
+42. DO NOT DO
+==================================================
+
+Do NOT:
+
+- keyword stuff
+- create hidden SEO text
+- generate fake location pages
+- generate dozens of thin landing pages
+- create fake testimonials
+- add fake reviews/rating schema
+- create fake business statistics
+- duplicate English/Dutch content on the same URL
+- canonicalize EN to NL
+- block production pages in robots.txt
+- use robots.txt as canonicalization
+- leave Replit URLs in production metadata
+- submit non-canonical URLs to sitemap
+- generate hundreds of artificial SEO pages
+- sacrifice UX/design for SEO
+
+
+==================================================
+FINAL DELIVERABLE
+==================================================
+
+I expect a production-ready technical SEO implementation for:
+
+https://sonko.nl
+
+with:
+
+✓ HTTPS canonical domain
+✓ non-www normalization
+✓ NL/EN SEO architecture
+✓ hreflang
+✓ self-referencing canonicals
+✓ robots.txt
+✓ sitemap.xml
+✓ unique page metadata
+✓ optimized headings
+✓ internal links
+✓ image SEO
+✓ Organization JSON-LD
+✓ WebSite JSON-LD
+✓ BreadcrumbList
+✓ Open Graph
+✓ correct 404
+✓ clean redirects
+✓ no Replit development URLs in metadata
+✓ Search Console readiness
+✓ SEO QA report
+
+
+Before modifying the project:
+
+1. audit what is already implemented,
+2. identify what is missing or incorrect,
+3. present the proposed changes,
+4. then implement them.
+
+Do not redesign the website.
+Do not change the approved Claude Design.
