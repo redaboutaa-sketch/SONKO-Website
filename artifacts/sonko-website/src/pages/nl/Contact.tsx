@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 import { SEO } from '@/components/seo/SEO';
+import { trackEvent } from '@/lib/analytics';
 import { useSubmitRfq } from '@workspace/api-client-react';
 import { Link } from 'wouter';
 import warehouseImg from '@assets/sonko_images/warehouse.jpg';
@@ -102,6 +103,7 @@ export default function ContactNL() {
       {
         onSuccess: () => {
           setSent(true);
+          trackEvent('rfq_submit', { language: 'nl' });
           window.scrollTo({ top: 0, behavior: 'smooth' });
         },
         onError: () => {
@@ -121,8 +123,8 @@ export default function ContactNL() {
   return (
     <>
       <SEO
-        title="Contact & Offerte"
-        description="Vraag een offerte aan of neem contact op met ons handelsteam. Wij reageren binnen 24 uur."
+        title="Offerte Aanvragen | A-merk Frisdrank Groothandel | SONKO"
+        description="Vraag een offerte aan bij SONKO voor A-merk frisdranken, energiedranken en mineraalwater in pallets, vrachtwagens of containers."
         locale={locale}
       />
 
@@ -502,6 +504,7 @@ export default function ContactNL() {
               </p>
               <a
                 href="tel:+31684132872"
+                onClick={() => trackEvent('phone_click')}
                 style={{
                   display: 'block',
                   fontWeight: 500,
@@ -518,6 +521,7 @@ export default function ContactNL() {
               </a>
               <a
                 href="mailto:ben@sonko.nl"
+                onClick={() => trackEvent('email_click')}
                 style={{
                   display: 'block',
                   fontWeight: 500,

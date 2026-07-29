@@ -19,8 +19,8 @@ export default function WhySonkoEN() {
   return (
     <>
       <SEO
-        title="Why SONKO"
-        description="SONKO combines international network with logistics expertise and personal service. This makes us the ideal trading partner."
+        title="Why SONKO | International Beverage Supply Partner"
+        description="International network, logistics expertise, fast communication and competitive terms for professional buyers worldwide."
         locale={locale}
       />
 

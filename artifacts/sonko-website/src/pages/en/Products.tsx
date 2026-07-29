@@ -98,8 +98,8 @@ export default function ProductsEN() {
   return (
     <>
       <SEO
-        title="Products"
-        description="SONKO trades internationally in A-brand soft drinks and mineral water. Our assortment includes the most requested brands for wholesale and distribution."
+        title="Wholesale Soft Drinks & Mineral Water | SONKO"
+        description="Explore SONKO's assortment of A-brand soft drinks, energy drinks and mineral water for wholesalers, importers and distributors."
         locale={locale}
       />
 

@@ -35,8 +35,8 @@ export default function ServicesEN() {
   return (
     <>
       <SEO
-        title="Services"
-        description="SONKO offers a complete package of trading services for professional parties — from full truckloads to custom orders."
+        title="Soft Drinks Import, Export & Distribution | SONKO"
+        description="SONKO provides international sourcing, pallet delivery, full truckloads, sea containers and complete import & export logistics."
         locale={locale}
       />
 

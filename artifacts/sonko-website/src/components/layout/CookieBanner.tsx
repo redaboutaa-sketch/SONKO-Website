@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
+import { initGA } from '@/lib/analytics';
 
 export function CookieBanner() {
   const locale = useLocale();
@@ -17,6 +18,7 @@ export function CookieBanner() {
   const handleAccept = () => {
     localStorage.setItem('sonko-cookie-consent', 'all');
     setVisible(false);
+    initGA();
   };
 
   const handleDecline = () => {

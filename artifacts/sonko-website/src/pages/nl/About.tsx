@@ -44,8 +44,8 @@ export default function AboutNL() {
   return (
     <>
       <SEO
-        title="Over SONKO"
-        description="SONKO is een internationale groothandel in A-merk soft drinks, gevestigd in Amsterdam. Wij bedienen professionele partijen wereldwijd."
+        title="Over SONKO | Internationale Handel & Logistiek"
+        description="Leer meer over SONKO en onze expertise in internationale frisdrankhandel, sourcing, transport en logistiek."
         locale={locale}
       />
 

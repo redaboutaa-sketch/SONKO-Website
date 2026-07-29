@@ -24,8 +24,8 @@ export default function HowWeWorkNL() {
   return (
     <>
       <SEO
-        title="Werkwijze"
-        description="Van aanvraag tot levering — transparant, efficiënt en betrouwbaar. Ontdek hoe SONKO werkt."
+        title="Onze Werkwijze | Internationale Beverage Sourcing | SONKO"
+        description="Van aanvraag en sourcing tot offerte, transport en levering: ontdek hoe SONKO internationale drankleveringen organiseert."
         locale={locale}
       />
 

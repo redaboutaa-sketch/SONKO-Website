@@ -9,8 +9,8 @@ export default function PrivacyEN() {
   return (
     <>
       <SEO
-        title="Privacy Policy"
-        description="SONKO respects your privacy and acts in accordance with GDPR."
+        title="Privacy Policy | SONKO"
+        description="SONKO respects your privacy and processes personal data in accordance with GDPR."
         locale={locale}
       />
       

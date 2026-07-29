@@ -1,0 +1,22 @@
+{
+  "name": "SONKO",
+  "short_name": "SONKO",
+  "description": "Your International Soft Drinks Partner",
+  "start_url": "/nl/",
+  "display": "standalone",
+  "theme_color": "#DE131E",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

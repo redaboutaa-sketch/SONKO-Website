@@ -19,8 +19,8 @@ export default function HomeNL() {
   return (
     <>
       <SEO
-        title="Uw internationale partner in A-merk soft drinks"
-        description="SONKO levert A-merk soft drinks aan professionele partijen wereldwijd. Van volle vrachtwagens tot zeecontainers — betrouwbare bevoorrading met scherpe groothandelsprijzen."
+        title="A-merk Frisdrank Groothandel & Internationale Handel | SONKO"
+        description="SONKO is uw internationale partner voor de inkoop, handel en distributie van A-merk frisdranken, energiedranken en mineraalwater."
         locale={locale}
       />
 

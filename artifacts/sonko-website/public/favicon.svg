@@ -1,3 +1,8 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- SONKO favicon: red oval ring with "S" letter mark -->
+  <rect width="48" height="48" rx="8" fill="#ffffff"/>
+  <!-- Red oval ring -->
+  <ellipse cx="24" cy="24" rx="20" ry="14" fill="none" stroke="#DE131E" stroke-width="3"/>
+  <!-- S lettermark -->
+  <text x="24" y="30" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#DE131E" text-anchor="middle">S</text>
 </svg>

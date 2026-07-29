@@ -44,8 +44,8 @@ export default function AboutEN() {
   return (
     <>
       <SEO
-        title="About SONKO"
-        description="SONKO is an international wholesaler in A-brand soft drinks, based in Amsterdam. We serve professional parties worldwide."
+        title="About SONKO | International Beverage Trading & Logistics"
+        description="Learn about SONKO and our expertise in international beverage trading, sourcing, transport and logistics from Amsterdam."
         locale={locale}
       />
 

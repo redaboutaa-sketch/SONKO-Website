@@ -9,8 +9,8 @@ export default function PrivacyNL() {
   return (
     <>
       <SEO
-        title="Privacyverklaring"
-        description="SONKO respecteert uw privacy en handelt in overeenstemming met de AVG."
+        title="Privacyverklaring | SONKO"
+        description="SONKO respecteert uw privacy en verwerkt persoonsgegevens conform de AVG/GDPR."
         locale={locale}
       />
       

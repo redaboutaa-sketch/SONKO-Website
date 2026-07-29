@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Route, Switch, Router as WouterRouter, Redirect, useLocation } from 'wouter';
+import { initGAFromConsent, trackPageView } from '@/lib/analytics';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CookieBanner } from '@/components/layout/CookieBanner';
@@ -76,6 +77,20 @@ function RevealObserver() {
   return null;
 }
 
+function GAObserver() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    initGAFromConsent();
+  }, []);
+
+  useEffect(() => {
+    trackPageView(location);
+  }, [location]);
+
+  return null;
+}
+
 function RootRedirect() {
   return <Redirect to="/nl" />;
 }
@@ -84,6 +99,7 @@ function Router() {
   return (
     <>
       <RevealObserver />
+      <GAObserver />
       <Header />
       <main>
         <Switch>

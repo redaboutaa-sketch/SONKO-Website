@@ -98,8 +98,8 @@ export default function ProductsNL() {
   return (
     <>
       <SEO
-        title="Producten"
-        description="SONKO handelt internationaal in A-merk soft drinks en mineraalwater. Ons assortiment omvat de meest gevraagde merken voor groothandel en distributie."
+        title="A-merk Frisdranken & Mineraalwater Groothandel | SONKO"
+        description="Ontdek het assortiment A-merk frisdranken, energiedranken en mineraalwaters van SONKO voor groothandels, importeurs en distributeurs."
         locale={locale}
       />
 

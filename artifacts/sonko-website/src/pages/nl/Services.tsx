@@ -35,8 +35,8 @@ export default function ServicesNL() {
   return (
     <>
       <SEO
-        title="Diensten"
-        description="SONKO biedt een volledig pakket aan handelsdiensten voor professionele partijen — van complete vrachtwagens tot maatwerkbestellingen."
+        title="Frisdrank Import, Export & Internationale Distributie | SONKO"
+        description="SONKO verzorgt internationale sourcing, palletleveringen, complete vrachtwagens, containers en import- en exportleveringen."
         locale={locale}
       />
 

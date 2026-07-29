@@ -9,8 +9,8 @@ export default function CookiesEN() {
   return (
     <>
       <SEO
-        title="Cookie Policy"
-        description="SONKO uses cookies to ensure the functionality of this website."
+        title="Cookie Policy | SONKO"
+        description="Read SONKO's cookie policy and how we use cookies on our website."
         locale={locale}
       />
       

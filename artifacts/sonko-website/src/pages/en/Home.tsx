@@ -19,8 +19,8 @@ export default function HomeEN() {
   return (
     <>
       <SEO
-        title="Your international partner in A-brand soft drinks"
-        description="SONKO supplies A-brand soft drinks to professional parties worldwide. From full truckloads to sea containers — reliable supply with competitive wholesale prices."
+        title="International Soft Drinks Wholesaler & Trading Partner | SONKO"
+        description="SONKO is your international trading partner for A-brand soft drinks, energy drinks and mineral water. Reliable wholesale supply worldwide."
         locale={locale}
       />
 

@@ -1,0 +1,440 @@
+==================================================
+FAVICON, SITE IDENTITY & GOOGLE SEARCH BRANDING
+==================================================
+
+CRITICAL REQUIREMENT:
+
+When SONKO appears in Google Search, browser tabs, bookmarks, mobile shortcuts or other search surfaces, the website must use SONKO branding.
+
+NO REPLIT favicon, Replit logo or Replit branding must remain anywhere in the production website.
+
+Production domain:
+
+https://sonko.nl
+
+
+==================================================
+1. REMOVE ALL REPLIT BRANDING
+==================================================
+
+Audit the entire project for:
+
+- Replit favicon
+- default favicon
+- Replit logo
+- Replit manifest icons
+- starter template icons
+- default framework icons
+- replit.svg
+- favicon.ico inherited from the template
+- apple-touch-icon inherited from Replit
+- PWA icons inherited from Replit
+- Open Graph images referencing Replit
+- metadata referencing Replit
+- "Made with Replit" branding if present
+
+Remove or replace all such assets.
+
+Search the complete codebase and public/static directories.
+
+Do NOT leave unused Replit favicon files that could accidentally be served.
+
+
+==================================================
+2. USE THE REAL SONKO LOGO
+==================================================
+
+Use the supplied official SONKO logo as the source for the favicon.
+
+Do NOT use the complete horizontal SONKO wordmark directly if it becomes unreadable at small sizes.
+
+Create a favicon-specific version derived from the SONKO visual identity.
+
+It must remain:
+
+- clearly recognizable
+- simple
+- high contrast
+- square
+- visually centered
+- readable at small sizes
+
+Prefer using the distinctive SONKO symbol / red identity in a square favicon composition.
+
+Do not invent a new brand identity.
+
+
+==================================================
+3. CREATE COMPLETE FAVICON ASSET SET
+==================================================
+
+Create production-quality favicon assets.
+
+At minimum provide:
+
+/favicon.ico
+
+/favicon-16x16.png
+
+/favicon-32x32.png
+
+/favicon-48x48.png
+
+/favicon-96x96.png
+
+/favicon-192x192.png
+
+/favicon-512x512.png
+
+/apple-touch-icon.png
+
+
+The source favicon should use a square 1:1 canvas.
+
+Create high-resolution source assets so the favicon remains sharp on high-density devices.
+
+Where practical also provide:
+
+/favicon.svg
+
+but ensure PNG/ICO fallbacks exist.
+
+
+==================================================
+4. GOOGLE SEARCH FAVICON
+==================================================
+
+Google must be able to discover and crawl the SONKO favicon.
+
+Add an explicit favicon declaration to the HTML <head> of the main site/homepage.
+
+For example:
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+
+<link
+  rel="icon"
+  type="image/svg+xml"
+  href="/favicon.svg"
+/>
+
+<link
+  rel="icon"
+  type="image/png"
+  sizes="48x48"
+  href="/favicon-48x48.png"
+/>
+
+<link
+  rel="apple-touch-icon"
+  sizes="180x180"
+  href="/apple-touch-icon.png"
+/>
+
+
+Adapt this to the framework being used.
+
+Do not create conflicting favicon declarations.
+
+The final favicon selected by Google must represent SONKO.
+
+
+==================================================
+5. GOOGLE REQUIREMENTS
+==================================================
+
+Make sure the favicon:
+
+- has a 1:1 square aspect ratio
+- is at least 48x48px for the recommended Google Search implementation
+- uses a stable permanent URL
+- is publicly accessible
+- returns HTTP 200
+- does not require authentication
+- is not blocked by robots.txt
+- can be crawled by Googlebot-Image
+- visually represents SONKO
+
+Do not dynamically generate a different favicon URL on every build.
+
+Keep URLs stable.
+
+
+==================================================
+6. TEST DIRECT ACCESS
+==================================================
+
+After production deployment these URLs must work:
+
+https://sonko.nl/favicon.ico
+
+https://sonko.nl/favicon-48x48.png
+
+https://sonko.nl/apple-touch-icon.png
+
+and any additional favicon files actually referenced by the page.
+
+They must return:
+
+HTTP 200
+
+with the correct MIME type.
+
+There must be NO redirect to a Replit asset.
+
+
+==================================================
+7. WEB APP MANIFEST
+==================================================
+
+Create or update:
+
+https://sonko.nl/site.webmanifest
+
+Use SONKO branding only.
+
+Example structure:
+
+{
+  "name": "SONKO",
+  "short_name": "SONKO",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "[SONKO RED]",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}
+
+Use the exact SONKO red from the approved design system.
+
+Reference the manifest from the site:
+
+<link rel="manifest" href="/site.webmanifest">
+
+
+==================================================
+8. BROWSER BRANDING
+==================================================
+
+Verify the SONKO favicon appears correctly in:
+
+- Chrome tab
+- Safari tab
+- Edge tab
+- browser bookmarks
+- mobile browser
+- iPhone home-screen shortcut where applicable
+
+There should be no Replit icon anywhere.
+
+
+==================================================
+9. GOOGLE SEARCH SITE NAME
+==================================================
+
+In addition to the favicon, reinforce the desired site identity:
+
+SONKO
+
+Implement WebSite structured data on the homepage where appropriate:
+
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "url": "https://sonko.nl/",
+  "name": "SONKO",
+  "alternateName": "SONKO - Your International Soft Drinks Partner"
+}
+
+Use SONKO consistently in:
+
+- <title>
+- Open Graph site_name
+- Organization schema
+- WebSite schema
+
+Do not include "Replit" in the public website identity.
+
+
+==================================================
+10. ORGANIZATION LOGO
+==================================================
+
+In the Organization structured data, use the real SONKO logo hosted on sonko.nl.
+
+Example:
+
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SONKO",
+  "url": "https://sonko.nl",
+  "logo": "https://sonko.nl/assets/sonko-logo.png"
+}
+
+Replace the example URL with the REAL production logo asset.
+
+Do not reference:
+
+replit.com
+replit.app
+repl.co
+temporary CDN assets
+
+for the organization logo.
+
+
+==================================================
+11. OPEN GRAPH IMAGE
+==================================================
+
+Create a dedicated SONKO social sharing image.
+
+Recommended:
+
+1200 x 630 px
+
+It should use:
+
+- SONKO logo
+- SONKO red
+- approved typography
+- "Your International Soft Drinks Partner"
+- professional SONKO visual identity
+
+Do NOT use a Replit screenshot.
+
+Use this image for:
+
+og:image
+
+and:
+
+twitter:image
+
+
+==================================================
+12. PRODUCTION SOURCE-CODE AUDIT
+==================================================
+
+Search the COMPLETE production codebase for:
+
+"replit"
+"repl.it"
+"replit.app"
+"repl.co"
+"vite"
+"default favicon"
+
+Review every result.
+
+There must be no Replit-facing branding in:
+
+- favicon
+- HTML metadata
+- manifest
+- Open Graph
+- Twitter metadata
+- Schema.org
+- public assets
+- page title
+- site name
+
+Technical deployment references that are strictly required internally may remain only when they are not exposed as SONKO branding or SEO metadata.
+
+
+==================================================
+13. FINAL SEO VALIDATION
+==================================================
+
+After deployment inspect the rendered source of:
+
+https://sonko.nl/nl/
+
+and:
+
+https://sonko.nl/en/
+
+Confirm the HTML head contains the correct SONKO favicon references.
+
+Also manually open:
+
+https://sonko.nl/favicon.ico
+
+Confirm visually that it is the SONKO favicon.
+
+Then verify:
+
+robots.txt does NOT block the favicon.
+
+Googlebot and Googlebot-Image must be able to crawl both:
+
+the homepage
+and
+the favicon.
+
+
+==================================================
+14. GOOGLE SEARCH CONSOLE
+==================================================
+
+Once sonko.nl is connected and verified in Google Search Console:
+
+1. inspect:
+   https://sonko.nl/
+
+2. request re-indexing of the homepage
+
+3. confirm:
+   https://sonko.nl/favicon.ico
+   is publicly accessible
+
+4. submit:
+   https://sonko.nl/sitemap.xml
+
+Do not claim that the Google Search favicon will update instantly.
+
+Google must recrawl and process the new favicon.
+
+
+==================================================
+ACCEPTANCE CRITERIA
+==================================================
+
+This task is complete when:
+
+✓ Browser tab displays SONKO favicon
+
+✓ sonko.nl/favicon.ico displays SONKO favicon
+
+✓ Google can crawl the favicon
+
+✓ No Replit favicon remains
+
+✓ No Replit logo remains
+
+✓ site.webmanifest uses SONKO branding
+
+✓ Apple touch icon uses SONKO branding
+
+✓ WebSite schema identifies the site as SONKO
+
+✓ Organization schema uses SONKO logo
+
+✓ Open Graph uses SONKO assets
+
+✓ All public SEO metadata uses sonko.nl
+
+✓ No .replit.app hostname is used for canonical branding assets
+
+✓ Google Search is technically eligible to display the SONKO favicon

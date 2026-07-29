@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 import { SEO } from '@/components/seo/SEO';
+import { trackEvent } from '@/lib/analytics';
 import { useSubmitRfq } from '@workspace/api-client-react';
 import { Link } from 'wouter';
 import warehouseImg from '@assets/sonko_images/warehouse.jpg';
@@ -102,6 +103,7 @@ export default function ContactEN() {
       {
         onSuccess: () => {
           setSent(true);
+          trackEvent('rfq_submit', { language: 'en' });
           window.scrollTo({ top: 0, behavior: 'smooth' });
         },
         onError: () => {
@@ -121,8 +123,8 @@ export default function ContactEN() {
   return (
     <>
       <SEO
-        title="Contact & Quote"
-        description="Request a quote or contact our trading team. We respond within 24 hours."
+        title="Request a Quote | Wholesale Soft Drinks | SONKO"
+        description="Request a quote from SONKO for A-brand soft drinks, energy drinks and mineral water in pallets, truckloads or containers."
         locale={locale}
       />
 
@@ -501,6 +503,7 @@ export default function ContactEN() {
               </p>
               <a
                 href="tel:+31684132872"
+                onClick={() => trackEvent('phone_click')}
                 style={{
                   display: 'block',
                   fontWeight: 500,
@@ -517,6 +520,7 @@ export default function ContactEN() {
               </a>
               <a
                 href="mailto:ben@sonko.nl"
+                onClick={() => trackEvent('email_click')}
                 style={{
                   display: 'block',
                   fontWeight: 500,

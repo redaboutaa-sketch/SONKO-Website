@@ -9,8 +9,8 @@ export default function CookiesNL() {
   return (
     <>
       <SEO
-        title="Cookiebeleid"
-        description="SONKO gebruikt cookies om de functionaliteit van deze website te waarborgen."
+        title="Cookiebeleid | SONKO"
+        description="Lees het cookiebeleid van SONKO en hoe wij cookies gebruiken op onze website."
         locale={locale}
       />
       

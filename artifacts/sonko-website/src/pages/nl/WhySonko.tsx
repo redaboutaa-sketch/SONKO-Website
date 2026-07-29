@@ -19,8 +19,8 @@ export default function WhySonkoNL() {
   return (
     <>
       <SEO
-        title="Waarom SONKO"
-        description="SONKO combineert internationaal netwerk met logistieke expertise en persoonlijke service. Dit maakt ons de ideale handelspartner."
+        title="Waarom SONKO | Uw Internationale Drankenpartner"
+        description="Internationaal netwerk, logistieke expertise, snelle communicatie en competitieve voorwaarden voor professionele afnemers."
         locale={locale}
       />
 

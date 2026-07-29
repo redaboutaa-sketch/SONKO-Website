@@ -24,8 +24,8 @@ export default function HowWeWorkEN() {
   return (
     <>
       <SEO
-        title="How We Work"
-        description="From request to delivery — transparent, efficient and reliable. Discover how SONKO works."
+        title="International Beverage Sourcing Process | SONKO"
+        description="From enquiry and sourcing to quotation, transport and delivery — discover how SONKO organises international beverage shipments."
         locale={locale}
       />
 
