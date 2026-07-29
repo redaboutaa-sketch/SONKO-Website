@@ -113,6 +113,7 @@ export function Footer() {
               href="tel:+31684132872"
               className="s-footer-link"
               style={linkStyle}
+              onClick={() => trackEvent('phone_click', { language: locale })}
               data-testid="link-footer-phone"
             >
               +31 6 84132872
@@ -121,6 +122,7 @@ export function Footer() {
               href="mailto:ben@sonko.nl"
               className="s-footer-link"
               style={linkStyle}
+              onClick={() => trackEvent('email_click', { language: locale })}
               data-testid="link-footer-email"
             >
               ben@sonko.nl
@@ -177,6 +179,7 @@ export function Footer() {
               href="tel:+31684132872"
               className="s-footer-link"
               style={linkStyle}
+              onClick={() => trackEvent('phone_click', { language: locale })}
             >
               +31 6 84132872
             </a>
@@ -184,6 +187,7 @@ export function Footer() {
               href="mailto:ben@sonko.nl"
               className="s-footer-link"
               style={linkStyle}
+              onClick={() => trackEvent('email_click', { language: locale })}
             >
               ben@sonko.nl
             </a>
