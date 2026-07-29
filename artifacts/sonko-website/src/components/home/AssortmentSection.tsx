@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import type { Locale } from '@/i18n/translations';
+import { trackEvent } from '@/lib/analytics';
 import colaImg from '@assets/sonko_images/cola.jpg';
 import energyImg from '@assets/sonko_images/energy.jpg';
 import iceteaImg from '@assets/sonko_images/icetea.jpg';
@@ -16,10 +17,16 @@ interface CategoryCardProps {
   title: string;
   brands: string;
   label: string;
+  href: string;
+  ariaLabel: string;
+  categorySlug: string;
+  locale: Locale;
 }
 
-function CategoryCard({ image, title, brands, label }: CategoryCardProps) {
+function CategoryCard({ image, title, brands, label, href, ariaLabel, categorySlug, locale }: CategoryCardProps) {
   const [hovered, setHovered] = useState(false);
+  const [ctaHovered, setCtaHovered] = useState(false);
+
   return (
     <div
       onMouseEnter={() => setHovered(true)}
@@ -66,15 +73,35 @@ function CategoryCard({ image, title, brands, label }: CategoryCardProps) {
           {brands}
         </div>
 
-        {/* CTA row */}
-        <div style={{
-          marginTop: 'auto',
-          paddingTop: '16px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '10px',
-        }}>
-          <div style={{ width: '18px', height: '1px', background: '#DE131E' }} />
+        {/* CTA link — line + label */}
+        <a
+          href={href}
+          aria-label={ariaLabel}
+          onMouseEnter={() => setCtaHovered(true)}
+          onMouseLeave={() => setCtaHovered(false)}
+          onClick={() => trackEvent('product_category_click', {
+            category: categorySlug,
+            language: locale,
+            source: 'homepage_assortment',
+          })}
+          style={{
+            marginTop: 'auto',
+            paddingTop: '16px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            textDecoration: 'none',
+            cursor: 'pointer',
+            minHeight: '44px',
+          }}
+        >
+          <div style={{
+            width: ctaHovered ? '28px' : '18px',
+            height: '1px',
+            background: '#DE131E',
+            flexShrink: 0,
+            transition: 'width .2s ease',
+          }} />
           <span style={{
             fontSize: '12.8px',
             fontWeight: 550,
@@ -84,7 +111,7 @@ function CategoryCard({ image, title, brands, label }: CategoryCardProps) {
           }}>
             {label}
           </span>
-        </div>
+        </a>
       </div>
     </div>
   );
@@ -94,17 +121,49 @@ export function AssortmentSection({ locale, t }: AssortmentSectionProps) {
   const productsPath = locale === 'nl' ? '/nl/producten' : '/en/products';
   const [btnHovered, setBtnHovered] = useState(false);
 
-  const categories = [
-    { image: colaImg, title: 'Cola', brands: 'Coca-Cola, Fanta, Sprite' },
-    { image: energyImg, title: 'Energy', brands: 'Red Bull, Monster, Burn' },
-    { image: iceteaImg, title: 'Ice Tea', brands: 'Lipton, Fuze Tea' },
-    { image: waterImg, title: 'Water', brands: 'Evian, Volvic, Spa' },
-  ];
-
   const label = locale === 'nl' ? 'Meer info' : 'More info';
   const disclaimer = locale === 'nl'
     ? 'Handelsmerken zijn eigendom van de respectieve eigenaren. SONKO is een onafhankelijke groothandel.'
     : 'Trademarks belong to their respective owners. SONKO is an independent wholesaler and not affiliated with these brand owners.';
+
+  const categories = [
+    {
+      image: colaImg,
+      title: 'Cola',
+      brands: 'Coca-Cola, Fanta, Sprite',
+      slug: 'cola',
+      ariaLabel: locale === 'nl'
+        ? 'Meer informatie over cola producten'
+        : 'More information about cola products',
+    },
+    {
+      image: energyImg,
+      title: 'Energy',
+      brands: 'Red Bull, Monster, Burn',
+      slug: 'energy',
+      ariaLabel: locale === 'nl'
+        ? 'Meer informatie over energiedranken'
+        : 'More information about energy drinks',
+    },
+    {
+      image: iceteaImg,
+      title: 'Ice Tea',
+      brands: 'Lipton, Fuze Tea',
+      slug: 'ice-tea',
+      ariaLabel: locale === 'nl'
+        ? 'Meer informatie over ice tea producten'
+        : 'More information about ice tea products',
+    },
+    {
+      image: waterImg,
+      title: 'Water',
+      brands: 'Evian, Volvic, Spa',
+      slug: 'water',
+      ariaLabel: locale === 'nl'
+        ? 'Meer informatie over mineraalwater'
+        : 'More information about mineral water',
+    },
+  ];
 
   return (
     <section style={{ background: '#F5F5F5', borderBottom: '1px solid #E5E5E5', padding: '112px 32px' }}>
@@ -179,7 +238,11 @@ export function AssortmentSection({ locale, t }: AssortmentSectionProps) {
               image={cat.image}
               title={cat.title}
               brands={cat.brands}
-              label={locale === 'nl' ? 'Meer info' : 'More info'}
+              label={label}
+              href={`${productsPath}#${cat.slug}`}
+              ariaLabel={cat.ariaLabel}
+              categorySlug={cat.slug}
+              locale={locale}
             />
           ))}
         </div>

@@ -1,0 +1,303 @@
+Please fix the red “MORE INFO” links on the SONKO assortment/product cards.
+
+CURRENT ISSUE
+
+The following links are visible but currently do not work:
+
+- Cola → MORE INFO
+- Energy → MORE INFO
+- Ice Tea → MORE INFO
+- Water → MORE INFO
+
+They must become real functional links.
+
+==================================================
+1. REQUIRED BEHAVIOR
+==================================================
+
+Each card should link to the corresponding section of the Products page.
+
+ENGLISH:
+
+Cola
+→ /en/products#cola
+
+Energy
+→ /en/products#energy
+
+Ice Tea
+→ /en/products#ice-tea
+
+Water
+→ /en/products#water
+
+
+DUTCH:
+
+Cola
+→ /nl/producten#cola
+
+Energy
+→ /nl/producten#energy
+
+Ice Tea
+→ /nl/producten#ice-tea
+
+Water
+→ /nl/producten#water
+
+
+Do NOT redirect every card simply to the top of the Products page.
+
+Each link must take the visitor directly to the relevant product category.
+
+==================================================
+2. CREATE THE REQUIRED PRODUCT PAGE ANCHORS
+==================================================
+
+Ensure the Products page contains stable semantic IDs:
+
+id="cola"
+
+id="energy"
+
+id="ice-tea"
+
+id="water"
+
+
+The equivalent NL and EN category sections can use the same IDs.
+
+Example:
+
+<section id="energy">
+...
+</section>
+
+
+==================================================
+3. USE REAL LINKS
+==================================================
+
+Implement these as actual crawlable links.
+
+Use:
+
+<a href="/en/products#energy">
+
+or the framework-native routing equivalent that renders a real anchor/link.
+
+Do NOT use:
+
+onClick-only navigation
+javascript:void(0)
+empty href
+"#" alone
+
+The links must work even with standard browser behavior.
+
+==================================================
+4. SMOOTH SCROLL
+==================================================
+
+When arriving on the Products page with an anchor such as:
+
+/en/products#energy
+
+smoothly scroll the relevant section into view.
+
+Important:
+
+Account for the sticky header so the section title is not hidden underneath it.
+
+Use something like:
+
+scroll-margin-top
+
+on the anchored product sections.
+
+Respect:
+
+prefers-reduced-motion
+
+Do not force animated scrolling for users requesting reduced motion.
+
+==================================================
+5. LINK LABELS
+==================================================
+
+English:
+
+MORE INFO
+
+Dutch:
+
+MEER INFO
+
+Ensure language-specific labels are correct throughout the site.
+
+Do not leave English “MORE INFO” on Dutch pages.
+
+==================================================
+6. HOVER / INTERACTION
+==================================================
+
+Preserve the current premium SONKO styling.
+
+Current visual:
+
+red horizontal line
++
+MORE INFO
+
+Improve the interaction slightly if consistent with the Claude Design.
+
+On hover:
+
+- text remains SONKO red
+- red line can extend slightly
+- arrow can move 2–4px to the right if an arrow exists
+- cursor: pointer
+
+Use the existing SONKO motion/easing system.
+
+Do not turn these into large buttons.
+
+==================================================
+7. CLICKABLE AREA
+==================================================
+
+Make the entire “line + MORE INFO” CTA clickable.
+
+Do not create tiny click targets.
+
+Maintain adequate accessibility and mobile usability.
+
+==================================================
+8. ACCESSIBILITY
+==================================================
+
+Use meaningful accessible labels if needed.
+
+Example:
+
+aria-label="More information about cola products"
+
+aria-label="More information about energy drinks"
+
+aria-label="More information about ice tea products"
+
+aria-label="More information about mineral water"
+
+
+Dutch equivalents should also be localized where used.
+
+==================================================
+9. OPTIONAL CARD CLICK
+==================================================
+
+Do NOT make the entire card clickable unless this does not conflict with the approved Claude Design.
+
+The explicit MORE INFO CTA should remain the primary interaction.
+
+If the whole card is already designed as clickable, then both card and CTA must point to the same destination.
+
+Do not create nested links.
+
+==================================================
+10. ANALYTICS
+==================================================
+
+If GA4 event tracking is already available, track these clicks.
+
+Event:
+
+product_category_click
+
+Parameters:
+
+category:
+cola
+energy
+ice-tea
+water
+
+language:
+en
+nl
+
+source:
+homepage_assortment
+
+Do not initialize Analytics before analytics consent.
+
+==================================================
+11. SEO
+==================================================
+
+These must be crawlable internal links.
+
+This improves internal linking between:
+
+Homepage
+→ Products
+→ Product category
+
+Do not add nofollow.
+
+Do not use JavaScript-only navigation.
+
+==================================================
+12. QA
+==================================================
+
+Test every link on desktop and mobile.
+
+EN:
+
+/en/products#cola
+/en/products#energy
+/en/products#ice-tea
+/en/products#water
+
+NL:
+
+/nl/producten#cola
+/nl/producten#energy
+/nl/producten#ice-tea
+/nl/producten#water
+
+
+Verify:
+
+✓ link works
+✓ correct page loads
+✓ correct category is visible
+✓ sticky header does not cover title
+✓ browser Back works normally
+✓ hover works
+✓ mobile tap works
+✓ EN/NL routing is correct
+✓ no 404
+✓ no console error
+
+==================================================
+FINAL RESULT
+==================================================
+
+The four red MORE INFO links must become fully functional contextual navigation:
+
+COLA
+→ Cola section
+
+ENERGY
+→ Energy Drinks section
+
+ICE TEA
+→ Ice Tea & Mixers section
+
+WATER
+→ Mineral Water section
+
+Preserve the existing SONKO design.
+Do not redesign the cards.

@@ -30,11 +30,13 @@ interface ProductRowProps {
   items: string[];
   microLabel: string;
   specs: string;
+  id?: string;
 }
 
-function ProductRow({ img, alt, productKey, title, items, microLabel, specs }: ProductRowProps) {
+function ProductRow({ img, alt, productKey, title, items, microLabel, specs, id }: ProductRowProps) {
   return (
     <div
+      id={id}
       style={{
         border: '1px solid #E5E5E5',
         borderRadius: '8px',
@@ -42,6 +44,7 @@ function ProductRow({ img, alt, productKey, title, items, microLabel, specs }: P
         display: 'grid',
         gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.1fr)',
         transition: 'box-shadow .2s ease',
+        scrollMarginTop: '88px',
       }}
       className="sonko-product-row"
       onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 18px 40px rgba(17,17,17,.09)')}
@@ -148,6 +151,7 @@ export default function ProductsEN() {
           className="sonko-products-grid"
         >
           <ProductRow
+            id="cola"
             img={colaImg}
             alt="Pallets of Coca-Cola, Fanta and Sprite — wholesale distribution"
             productKey="COLA & LEMON"
@@ -157,6 +161,7 @@ export default function ProductsEN() {
             specs="FTL · 20ft/40ft · Pallet"
           />
           <ProductRow
+            id="energy"
             img={energyImg}
             alt="Monster Energy and Red Bull cases — wholesale stock"
             productKey="ENERGY & SPORTS"
@@ -166,6 +171,7 @@ export default function ProductsEN() {
             specs="FTL · 20ft/40ft · Pallet"
           />
           <ProductRow
+            id="ice-tea"
             img={iceteaImg}
             alt="Lipton Ice Tea and Schweppes wholesale stock"
             productKey="ICE TEA"
@@ -175,6 +181,7 @@ export default function ProductsEN() {
             specs="FTL · 20ft/40ft · Pallet"
           />
           <ProductRow
+            id="water"
             img={waterImg}
             alt="Evian and Spa mineral water pallets — export ready"
             productKey="STILL & SPARKLING WATER"

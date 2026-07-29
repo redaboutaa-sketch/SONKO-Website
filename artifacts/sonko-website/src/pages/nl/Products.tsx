@@ -30,11 +30,13 @@ interface ProductRowProps {
   items: string[];
   microLabel: string;
   specs: string;
+  id?: string;
 }
 
-function ProductRow({ img, alt, productKey, title, items, microLabel, specs }: ProductRowProps) {
+function ProductRow({ img, alt, productKey, title, items, microLabel, specs, id }: ProductRowProps) {
   return (
     <div
+      id={id}
       style={{
         border: '1px solid #E5E5E5',
         borderRadius: '8px',
@@ -42,6 +44,7 @@ function ProductRow({ img, alt, productKey, title, items, microLabel, specs }: P
         display: 'grid',
         gridTemplateColumns: 'minmax(0,1fr) minmax(0,1.1fr)',
         transition: 'box-shadow .2s ease',
+        scrollMarginTop: '88px',
       }}
       className="sonko-product-row"
       onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 18px 40px rgba(17,17,17,.09)')}
@@ -148,6 +151,7 @@ export default function ProductsNL() {
           className="sonko-products-grid"
         >
           <ProductRow
+            id="cola"
             img={colaImg}
             alt="Pallets met Coca-Cola, Fanta en Sprite — groothandel"
             productKey="COLA & LEMON"
@@ -157,6 +161,7 @@ export default function ProductsNL() {
             specs="FTL · 20ft/40ft · Pallet"
           />
           <ProductRow
+            id="energy"
             img={energyImg}
             alt="Monster Energy en Red Bull dozen groothandel"
             productKey="ENERGY & SPORTS"
@@ -166,6 +171,7 @@ export default function ProductsNL() {
             specs="FTL · 20ft/40ft · Pallet"
           />
           <ProductRow
+            id="ice-tea"
             img={iceteaImg}
             alt="Lipton Ice Tea en Schweppes groothandel voorraad"
             productKey="ICE TEA"
@@ -175,6 +181,7 @@ export default function ProductsNL() {
             specs="FTL · 20ft/40ft · Pallet"
           />
           <ProductRow
+            id="water"
             img={waterImg}
             alt="Evian en Spa mineraalwater op pallets — exportklaar"
             productKey="STILL & SPARKLING WATER"
