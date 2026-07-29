@@ -146,6 +146,17 @@ export const translations = {
     contactInfoHeading: 'Contactgegevens',
     contactAvailability: 'Beschikbaarheid: 24/7',
 
+    // Contact actions & aria labels
+    contactCallLabel: 'Bel ons',
+    contactEmailLabel: 'E-mail',
+    contactMapLabel: 'Bekijk op kaart',
+    contactWhatsAppLabel: 'Stuur ons een bericht',
+    contactWhatsAppMsg: 'Hallo SONKO, ik neem contact met u op via uw website. Ik ontvang graag meer informatie.',
+    ariaPhone: 'Bel SONKO op +31 6 84132872',
+    ariaEmail: 'Stuur een e-mail naar info@sonko.nl',
+    ariaWhatsApp: 'Chat met SONKO op WhatsApp',
+    ariaMap: 'Bekijk het SONKO-adres op Google Maps',
+
     // Footer
     footerTagline: 'Uw internationale partner in A-merk soft drinks',
     footerNavigation: 'Navigatie',
@@ -185,11 +196,11 @@ Wij nemen passende technische en organisatorische maatregelen om uw gegevens te 
 
 ## Uw rechten
 
-U heeft recht op inzage, correctie en verwijdering van uw persoonsgegevens. Neem contact op via ben@sonko.nl.
+U heeft recht op inzage, correctie en verwijdering van uw persoonsgegevens. Neem contact op via info@sonko.nl.
 
 ## Contact
 
-Voor vragen over privacy: ben@sonko.nl
+Voor vragen over privacy: info@sonko.nl
     `,
 
     // Cookie page
@@ -214,7 +225,7 @@ U kunt cookies weigeren of verwijderen via uw browserinstellingen. Let op: dit k
 
 ## Contact
 
-Voor vragen over cookies: ben@sonko.nl
+Voor vragen over cookies: info@sonko.nl
     `,
 
     // Not found
@@ -370,6 +381,17 @@ Voor vragen over cookies: ben@sonko.nl
     contactInfoHeading: 'Contact details',
     contactAvailability: 'Availability: 24/7',
 
+    // Contact actions & aria labels
+    contactCallLabel: 'Call us',
+    contactEmailLabel: 'Email',
+    contactMapLabel: 'View on map',
+    contactWhatsAppLabel: 'Send us a message',
+    contactWhatsAppMsg: 'Hello SONKO, I am contacting you through your website. I would like to receive more information.',
+    ariaPhone: 'Call SONKO at +31 6 84132872',
+    ariaEmail: 'Send an email to info@sonko.nl',
+    ariaWhatsApp: 'Chat with SONKO on WhatsApp',
+    ariaMap: 'View SONKO address on Google Maps',
+
     // Footer
     footerTagline: 'Your International Soft Drinks Partner',
     footerNavigation: 'Navigation',
@@ -409,11 +431,11 @@ We take appropriate technical and organizational measures to protect your data a
 
 ## Your rights
 
-You have the right to access, correct and delete your personal data. Contact us via ben@sonko.nl.
+You have the right to access, correct and delete your personal data. Contact us via info@sonko.nl.
 
 ## Contact
 
-For privacy questions: ben@sonko.nl
+For privacy questions: info@sonko.nl
     `,
 
     // Cookie page
@@ -438,7 +460,7 @@ You can refuse or delete cookies via your browser settings. Note: this may limit
 
 ## Contact
 
-For cookie questions: ben@sonko.nl
+For cookie questions: info@sonko.nl
     `,
 
     // Not found

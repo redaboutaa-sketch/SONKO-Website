@@ -4,6 +4,9 @@ import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 import logoSrc from '@assets/sonko_design/uploads/logo-1785258076515.png';
 import { trackEvent } from '@/lib/analytics';
+import { Phone, Mail, MapPin } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { ContactItem } from '@/components/shared/ContactItem';
 
 // Slug translation map: nl slug → en slug (and reverse)
 const SLUG_NL_TO_EN: Record<string, string> = {
@@ -122,6 +125,9 @@ export function Header() {
       });
     }
   };
+
+  const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Herengracht+449A+1017+BR+Amsterdam+The+Netherlands';
+  const waUrl = `https://wa.me/31684132872?text=${encodeURIComponent(t.contactWhatsAppMsg)}`;
 
   return (
     <>
@@ -449,26 +455,47 @@ export function Header() {
           </div>
 
           {/* Contact block pinned to bottom */}
-          <div style={{ marginTop: 'auto', paddingTop: '32px', fontSize: '14px', color: '#898989' }}>
-            <a
+          <div style={{ marginTop: 'auto', paddingTop: '32px', display: 'flex', flexDirection: 'column', gap: '0' }}>
+            <ContactItem
+              icon={<Phone size={15} />}
+              primary="+31 6 84132872"
               href="tel:+31684132872"
+              ariaLabel={t.ariaPhone}
               onClick={() => trackEvent('phone_click', { language: locale })}
-              style={{ display: 'block', marginBottom: '6px', color: '#898989', textDecoration: 'none' }}
-            >
-              +31 6 84132872
-            </a>
-            <a
-              href="mailto:ben@sonko.nl"
+              onDark={false}
+              compact
+            />
+            <ContactItem
+              icon={<Mail size={15} />}
+              primary="info@sonko.nl"
+              href="mailto:info@sonko.nl"
+              ariaLabel={t.ariaEmail}
               onClick={() => trackEvent('email_click', { language: locale })}
-              style={{ display: 'block', marginBottom: '6px', color: '#898989', textDecoration: 'none' }}
-            >
-              ben@sonko.nl
-            </a>
-            <p style={{ margin: 0, lineHeight: 1.6 }}>
-              Herengracht 449A<br />
-              1017 BR Amsterdam<br />
-              The Netherlands
-            </p>
+              onDark={false}
+              compact
+            />
+            <ContactItem
+              icon={<FaWhatsapp size={15} />}
+              primary="+31 6 84132872"
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              ariaLabel={t.ariaWhatsApp}
+              onClick={() => trackEvent('whatsapp_click', { language: locale })}
+              onDark={false}
+              compact
+            />
+            <ContactItem
+              icon={<MapPin size={15} />}
+              primary="Herengracht 449A, Amsterdam"
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              ariaLabel={t.ariaMap}
+              onClick={() => trackEvent('map_click', { language: locale })}
+              onDark={false}
+              compact
+            />
           </div>
         </div>
       )}

@@ -2,6 +2,9 @@ import { Link, useLocation } from 'wouter';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 import { trackEvent } from '@/lib/analytics';
+import { Phone, Mail, MapPin } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { ContactItem } from '@/components/shared/ContactItem';
 
 // Slug translation map (same as Header)
 const SLUG_NL_TO_EN: Record<string, string> = {
@@ -48,6 +51,9 @@ export function Footer() {
   const slugAfterLocale = location.substring(3);
   const nlUrl = locale === 'nl' ? location : translatePath(slugAfterLocale, 'en', 'nl');
   const enUrl = locale === 'en' ? location : translatePath(slugAfterLocale, 'nl', 'en');
+
+  const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Herengracht+449A+1017+BR+Amsterdam+The+Netherlands';
+  const waUrl = `https://wa.me/31684132872?text=${encodeURIComponent(t.contactWhatsAppMsg)}`;
 
   const navLinks = [
     { href: `/${locale}`, label: t.home },
@@ -108,30 +114,35 @@ export function Footer() {
           <p style={{ fontSize: '16px', color: 'rgba(255,255,255,.7)', maxWidth: '34ch', marginBottom: '24px', lineHeight: 1.6 }}>
             {t.footerTagline}
           </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <a
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+            <ContactItem
+              icon={<Phone size={15} />}
+              primary="+31 6 84132872"
               href="tel:+31684132872"
-              className="s-footer-link"
-              style={linkStyle}
+              ariaLabel={t.ariaPhone}
               onClick={() => trackEvent('phone_click', { language: locale })}
-              data-testid="link-footer-phone"
-            >
-              +31 6 84132872
-            </a>
-            <a
-              href="mailto:ben@sonko.nl"
-              className="s-footer-link"
-              style={linkStyle}
+              compact
+              testId="link-footer-phone"
+            />
+            <ContactItem
+              icon={<Mail size={15} />}
+              primary="info@sonko.nl"
+              href="mailto:info@sonko.nl"
+              ariaLabel={t.ariaEmail}
               onClick={() => trackEvent('email_click', { language: locale })}
-              data-testid="link-footer-email"
-            >
-              ben@sonko.nl
-            </a>
-            <p style={{ ...linkStyle, margin: 0, lineHeight: 1.8 }}>
-              Herengracht 449A<br />
-              1017 BR Amsterdam<br />
-              The Netherlands
-            </p>
+              compact
+              testId="link-footer-email"
+            />
+            <ContactItem
+              icon={<MapPin size={15} />}
+              primary={<>Herengracht 449A<br />1017 BR Amsterdam<br />The Netherlands</>}
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              ariaLabel={t.ariaMap}
+              onClick={() => trackEvent('map_click', { language: locale })}
+              compact
+            />
           </div>
         </div>
 
@@ -174,28 +185,43 @@ export function Footer() {
         {/* Column 4: Contact */}
         <div>
           <p style={colLabelStyle}>{t.contact}</p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <a
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <ContactItem
+              icon={<Phone size={15} />}
+              primary="+31 6 84132872"
+              secondary={t.contactCallLabel}
               href="tel:+31684132872"
-              className="s-footer-link"
-              style={linkStyle}
+              ariaLabel={t.ariaPhone}
               onClick={() => trackEvent('phone_click', { language: locale })}
-            >
-              +31 6 84132872
-            </a>
-            <a
-              href="mailto:ben@sonko.nl"
-              className="s-footer-link"
-              style={linkStyle}
+            />
+            <ContactItem
+              icon={<Mail size={15} />}
+              primary="info@sonko.nl"
+              secondary={t.contactEmailLabel}
+              href="mailto:info@sonko.nl"
+              ariaLabel={t.ariaEmail}
               onClick={() => trackEvent('email_click', { language: locale })}
-            >
-              ben@sonko.nl
-            </a>
-            <p style={{ ...linkStyle, margin: 0, lineHeight: 1.8 }}>
-              Herengracht 449A<br />
-              1017 BR Amsterdam<br />
-              The Netherlands
-            </p>
+            />
+            <ContactItem
+              icon={<MapPin size={15} />}
+              primary="Herengracht 449A, Amsterdam"
+              secondary={t.contactMapLabel}
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              ariaLabel={t.ariaMap}
+              onClick={() => trackEvent('map_click', { language: locale })}
+            />
+            <ContactItem
+              icon={<FaWhatsapp size={15} />}
+              primary="+31 6 84132872"
+              secondary={t.contactWhatsAppLabel}
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              ariaLabel={t.ariaWhatsApp}
+              onClick={() => trackEvent('whatsapp_click', { language: locale })}
+            />
           </div>
         </div>
       </div>

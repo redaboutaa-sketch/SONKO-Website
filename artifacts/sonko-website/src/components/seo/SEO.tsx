@@ -165,7 +165,7 @@ export function SEO({ title, description, locale }: SEOProps) {
       name: 'SONKO',
       url: `${SITE_URL}/`,
       logo: LOGO_URL,
-      email: 'ben@sonko.nl',
+      email: 'info@sonko.nl',
       telephone: '+31684132872',
       address: {
         '@type': 'PostalAddress',

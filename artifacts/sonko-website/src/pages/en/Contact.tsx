@@ -6,6 +6,9 @@ import { trackEvent } from '@/lib/analytics';
 import { useSubmitRfq } from '@workspace/api-client-react';
 import { Link } from 'wouter';
 import warehouseImg from '@assets/sonko_images/warehouse.jpg';
+import { Phone, Mail, MapPin } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+import { ContactItem } from '@/components/shared/ContactItem';
 
 const fieldStyle: React.CSSProperties = {
   width: '100%',
@@ -56,6 +59,9 @@ export default function ContactEN() {
   const locale = useLocale();
   const t = useTranslations(locale);
   const submitRfq = useSubmitRfq();
+
+  const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=Herengracht+449A+1017+BR+Amsterdam+The+Netherlands';
+  const waUrl = `https://wa.me/31684132872?text=${encodeURIComponent(t.contactWhatsAppMsg)}`;
 
   const [formData, setFormData] = useState({
     company: '',
@@ -499,43 +505,48 @@ export default function ContactEN() {
                 letterSpacing: '1.4px',
                 textTransform: 'uppercase',
                 color: '#DE131E',
-                marginBottom: '16px',
+                marginBottom: '20px',
               }}>
                 DIRECT CONTACT
               </p>
-              <a
-                href="tel:+31684132872"
-                onClick={() => trackEvent('phone_click', { language: locale })}
-                style={{
-                  display: 'block',
-                  fontWeight: 500,
-                  fontSize: '18px',
-                  color: '#fff',
-                  marginBottom: '8px',
-                  textDecoration: 'none',
-                  transition: 'color .15s ease',
-                }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#DE131E'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#fff'; }}
-              >
-                +31 6 84132872
-              </a>
-              <a
-                href="mailto:ben@sonko.nl"
-                onClick={() => trackEvent('email_click', { language: locale })}
-                style={{
-                  display: 'block',
-                  fontWeight: 500,
-                  fontSize: '18px',
-                  color: '#fff',
-                  textDecoration: 'none',
-                  transition: 'color .15s ease',
-                }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#DE131E'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#fff'; }}
-              >
-                ben@sonko.nl
-              </a>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <ContactItem
+                  icon={<Phone size={18} />}
+                  primary="+31 6 84132872"
+                  secondary={t.contactCallLabel}
+                  href="tel:+31684132872"
+                  ariaLabel={t.ariaPhone}
+                  onClick={() => trackEvent('phone_click', { language: locale })}
+                />
+                <ContactItem
+                  icon={<Mail size={18} />}
+                  primary="info@sonko.nl"
+                  secondary={t.contactEmailLabel}
+                  href="mailto:info@sonko.nl"
+                  ariaLabel={t.ariaEmail}
+                  onClick={() => trackEvent('email_click', { language: locale })}
+                />
+                <ContactItem
+                  icon={<FaWhatsapp size={18} />}
+                  primary="+31 6 84132872"
+                  secondary={t.contactWhatsAppLabel}
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ariaLabel={t.ariaWhatsApp}
+                  onClick={() => trackEvent('whatsapp_click', { language: locale })}
+                />
+                <ContactItem
+                  icon={<MapPin size={18} />}
+                  primary="Herengracht 449A, Amsterdam"
+                  secondary={t.contactMapLabel}
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ariaLabel={t.ariaMap}
+                  onClick={() => trackEvent('map_click', { language: locale })}
+                />
+              </div>
             </div>
 
             {/* 3. Hours panel */}

@@ -160,7 +160,7 @@ async function sendEmailNotification(
         </table>
       </div>
       <div style="padding: 20px 30px; background: #f7f7f7; font-size: 12px; color: #888;">
-        <p style="margin: 0;">SONKO — Herengracht 449A, 1017 BR Amsterdam — ben@sonko.nl — +31 6 84132872</p>
+        <p style="margin: 0;">SONKO — Herengracht 449A, 1017 BR Amsterdam — info@sonko.nl — +31 6 84132872</p>
       </div>
     </div>
   `;

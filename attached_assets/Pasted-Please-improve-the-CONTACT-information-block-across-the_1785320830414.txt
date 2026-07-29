@@ -1,0 +1,539 @@
+Please improve the CONTACT information block across the entire SONKO website.
+
+The current contact section is too plain and text-heavy.
+
+The objective is to make the contact information:
+
+- easier to scan
+- more visual
+- more premium
+- more interactive
+- fully clickable
+- consistent with the existing SONKO design system
+
+IMPORTANT:
+Do NOT redesign the footer or contact page globally.
+Preserve the approved Claude Design visual language.
+
+==================================================
+1. UPDATE EMAIL ADDRESS SITE-WIDE
+==================================================
+
+Replace ALL occurrences of:
+
+ben@sonko.nl
+
+with:
+
+info@sonko.nl
+
+Search the complete project, including:
+
+- footer
+- Contact page
+- RFQ page
+- contact forms
+- email links
+- confirmation messages
+- structured data / JSON-LD
+- Organization schema
+- metadata
+- backend notification configuration where appropriate
+- displayed contact information
+
+Public SONKO email:
+
+info@sonko.nl
+
+Clickable link:
+
+mailto:info@sonko.nl
+
+
+IMPORTANT:
+If ben@sonko.nl is currently used internally as the actual destination for form notifications, do not silently change the backend recipient unless required.
+
+Separate:
+
+PUBLIC CONTACT EMAIL:
+info@sonko.nl
+
+from:
+
+INTERNAL RFQ DESTINATION:
+use the existing configured recipient unless explicitly changed.
+
+If both are currently the same hard-coded value, make them configurable separately.
+
+
+==================================================
+2. CONTACT INFORMATION
+==================================================
+
+Use exactly:
+
+SONKO
+
+Phone:
++31 6 84132872
+
+Email:
+info@sonko.nl
+
+Address:
+Herengracht 449A
+1017 BR Amsterdam
+The Netherlands
+
+
+==================================================
+3. IMPROVE VISUAL PRESENTATION
+==================================================
+
+Replace the current plain text presentation with a structured contact list.
+
+Use professional icons for:
+
+Phone
+Email
+Location
+WhatsApp
+
+Prefer the icon library already used by the website.
+
+If no icon library exists, use lightweight Lucide icons.
+
+Do NOT use random colorful emoji.
+
+The icons should follow SONKO's visual identity:
+
+- SONKO red for accents / hover
+- off-white or white on dark backgrounds
+- clean thin/medium strokes
+- consistent icon size
+- subtle interaction states
+
+
+Suggested layout:
+
+CONTACT
+
+[phone icon]   +31 6 84132872
+               Call us
+
+[email icon]   info@sonko.nl
+               Send an email
+
+[location icon] Herengracht 449A
+                1017 BR Amsterdam
+                The Netherlands
+
+[WhatsApp icon] WhatsApp
+                Chat with SONKO
+
+
+==================================================
+4. PHONE — NORMAL CALL
+==================================================
+
+The phone number must be clickable.
+
+Use:
+
+href="tel:+31684132872"
+
+Display visually as:
+
++31 6 84132872
+
+On mobile, tapping the number or phone icon must open the phone dialer.
+
+On desktop, keep the standard tel: behavior supported by the device/application.
+
+
+==================================================
+5. WHATSAPP
+==================================================
+
+The SAME phone number must also be available through WhatsApp.
+
+WhatsApp number:
+
++31 6 84132872
+
+Use the international number without spaces or "+" in the WhatsApp URL:
+
+https://wa.me/31684132872
+
+Add a dedicated WhatsApp action.
+
+Example:
+
+[WhatsApp icon] Chat on WhatsApp
+
+Do NOT replace the normal telephone link with WhatsApp.
+
+Both options must be available:
+
+CALL
+and
+WHATSAPP
+
+
+==================================================
+6. WHATSAPP PREFILLED MESSAGE
+==================================================
+
+Use a prefilled message where practical.
+
+Dutch version:
+
+Hallo SONKO, ik neem contact met u op via uw website. Ik ontvang graag meer informatie.
+
+English version:
+
+Hello SONKO, I am contacting you through your website. I would like to receive more information.
+
+Use the correct message according to the website language.
+
+Encode the message correctly in the WhatsApp URL.
+
+Open WhatsApp links in a new tab on desktop where appropriate.
+
+Use:
+
+target="_blank"
+rel="noopener noreferrer"
+
+
+==================================================
+7. EMAIL INTERACTION
+==================================================
+
+Make:
+
+info@sonko.nl
+
+fully clickable.
+
+Use:
+
+mailto:info@sonko.nl
+
+Add a subtle hover interaction:
+
+- text changes to SONKO red
+- email icon changes to SONKO red
+- optional small arrow movement
+
+Do not underline it permanently unless this matches the design system.
+
+
+==================================================
+8. ADDRESS INTERACTION
+==================================================
+
+Make the address clickable and open its location in Google Maps.
+
+Address:
+
+Herengracht 449A
+1017 BR Amsterdam
+The Netherlands
+
+Use a Google Maps search URL based on the full address.
+
+Open it in a new tab.
+
+Do not embed a large Google Map in the footer.
+
+The current clean visual style must remain.
+
+
+==================================================
+9. CONTACT ROW DESIGN
+==================================================
+
+Each contact item should use a reusable ContactItem component.
+
+Suggested structure:
+
+ICON
++
+PRIMARY INFORMATION
++
+OPTIONAL SECONDARY LABEL
+
+Example:
+
+☎ / icon
++31 6 84132872
+Call SONKO
+
+✉ / icon
+info@sonko.nl
+Email SONKO
+
+location icon
+Herengracht 449A
+1017 BR Amsterdam
+The Netherlands
+View on map
+
+WhatsApp icon
++31 6 84132872
+Chat on WhatsApp
+
+
+Use real professional SVG icons instead of literal emojis in production.
+
+
+==================================================
+10. VISUAL STYLE
+==================================================
+
+Preserve the premium SONKO aesthetic.
+
+For the current dark footer/contact area:
+
+Section label:
+CONTACT
+small uppercase
+letter spacing
+SONKO red or approved light accent
+
+Icons:
+approximately 18–20px
+
+Main contact text:
+high contrast / off-white
+
+Secondary action text:
+smaller
+muted grey
+
+Spacing:
+generous but compact
+
+Rows:
+clear vertical rhythm
+
+Do NOT create four large cards inside the footer.
+
+The footer should remain elegant and editorial.
+
+A simple icon + text layout is preferred.
+
+
+==================================================
+11. HOVER / MICRO-INTERACTIONS
+==================================================
+
+Add subtle premium interactions.
+
+On hover:
+
+Phone:
+icon/text → SONKO red
+
+Email:
+icon/text → SONKO red
+
+Address:
+icon/text → SONKO red
+
+WhatsApp:
+icon/text → SONKO red or maintain the SONKO visual system
+
+Optional:
+translateX(2px–4px)
+
+Duration:
+approximately 180–250ms
+
+Use the site's existing easing tokens.
+
+Do not add bouncing or excessive animation.
+
+
+==================================================
+12. MOBILE EXPERIENCE
+==================================================
+
+On mobile make these actions especially easy to use.
+
+Provide comfortable tap targets.
+
+Recommended minimum interaction height:
+44px
+
+The user should be able to quickly:
+
+CALL
+
+EMAIL
+
+WHATSAPP
+
+OPEN ADDRESS
+
+
+Consider a compact layout such as:
+
+[Phone icon] Call
+[WhatsApp icon] WhatsApp
+
+as two adjacent quick-action buttons where this fits the existing Contact page.
+
+Do not clutter the footer.
+
+
+==================================================
+13. NL / EN LABELS
+==================================================
+
+Use localized labels.
+
+DUTCH:
+
+Contact
+Bel ons
+E-mail
+Bekijk op kaart
+WhatsApp
+Stuur ons een bericht
+
+ENGLISH:
+
+Contact
+Call us
+Email
+View on map
+WhatsApp
+Send us a message
+
+
+==================================================
+14. ACCESSIBILITY
+==================================================
+
+Add proper aria-labels.
+
+Examples:
+
+aria-label="Call SONKO at +31 6 84132872"
+
+aria-label="Send an email to SONKO"
+
+aria-label="Chat with SONKO on WhatsApp"
+
+aria-label="View SONKO address on Google Maps"
+
+
+Do not rely on icons alone without an accessible label.
+
+
+==================================================
+15. ANALYTICS
+==================================================
+
+If GA4 tracking is already implemented, preserve or add these events:
+
+phone_click
+
+email_click
+
+whatsapp_click
+
+map_click
+
+
+Track:
+
+language
+page_path
+contact_method
+
+Do NOT load Analytics before the visitor has given analytics consent.
+
+
+==================================================
+16. SEO / STRUCTURED DATA
+==================================================
+
+Update Organization structured data to use:
+
+"email": "info@sonko.nl"
+
+Keep:
+
+"telephone": "+31684132872"
+
+and the verified address:
+
+Herengracht 449A
+1017 BR Amsterdam
+The Netherlands
+
+
+Do not leave ben@sonko.nl in public structured data.
+
+
+==================================================
+17. QA
+==================================================
+
+After implementation test:
+
+DESKTOP
+- phone clickable
+- email clickable
+- WhatsApp opens correct conversation
+- map opens correct address
+
+MOBILE
+- tel link opens dialer
+- WhatsApp opens app/web flow
+- email opens mail application
+- address opens maps
+
+NL
+- Dutch labels
+- Dutch WhatsApp prefilled message
+
+EN
+- English labels
+- English WhatsApp prefilled message
+
+
+Search the entire project for:
+
+ben@sonko.nl
+
+and report any remaining occurrences and why they remain.
+
+
+==================================================
+FINAL EXPECTED RESULT
+==================================================
+
+The SONKO contact area should visually communicate:
+
+PHONE
++31 6 84132872
+
+EMAIL
+info@sonko.nl
+
+ADDRESS
+Herengracht 449A
+1017 BR Amsterdam
+The Netherlands
+
+WHATSAPP
++31 6 84132872
+
+
+All actions must be clickable and visually polished.
+
+Preserve the Claude Design / SONKO premium aesthetic.
