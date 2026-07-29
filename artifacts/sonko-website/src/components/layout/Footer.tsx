@@ -111,39 +111,9 @@ export function Footer() {
           >
             SONKO
           </div>
-          <p style={{ fontSize: '16px', color: 'rgba(255,255,255,.7)', maxWidth: '34ch', marginBottom: '24px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '16px', color: 'rgba(255,255,255,.7)', maxWidth: '34ch', lineHeight: 1.6 }}>
             {t.footerTagline}
           </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-            <ContactItem
-              icon={<Phone size={15} />}
-              primary="+31 6 84132872"
-              href="tel:+31684132872"
-              ariaLabel={t.ariaPhone}
-              onClick={() => trackEvent('phone_click', { language: locale })}
-              compact
-              testId="link-footer-phone"
-            />
-            <ContactItem
-              icon={<Mail size={15} />}
-              primary="info@sonko.nl"
-              href="mailto:info@sonko.nl"
-              ariaLabel={t.ariaEmail}
-              onClick={() => trackEvent('email_click', { language: locale })}
-              compact
-              testId="link-footer-email"
-            />
-            <ContactItem
-              icon={<MapPin size={15} />}
-              primary={<>Herengracht 449A<br />1017 BR Amsterdam<br />The Netherlands</>}
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              ariaLabel={t.ariaMap}
-              onClick={() => trackEvent('map_click', { language: locale })}
-              compact
-            />
-          </div>
         </div>
 
         {/* Column 2: Navigation */}

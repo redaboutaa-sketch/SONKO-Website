@@ -1,0 +1,154 @@
+Please clean up the SONKO footer to remove duplicated contact information.
+
+CURRENT ISSUE
+
+The footer currently displays SONKO contact details twice:
+
+1. In the LEFT brand column
+2. Again in the dedicated CONTACT column on the RIGHT
+
+This creates unnecessary duplication and makes the footer feel cluttered.
+
+==================================================
+REQUIRED CHANGE
+==================================================
+
+Remove ALL contact information from the LEFT SONKO brand column.
+
+Specifically remove from the left column:
+
+- phone number
+- email address
+- street address
+- city/postcode
+- country
+- related phone/email/location icons
+
+Do NOT remove the SONKO branding itself.
+
+==================================================
+LEFT COLUMN — FINAL CONTENT
+==================================================
+
+The left column should contain ONLY:
+
+- SONKO logo
+- tagline:
+
+Your International Soft Drinks Partner
+
+Optionally keep a small amount of brand spacing below the tagline, but no contact information.
+
+The result should feel clean, premium and intentional.
+
+==================================================
+RIGHT CONTACT COLUMN
+==================================================
+
+Keep the dedicated CONTACT column on the right as the ONLY place in the footer where contact details appear.
+
+Keep:
+
+Phone:
++31 6 84132872
+Call us
+
+Email:
+info@sonko.nl
+Email
+
+Address:
+Herengracht 449A, Amsterdam
+View on map
+
+WhatsApp:
++31 6 84132872
+Send us a message
+
+Do not duplicate these anywhere else inside the footer.
+
+==================================================
+FOOTER STRUCTURE
+==================================================
+
+After the cleanup, the footer should visually follow this structure:
+
+COLUMN 1
+SONKO
+Your International Soft Drinks Partner
+
+COLUMN 2
+NAVIGATION
+
+COLUMN 3
+LEGAL
+
+COLUMN 4
+CONTACT
+
+Maintain the current desktop column distribution unless a small spacing adjustment is required after removing the duplicated content.
+
+==================================================
+SPACING
+==================================================
+
+After removing the left-side contact details:
+
+- vertically align the footer columns cleanly
+- avoid leaving a large awkward empty gap
+- preserve generous premium whitespace
+- do not stretch the tagline excessively
+- keep SONKO visually anchored to the left
+
+Do NOT vertically center all columns if that differs from the approved Claude Design.
+
+==================================================
+RESPONSIVE
+==================================================
+
+Apply the same logic on tablet and mobile.
+
+On mobile:
+
+SONKO logo
+Tagline
+
+then:
+
+Navigation
+Legal
+Contact
+
+The contact information must still appear only once.
+
+==================================================
+IMPORTANT
+==================================================
+
+Do not redesign the footer.
+
+Do not change:
+
+- colors
+- typography
+- contact icons
+- hover states
+- links
+- contact functionality
+
+Only remove the duplicate contact block from the left column and rebalance spacing.
+
+==================================================
+FINAL QA
+==================================================
+
+After implementation, verify:
+
+- phone appears only once in footer
+- email appears only once in footer
+- address appears only once in footer
+- WhatsApp appears only once in footer
+- SONKO logo remains on the left
+- tagline remains on the left
+- CONTACT column remains fully functional
+- desktop/mobile spacing remains polished
