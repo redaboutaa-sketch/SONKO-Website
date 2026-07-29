@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'wouter';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
+import { trackEvent } from '@/lib/analytics';
 
 // Slug translation map (same as Header)
 const SLUG_NL_TO_EN: Record<string, string> = {
@@ -217,6 +218,7 @@ export function Footer() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Link
             href={nlUrl}
+            onClick={() => locale !== 'nl' && trackEvent('language_switch', { from_language: locale, to_language: 'nl' })}
             style={{
               color: locale === 'nl' ? '#fff' : 'rgba(255,255,255,.7)',
               textDecoration: 'none',
@@ -229,6 +231,7 @@ export function Footer() {
           <span style={{ color: 'rgba(255,255,255,.3)' }}>|</span>
           <Link
             href={enUrl}
+            onClick={() => locale !== 'en' && trackEvent('language_switch', { from_language: locale, to_language: 'en' })}
             style={{
               color: locale === 'en' ? '#fff' : 'rgba(255,255,255,.7)',
               textDecoration: 'none',

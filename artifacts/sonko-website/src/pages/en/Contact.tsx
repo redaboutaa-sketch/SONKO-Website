@@ -104,7 +104,6 @@ export default function ContactEN() {
         onSuccess: () => {
           setSent(true);
           // Fire all required conversion events
-          trackEvent('rfq_submit', { language: locale });
           trackEvent('request_quote_submit', { language: locale });
           trackEvent('contact_submit', { language: locale });
           window.scrollTo({ top: 0, behavior: 'smooth' });

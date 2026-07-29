@@ -23,10 +23,25 @@ declare global {
 /** True once the gtag script has been injected */
 let gaLoaded = false;
 
+/**
+ * Returns true when running on a Replit preview/dev domain or localhost.
+ * GA must never send data from these origins — it would pollute the
+ * production GA4 property with development traffic.
+ */
+function isDevOrigin(): boolean {
+  const host = window.location.hostname;
+  return (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host.endsWith('.replit.dev') ||
+    host.endsWith('.repl.co') ||
+    host.endsWith('.replit.app') // deployed preview subdomains
+  );
+}
 
 /** Inject the gtag.js script and configure GA4 */
 export function initGA(): void {
-  if (!GA_ID || gaLoaded) return;
+  if (!GA_ID || gaLoaded || isDevOrigin()) return;
   gaLoaded = true;
 
   // Bootstrap dataLayer + gtag shim before the script loads so any
