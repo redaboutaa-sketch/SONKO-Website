@@ -103,7 +103,10 @@ export default function ContactNL() {
       {
         onSuccess: () => {
           setSent(true);
-          trackEvent('rfq_submit', { language: 'nl' });
+          // Fire all required conversion events
+          trackEvent('rfq_submit', { language: locale });
+          trackEvent('request_quote_submit', { language: locale });
+          trackEvent('contact_submit', { language: locale });
           window.scrollTo({ top: 0, behavior: 'smooth' });
         },
         onError: () => {
@@ -504,7 +507,7 @@ export default function ContactNL() {
               </p>
               <a
                 href="tel:+31684132872"
-                onClick={() => trackEvent('phone_click')}
+                onClick={() => trackEvent('phone_click', { language: locale })}
                 style={{
                   display: 'block',
                   fontWeight: 500,
@@ -521,7 +524,7 @@ export default function ContactNL() {
               </a>
               <a
                 href="mailto:ben@sonko.nl"
-                onClick={() => trackEvent('email_click')}
+                onClick={() => trackEvent('email_click', { language: locale })}
                 style={{
                   display: 'block',
                   fontWeight: 500,
@@ -555,7 +558,7 @@ export default function ContactNL() {
               </p>
               <p style={{ fontSize: '14px', lineHeight: '22.4px', color: '#202124', margin: 0 }}>
                 Maandag – vrijdag: 08:00 – 18:00<br />
-                Weekend & feestdagen: Op aanvraag<br />
+                Weekend &amp; feestdagen: Op aanvraag<br />
                 24/7 bereikbaar voor urgente zaken
               </p>
             </div>

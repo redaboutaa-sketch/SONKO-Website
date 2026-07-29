@@ -18,12 +18,14 @@ export function CookieBanner() {
   const handleAccept = () => {
     localStorage.setItem('sonko-cookie-consent', 'all');
     setVisible(false);
+    // Load GA now that the user has accepted analytics cookies
     initGA();
   };
 
   const handleDecline = () => {
     localStorage.setItem('sonko-cookie-consent', 'essential');
     setVisible(false);
+    // GA is never initialised — no tracking occurs
   };
 
   if (!visible) return null;

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'wouter';
+import { initGAFromConsent, trackEvent } from '@/lib/analytics';
 
 const SITE_URL = 'https://sonko.nl';
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
@@ -95,6 +96,20 @@ interface SEOProps {
 export function SEO({ title, description, locale }: SEOProps) {
   const [location] = useLocation();
 
+  // On first mount: load GA if the user already accepted cookies in a prior session
+  useEffect(() => {
+    initGAFromConsent();
+  }, []);
+
+  // Track page views on every route change (consent-gated — no-op if GA not loaded)
+  useEffect(() => {
+    trackEvent('page_view', {
+      page_title: title,
+      page_location: `${SITE_URL}${canonicalPath(location)}`,
+      page_language: locale,
+    });
+  }, [location, title, locale]);
+
   useEffect(() => {
     const canon = canonicalPath(location);
     const alternatePath = canonicalPath(getAlternatePath(location, locale));
@@ -174,10 +189,10 @@ export function SEO({ title, description, locale }: SEOProps) {
     // ── JSON-LD: BreadcrumbList (inner pages only) ─────────────────────────
     const slug = location.replace(/^\/(nl|en)/, '');
     const label = slug && BREADCRUMB_LABELS[slug];
-    let breadcrumbEl = document.getElementById('ld-breadcrumb');
+    const breadcrumbEl = document.getElementById('ld-breadcrumb');
     if (label) {
       const pageLabel = locale === 'nl' ? label.nl : label.en;
-      const homeLabel = locale === 'nl' ? 'Home' : 'Home';
+      const homeLabel = 'Home';
       const homeUrl   = `${SITE_URL}/${locale}/`;
       injectJsonLd('ld-breadcrumb', {
         '@context': 'https://schema.org',

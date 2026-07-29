@@ -1,8 +1,9 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'wouter';
 import { useLocale } from '@/hooks/useLocale';
 import { useTranslations } from '@/hooks/useTranslations';
 import logoSrc from '@assets/sonko_design/uploads/logo-1785258076515.png';
+import { trackEvent } from '@/lib/analytics';
 
 // Slug translation map: nl slug → en slug (and reverse)
 const SLUG_NL_TO_EN: Record<string, string> = {
@@ -113,6 +114,15 @@ export function Header() {
 
   const isActive = (href: string) => location === href;
 
+  const handleLanguageSwitch = (targetLocale: string) => {
+    if (targetLocale !== locale) {
+      trackEvent('language_switch', {
+        from_language: locale,
+        to_language: targetLocale,
+      });
+    }
+  };
+
   return (
     <>
       <header
@@ -198,6 +208,7 @@ export function Header() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 500 }}>
               <Link
                 href={nlUrl}
+                onClick={() => handleLanguageSwitch('nl')}
                 style={{
                   color: locale === 'nl' ? '#DE131E' : '#898989',
                   textDecoration: 'none',
@@ -210,6 +221,7 @@ export function Header() {
               <span style={{ color: '#E5E5E5' }}>|</span>
               <Link
                 href={enUrl}
+                onClick={() => handleLanguageSwitch('en')}
                 style={{
                   color: locale === 'en' ? '#DE131E' : '#898989',
                   textDecoration: 'none',
@@ -398,7 +410,7 @@ export function Header() {
           <div style={{ display: 'flex', gap: '12px', marginTop: '16px' }}>
             <Link
               href={nlUrl}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => { handleLanguageSwitch('nl'); setMobileMenuOpen(false); }}
               style={{
                 flex: '1 1 50%',
                 display: 'block',
@@ -417,7 +429,7 @@ export function Header() {
             </Link>
             <Link
               href={enUrl}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => { handleLanguageSwitch('en'); setMobileMenuOpen(false); }}
               style={{
                 flex: '1 1 50%',
                 display: 'block',
@@ -438,10 +450,18 @@ export function Header() {
 
           {/* Contact block pinned to bottom */}
           <div style={{ marginTop: 'auto', paddingTop: '32px', fontSize: '14px', color: '#898989' }}>
-            <a href="tel:+31684132872" style={{ display: 'block', marginBottom: '6px', color: '#898989', textDecoration: 'none' }}>
+            <a
+              href="tel:+31684132872"
+              onClick={() => trackEvent('phone_click', { language: locale })}
+              style={{ display: 'block', marginBottom: '6px', color: '#898989', textDecoration: 'none' }}
+            >
               +31 6 84132872
             </a>
-            <a href="mailto:ben@sonko.nl" style={{ display: 'block', marginBottom: '6px', color: '#898989', textDecoration: 'none' }}>
+            <a
+              href="mailto:ben@sonko.nl"
+              onClick={() => trackEvent('email_click', { language: locale })}
+              style={{ display: 'block', marginBottom: '6px', color: '#898989', textDecoration: 'none' }}
+            >
               ben@sonko.nl
             </a>
             <p style={{ margin: 0, lineHeight: 1.6 }}>

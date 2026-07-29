@@ -1,10 +1,14 @@
 /**
  * SONKO – Google Analytics 4 utility
  *
- * - GA is loaded only when the user has accepted analytics cookies
- *   (localStorage key "sonko-cookie-consent" === "all")
- * - All public functions are safe to call before GA is initialised
- *   (they silently no-op when gtag is not available)
+ * GDPR-compliant: GA is loaded ONLY when the user has accepted analytics
+ * cookies (localStorage key "sonko-cookie-consent" === "all").
+ * All public functions are safe to call before GA is initialised —
+ * they silently no-op when gtag is not available.
+ *
+ * page_view events are fired manually via trackEvent() / trackPageView()
+ * so we never rely on GA's own send_page_view (avoids duplicates and lets
+ * us include language / title params).
  */
 
 const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
@@ -19,22 +23,26 @@ declare global {
 /** True once the gtag script has been injected */
 let gaLoaded = false;
 
+
 /** Inject the gtag.js script and configure GA4 */
 export function initGA(): void {
   if (!GA_ID || gaLoaded) return;
   gaLoaded = true;
 
-  // Bootstrap dataLayer + gtag shim before script loads
+  // Bootstrap dataLayer + gtag shim before the script loads so any
+  // queued events (e.g. the immediate page_view from SEO.tsx) are not lost.
   window.dataLayer = window.dataLayer ?? [];
   window.gtag = function (...args: unknown[]) {
     window.dataLayer.push(args);
   };
   window.gtag('js', new Date());
   window.gtag('config', GA_ID, {
-    send_page_view: false, // we fire page views manually on route change
+    // page_view fired manually — prevents duplicate on first load
+    send_page_view: false,
+    // Always attribute to the production domain, never the Replit dev URL
+    linker: { domains: ['sonko.nl'] },
   });
 
-  // Load the script
   const script = document.createElement('script');
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
   script.async = true;
@@ -50,16 +58,17 @@ export function initGAFromConsent(): void {
   if (consent === 'all') initGA();
 }
 
-/** Fire a GA4 page_view event */
+/** Fire a GA4 page_view event (always uses the production hostname). */
 export function trackPageView(path: string, title?: string): void {
   if (!window.gtag) return;
   window.gtag('event', 'page_view', {
     page_path: path,
     page_title: title ?? document.title,
+    page_location: `https://sonko.nl${path}`,
   });
 }
 
-/** Fire a custom GA4 event */
+/** Fire a custom GA4 event. Safe to call before consent — silently ignored. */
 export function trackEvent(
   eventName: string,
   params?: Record<string, unknown>
