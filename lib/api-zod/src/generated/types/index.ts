@@ -8,6 +8,10 @@
 
 export * from './errorResponse';
 export * from './healthStatus';
+export * from './leadList';
+export * from './leadRecord';
+export * from './leadStatusUpdate';
+export * from './leadStatusUpdateSubmissionStatus';
 export * from './rfqInput';
 export * from './rfqInputLanguage';
 export * from './rfqSubmission';

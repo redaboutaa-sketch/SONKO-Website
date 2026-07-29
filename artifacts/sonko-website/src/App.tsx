@@ -31,6 +31,7 @@ import PrivacyEN from '@/pages/en/Privacy';
 import CookiesEN from '@/pages/en/Cookies';
 
 import NotFound from '@/pages/not-found';
+import AdminPage from '@/pages/Admin';
 
 const queryClient = new QueryClient();
 
@@ -138,12 +139,23 @@ function Router() {
   );
 }
 
+function AdminRouter() {
+  return (
+    <Switch>
+      <Route path="/admin" component={AdminPage} />
+    </Switch>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-          <Router />
+          <Switch>
+            <Route path="/admin" component={AdminRouter} />
+            <Route component={Router} />
+          </Switch>
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

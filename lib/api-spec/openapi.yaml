@@ -27,6 +27,74 @@ paths:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
 
+  /rfq/leads:
+    get:
+      operationId: listLeads
+      tags: [rfq]
+      summary: List all leads (admin)
+      description: Returns all RFQ submissions. Requires admin bearer token.
+      security:
+        - AdminToken: []
+      responses:
+        "200":
+          description: List of leads
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadList"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /rfq/leads/{id}:
+    patch:
+      operationId: updateLeadStatus
+      tags: [rfq]
+      summary: Update lead status (admin)
+      description: Updates the submission_status of a lead. Requires admin bearer token.
+      security:
+        - AdminToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadStatusUpdate"
+      responses:
+        "200":
+          description: Updated lead
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadRecord"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Lead not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
   /rfq:
     post:
       operationId: submitRfq
@@ -66,7 +134,84 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
 
 components:
+  securitySchemes:
+    AdminToken:
+      type: http
+      scheme: bearer
+
   schemas:
+    LeadRecord:
+      type: object
+      required:
+        - id
+        - createdAt
+        - updatedAt
+        - company
+        - contactName
+        - email
+        - country
+        - products
+        - submissionStatus
+        - language
+        - consent
+      properties:
+        id:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        language:
+          type: string
+        company:
+          type: string
+        contactName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        country:
+          type: string
+        products:
+          type: string
+        estimatedQuantity:
+          type: ["string", "null"]
+        destination:
+          type: ["string", "null"]
+        preferredDeliveryDate:
+          type: ["string", "null"]
+        message:
+          type: ["string", "null"]
+        consent:
+          type: boolean
+        submissionStatus:
+          type: string
+
+    LeadList:
+      type: object
+      required:
+        - leads
+        - total
+      properties:
+        leads:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeadRecord"
+        total:
+          type: number
+
+    LeadStatusUpdate:
+      type: object
+      required:
+        - submissionStatus
+      properties:
+        submissionStatus:
+          type: string
+          enum: [received, in_progress, completed]
+
     HealthStatus:
       type: object
       properties:

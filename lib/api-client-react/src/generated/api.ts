@@ -22,6 +22,9 @@ import type {
 import type {
   ErrorResponse,
   HealthStatus,
+  LeadList,
+  LeadRecord,
+  LeadStatusUpdate,
   RfqInput,
   RfqSubmission
 } from './api.schemas';
@@ -130,6 +133,157 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
 
 
 
+
+export const getListLeadsUrl = () => {
+
+
+
+
+  return `/api/rfq/leads`
+}
+
+/**
+ * Returns all RFQ submissions. Requires admin bearer token.
+ * @summary List all leads (admin)
+ */
+export const listLeads = async ( options?: Parameters<typeof customFetch>[1]): Promise<LeadList> => {
+
+  return customFetch<LeadList>(getListLeadsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLeadsQueryKey = () => {
+    return [
+    `/api/rfq/leads`
+    ] as const;
+    }
+
+
+export const getListLeadsQueryOptions = <TData = Awaited<ReturnType<typeof listLeads>>, TError = ErrorType<ErrorResponse>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLeads>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLeadsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLeads>>> = ({ signal }) => listLeads({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLeads>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListLeadsQueryResult = NonNullable<Awaited<ReturnType<typeof listLeads>>>
+export type ListLeadsQueryError = ErrorType<ErrorResponse>
+
+
+/**
+ * @summary List all leads (admin)
+ */
+
+export function useListLeads<TData = Awaited<ReturnType<typeof listLeads>>, TError = ErrorType<ErrorResponse>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listLeads>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListLeadsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpdateLeadStatusUrl = (id: number,) => {
+
+
+
+
+  return `/api/rfq/leads/${id}`
+}
+
+/**
+ * Updates the submission_status of a lead. Requires admin bearer token.
+ * @summary Update lead status (admin)
+ */
+export const updateLeadStatus = async (id: number,
+    leadStatusUpdate: LeadStatusUpdate, options?: Parameters<typeof customFetch>[1]): Promise<LeadRecord> => {
+
+  return customFetch<LeadRecord>(getUpdateLeadStatusUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(leadStatusUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateLeadStatusMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateLeadStatus>>, TError,{id: number;data: BodyType<LeadStatusUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateLeadStatus>>, TError,{id: number;data: BodyType<LeadStatusUpdate>}, TContext> => {
+
+const mutationKey = ['updateLeadStatus'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateLeadStatus>>, {id: number;data: BodyType<LeadStatusUpdate>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateLeadStatus(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateLeadStatusMutationResult = NonNullable<Awaited<ReturnType<typeof updateLeadStatus>>>
+    export type UpdateLeadStatusMutationBody = BodyType<LeadStatusUpdate>
+    export type UpdateLeadStatusMutationError = ErrorType<ErrorResponse>
+
+    /**
+ * @summary Update lead status (admin)
+ */
+export const useUpdateLeadStatus = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateLeadStatus>>, TError,{id: number;data: BodyType<LeadStatusUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateLeadStatus>>,
+        TError,
+        {id: number;data: BodyType<LeadStatusUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateLeadStatusMutationOptions(options));
+    }
 
 export const getSubmitRfqUrl = () => {
 

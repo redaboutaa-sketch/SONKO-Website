@@ -18,6 +18,65 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
+ * Returns all RFQ submissions. Requires admin bearer token.
+ * @summary List all leads (admin)
+ */
+export const ListLeadsResponse = zod.object({
+  "leads": zod.array(zod.object({
+  "id": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date(),
+  "language": zod.string(),
+  "company": zod.string(),
+  "contactName": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().nullish(),
+  "country": zod.string(),
+  "products": zod.string(),
+  "estimatedQuantity": zod.string().nullish(),
+  "destination": zod.string().nullish(),
+  "preferredDeliveryDate": zod.string().nullish(),
+  "message": zod.string().nullish(),
+  "consent": zod.boolean(),
+  "submissionStatus": zod.string()
+})),
+  "total": zod.number()
+})
+
+
+/**
+ * Updates the submission_status of a lead. Requires admin bearer token.
+ * @summary Update lead status (admin)
+ */
+export const UpdateLeadStatusParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const UpdateLeadStatusBody = zod.object({
+  "submissionStatus": zod.enum(['received', 'in_progress', 'completed'])
+})
+
+export const UpdateLeadStatusResponse = zod.object({
+  "id": zod.number(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date(),
+  "language": zod.string(),
+  "company": zod.string(),
+  "contactName": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().nullish(),
+  "country": zod.string(),
+  "products": zod.string(),
+  "estimatedQuantity": zod.string().nullish(),
+  "destination": zod.string().nullish(),
+  "preferredDeliveryDate": zod.string().nullish(),
+  "message": zod.string().nullish(),
+  "consent": zod.boolean(),
+  "submissionStatus": zod.string()
+})
+
+
+/**
  * Submits an RFQ form, stores the lead, and sends email notification
  * @summary Submit a Request for Quotation
  */

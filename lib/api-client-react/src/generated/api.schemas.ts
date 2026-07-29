@@ -5,6 +5,48 @@
  * SONKO Website API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface LeadRecord {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  language: string;
+  company: string;
+  contactName: string;
+  email: string;
+  /** @nullable */
+  phone?: string | null;
+  country: string;
+  products: string;
+  /** @nullable */
+  estimatedQuantity?: string | null;
+  /** @nullable */
+  destination?: string | null;
+  /** @nullable */
+  preferredDeliveryDate?: string | null;
+  /** @nullable */
+  message?: string | null;
+  consent: boolean;
+  submissionStatus: string;
+}
+
+export interface LeadList {
+  leads: LeadRecord[];
+  total: number;
+}
+
+export type LeadStatusUpdateSubmissionStatus = typeof LeadStatusUpdateSubmissionStatus[keyof typeof LeadStatusUpdateSubmissionStatus];
+
+
+export const LeadStatusUpdateSubmissionStatus = {
+  received: 'received',
+  in_progress: 'in_progress',
+  completed: 'completed',
+} as const;
+
+export interface LeadStatusUpdate {
+  submissionStatus: LeadStatusUpdateSubmissionStatus;
+}
+
 export interface HealthStatus {
   status: string;
 }
