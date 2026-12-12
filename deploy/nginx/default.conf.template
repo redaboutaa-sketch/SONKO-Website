@@ -1,0 +1,59 @@
+# SONKO — nginx dans le conteneur "web"
+# Reproduit le routage Replit : /api -> API Express, fichiers statiques sinon,
+# et repli SPA vers /index.html (HTTP 200) pour toute autre URL.
+
+# Résolveur DNS Docker : l'adresse du conteneur API est résolue à chaque requête
+resolver 127.0.0.11 valid=10s ipv6=off;
+
+# Adresse client réelle transmise par Traefik (réseaux Docker privés uniquement)
+set_real_ip_from 10.0.0.0/8;
+set_real_ip_from 172.16.0.0/12;
+set_real_ip_from 192.168.0.0/16;
+real_ip_header X-Forwarded-For;
+real_ip_recursive on;
+
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    server_tokens off;
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml application/xml text/xml application/manifest+json;
+    gzip_min_length 1024;
+
+    client_max_body_size 1m;
+
+    location = /nginx-health {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    location /api/ {
+        set $sonko_api http://${SONKO_API_UPSTREAM};
+        proxy_pass $sonko_api;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        # Conserve la chaîne X-Forwarded-For de Traefik : le premier élément reste l'IP du client
+        proxy_set_header X-Forwarded-For $http_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_read_timeout 30s;
+    }
+
+    location = /api {
+        return 404;
+    }
+
+    # Fichiers fingerprintés par Vite : cache long
+    location /assets/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri /index.html;
+    }
+}

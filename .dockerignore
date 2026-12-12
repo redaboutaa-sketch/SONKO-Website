@@ -1,0 +1,13 @@
+# Contexte de build Docker SONKO — exclure tout ce qui n'est pas nécessaire au build
+**/node_modules
+**/dist
+.git
+.github
+.local
+.cache
+runtime
+.replit
+.replitignore
+**/.env
+**/.env.*
+!**/.env.example

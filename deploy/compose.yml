@@ -1,0 +1,144 @@
+# SONKO — VPS Hostinger (Traefik partagé, réseau traefik-public)
+# Aucune valeur sensible ici : elles sont dans /opt/sonko/runtime/env/*.env (hors Git, 600).
+#
+# Utilisation : deploy/scripts/compose.sh <commande docker compose>
+#   (charge runtime/env/compose.env : APP_TAG, hôtes, empreinte basic auth)
+name: sonko
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+
+networks:
+  internal:                 # base + API + web, sans accès Internet
+    name: sonko-internal
+    internal: true
+  egress:                   # sortie Internet de l'API uniquement (Resend)
+    name: sonko-egress
+  traefik-public:
+    external: true
+
+volumes:
+  pgdata:
+    name: sonko_pgdata
+
+services:
+  db:
+    <<: *hardening
+    image: postgres:16-alpine
+    container_name: sonko-db
+    cap_drop: []            # l'entrypoint postgres change d'utilisateur (chown/setuid)
+    env_file: /opt/sonko/runtime/env/db.env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - /opt/sonko/runtime/backups:/backups
+    networks: [internal]    # jamais publié sur l'hôte ni sur Internet
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ------------------------------------------------------------------ préproduction
+  api-preprod:
+    <<: *hardening
+    image: sonko-api:${APP_TAG:?APP_TAG requis}
+    container_name: sonko-api-preprod
+    read_only: true
+    tmpfs: [/tmp]
+    env_file: /opt/sonko/runtime/env/preprod.env   # EMAIL_PROVIDER_API_KEY volontairement absent : aucun e-mail réel
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal, egress]
+
+  web-preprod:
+    <<: *hardening
+    image: sonko-web:${APP_TAG:?APP_TAG requis}
+    container_name: sonko-web-preprod
+    environment:
+      SONKO_API_UPSTREAM: sonko-api-preprod:8080
+    depends_on:
+      api-preprod: { condition: service_healthy }
+    networks: [internal, traefik-public]
+    ports:
+      - "127.0.0.1:${SONKO_PREPROD_LOCAL_PORT:-18510}:8080"   # tests locaux / tunnel SSH uniquement
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik-public
+      - traefik.http.services.sonko-preprod.loadbalancer.server.port=8080
+      # Site complet : mot de passe d'accès + noindex
+      - traefik.http.routers.sonko-preprod.entrypoints=websecure
+      - traefik.http.routers.sonko-preprod.rule=${SONKO_PREPROD_RULE:?SONKO_PREPROD_RULE requis}
+      - traefik.http.routers.sonko-preprod.tls.certresolver=letsencrypt
+      - traefik.http.routers.sonko-preprod.service=sonko-preprod
+      - traefik.http.routers.sonko-preprod.middlewares=sonko-preprod-headers,sonko-preprod-auth
+      # API d'administration : déjà protégée par ADMIN_PASSWORD (en-tête Bearer, incompatible avec le Basic Auth)
+      - traefik.http.routers.sonko-preprod-admin.entrypoints=websecure
+      - traefik.http.routers.sonko-preprod-admin.rule=(${SONKO_PREPROD_RULE}) && PathPrefix(`/api/rfq/leads`)
+      - traefik.http.routers.sonko-preprod-admin.priority=1000
+      - traefik.http.routers.sonko-preprod-admin.tls.certresolver=letsencrypt
+      - traefik.http.routers.sonko-preprod-admin.service=sonko-preprod
+      - traefik.http.routers.sonko-preprod-admin.middlewares=sonko-preprod-headers
+      - traefik.http.middlewares.sonko-preprod-auth.basicauth.users=${SONKO_PREPROD_BASICAUTH:?SONKO_PREPROD_BASICAUTH requis}
+      - traefik.http.middlewares.sonko-preprod-auth.basicauth.realm=Preproduction SONKO
+      - traefik.http.middlewares.sonko-preprod-auth.basicauth.removeheader=true
+      - traefik.http.middlewares.sonko-preprod-headers.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
+
+  # ------------------------------------------------------------------ production
+  # Démarrée uniquement à la bascule (profil « prod ») ; non routée tant que SONKO_PROD_TRAEFIK=false.
+  api-prod:
+    <<: *hardening
+    profiles: [prod]
+    image: sonko-api:${APP_TAG:?APP_TAG requis}
+    container_name: sonko-api-prod
+    read_only: true
+    tmpfs: [/tmp]
+    env_file: /opt/sonko/runtime/env/prod.env
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal, egress]
+
+  web-prod:
+    <<: *hardening
+    profiles: [prod]
+    image: sonko-web:${APP_TAG:?APP_TAG requis}
+    container_name: sonko-web-prod
+    environment:
+      SONKO_API_UPSTREAM: sonko-api-prod:8080
+    depends_on:
+      api-prod: { condition: service_healthy }
+    networks: [internal, traefik-public]
+    ports:
+      - "127.0.0.1:${SONKO_PROD_LOCAL_PORT:-18511}:8080"
+    labels:
+      - traefik.enable=${SONKO_PROD_TRAEFIK:-false}
+      - traefik.docker.network=traefik-public
+      - traefik.http.services.sonko-prod.loadbalancer.server.port=8080
+      - traefik.http.routers.sonko-prod.entrypoints=websecure
+      - traefik.http.routers.sonko-prod.rule=Host(`sonko.nl`)
+      - traefik.http.routers.sonko-prod.tls.certresolver=letsencrypt
+      - traefik.http.routers.sonko-prod.service=sonko-prod
+      - traefik.http.routers.sonko-prod.middlewares=sonko-prod-headers
+      # www -> apex (301, chemin et paramètres conservés) ; actif seulement si www pointe vers le VPS
+      - traefik.http.routers.sonko-prod-www.entrypoints=websecure
+      - traefik.http.routers.sonko-prod-www.rule=Host(`www.sonko.nl`)
+      - traefik.http.routers.sonko-prod-www.tls.certresolver=letsencrypt
+      - traefik.http.routers.sonko-prod-www.service=sonko-prod
+      - traefik.http.routers.sonko-prod-www.middlewares=sonko-prod-www-redirect
+      - traefik.http.middlewares.sonko-prod-www-redirect.redirectregex.regex=^https://www\.sonko\.nl/(.*)
+      - traefik.http.middlewares.sonko-prod-www-redirect.redirectregex.replacement=https://sonko.nl/$${1}
+      - traefik.http.middlewares.sonko-prod-www-redirect.redirectregex.permanent=true
+      # HSTS identique à Replit (max-age=63072000; includeSubDomains)
+      - traefik.http.middlewares.sonko-prod-headers.headers.stsSeconds=63072000
+      - traefik.http.middlewares.sonko-prod-headers.headers.stsIncludeSubdomains=true
