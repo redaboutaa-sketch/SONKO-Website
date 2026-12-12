@@ -12,10 +12,10 @@ if [[ "$ENVNAME" == prod ]]; then
 fi
 env_set APP_TAG "$TAG"
 if [[ "$ENVNAME" == prod ]]; then
-  dc --profile prod up -d --no-deps api-prod web-prod
+  with_lock docker compose -f "$COMPOSE_FILE" --env-file "$COMPOSE_ENV" --profile prod up -d --no-deps api-prod web-prod
   svc=(sonko-api-prod sonko-web-prod)
 else
-  dc up -d db api-preprod web-preprod
+  with_lock docker compose -f "$COMPOSE_FILE" --env-file "$COMPOSE_ENV" up -d db api-preprod web-preprod
   svc=(sonko-api-preprod sonko-web-preprod)
 fi
 for c in "${svc[@]}"; do

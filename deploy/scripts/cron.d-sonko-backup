@@ -1,0 +1,7 @@
+# SONKO — sauvegarde quotidienne de la production + test de restauration hebdomadaire
+# Installation (à la bascule uniquement) : install -m 644 deploy/scripts/cron.d-sonko-backup /etc/cron.d/sonko-backup
+CRON_TZ=Europe/Paris
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+25 3 * * * root /opt/sonko/deploy/scripts/backup.sh prod daily >> /var/log/sonko-backup.log 2>&1
+40 4 * * 0 root /opt/sonko/deploy/scripts/restore-check.sh prod >> /var/log/sonko-backup.log 2>&1

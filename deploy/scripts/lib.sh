@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Fonctions communes aux scripts SONKO
 set -euo pipefail
+umask 077
 SONKO_ROOT="${SONKO_ROOT:-/opt/sonko}"
 RUNTIME="$SONKO_ROOT/runtime"
 COMPOSE_FILE="$SONKO_ROOT/deploy/compose.yml"
@@ -23,3 +24,7 @@ dc() { docker compose -f "$COMPOSE_FILE" --env-file "$COMPOSE_ENV" "$@"; }
 
 # psql en superutilisateur dans le conteneur de base
 db_psql() { docker exec -i sonko-db sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "${1:-postgres}" -qAt' sh "$@"; }
+
+# Verrou partagé entre projets du VPS (builds, services routés par Traefik)
+SHARED_LOCK=/run/lock/vps-shared-infra.lock
+with_lock() { flock -w 600 "$SHARED_LOCK" "$@"; }

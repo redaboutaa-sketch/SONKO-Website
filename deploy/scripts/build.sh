@@ -11,11 +11,11 @@ TAG="$(git rev-parse --short=12 HEAD)"
 GA="${VITE_GA_MEASUREMENT_ID:-$GA_ID_DEFAULT}"
 log "Construction des images, tag $TAG"
 for target in api web; do
-  DOCKER_BUILDKIT=1 docker build --target "$target" \
+  DOCKER_BUILDKIT=1 with_lock nice -n 10 ionice -c3 docker build --target "$target" \
     --build-arg VITE_GA_MEASUREMENT_ID="$GA" \
     --label org.opencontainers.image.revision="$(git rev-parse HEAD)" \
     -t "sonko-$target:$TAG" .
 done
-docker build --target tools -t "sonko-tools:$TAG" . >/dev/null
+with_lock nice -n 10 ionice -c3 docker build --target tools -t "sonko-tools:$TAG" . >/dev/null
 log "Images prêtes : sonko-api:$TAG sonko-web:$TAG sonko-tools:$TAG"
 echo "$TAG"
